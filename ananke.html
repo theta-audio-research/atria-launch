@@ -205,6 +205,42 @@ footer a:hover{color:var(--gold)}
 }
 
 [data-launch][hidden]{display:none !important}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -228,7 +264,6 @@ footer a:hover{color:var(--gold)}
     <h1 class="wordmark">ANANKE</h1>
     <div class="lede">
       <p>A feed-forward compressor that holds a level without clamping on it. A detector that blends peak and RMS, a RELIEF control that loosens the grip only while a transient passes, and a second, peak-only path that catches what gets through. Slam a vocal or a bus and it still breathes.</p>
-      <p>Behind the dynamics sits EMBER, an analog colour stage in three voices, TUBE, DIODE and BRIGHT, placed before or after the gain. With DRIVE at 0 it adds nothing at all: the null is exact.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get ANANKE</a>
@@ -236,20 +271,43 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon &amp; Intel</span><span class="chip soon">Windows · coming soon</span></div>
   </div>
-  <div>
-    <div class="well">
-      <div class="well-head"><span>GLASS · TRANSFER · GAIN REDUCTION · LIVE</span><span>4.0 s</span></div>
-      <canvas id="hero" width="1040" height="600" aria-label="ANANKE's metering in its GLASS skin. On the left the transfer curve, gold, with the soft knee lit and a dot riding it at the current level. On the right four seconds of a mix bus: the input level, the output in gold, and the gain reduction hanging from the top as a red fill with an amber edge."></canvas>
-      <div class="well-foot"><span>GR <b id="h-gr" class="cut">-</b></span><span>AUTO REL <b id="h-rel">-</b></span><span>RELIEF EASING <b id="h-ease">-</b></span></div>
-    </div>
-    <div class="tagline">RED IS WHAT IT TAKES · GOLD IS WHAT IS LEFT</div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/ananke/hero_v130.png?v=261110" alt="The ANANKE panel in its DARK skin: the transfer curve and gain reduction history across the top, DYNAMICS with the envelope and sidechain controls, CHARACTER with DRIVE, TYPE and ROUTING, and the OUTPUT strip" width="1852" height="1298">
   </div>
 </section>
 
-<section class="face-top">
-  <img src="assets/ananke/hero_v130.png?v=261110" alt="The ANANKE panel in its DARK skin: the transfer curve and gain reduction history across the top, DYNAMICS with the envelope and sidechain controls, CHARACTER with DRIVE, TYPE and ROUTING, and the OUTPUT strip" width="1852" height="1298">
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="ANANKE at a glance">
+  <article><b>HOLDS WITHOUT CLAMPING</b><p>RELIEF loosens the grip only while a transient passes. Slam a vocal or a bus and it still breathes.</p></article>
+  <article><b>A SECOND, PEAK-ONLY PATH</b><p>CREST catches the plosive or the rim shot that gets through, while the main path rides the level on RMS.</p></article>
+  <article><b>THREE VOICES</b><p>CLEAN, WARM and PUNCH: a transparent VCA, a slow optical lag or a fast grab, from the same settings.</p></article>
+  <article><b>EMBER COLOUR</b><p>TUBE, DIODE and BRIGHT, before or after the gain. With DRIVE at 0 it adds nothing: the null is exact.</p></article>
+  <article><b>RANGE AND LOOKAHEAD</b><p>RANGE caps the most it can ever take, so a high ratio is safe. Up to 20 ms lookahead, none at 0 ms.</p></article>
+  <article><b>A SHAPEABLE SIDECHAIN</b><p>The detector hears the input or an external key, shaped by a high pass, a low pass and a bell.</p></article>
+</section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow" id="price-ver">ANANKE · 1.3.3</div>
+  <p>A compressor that holds the level and leaves the transients, a crest path and a shapeable sidechain, three analog voices, and the tools to hear exactly what it changes. Nothing withheld.</p>
+  <div class="amt"><s>$99</s><strong>$45</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="https://www.kvraudio.com/marketplace/a-n-a-n-k-e-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire ANANKE on KVR · $45</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/ANANKE.dmg" data-trial="ANANKE" data-launch>Try 7 days free</a>
+  </div>
+  <div class="cap">MACOS UNIVERSAL · VST3 / AU / AAX INCLUDED</div>
 </section>
 
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="ANANKE details"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button><button type="button" role="tab" id="t-features" aria-controls="p-features" aria-selected="false" tabindex="-1">Features</button><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="false" tabindex="-1"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div class="tabpanel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>Behind the dynamics sits EMBER, an analog colour stage in three voices, TUBE, DIODE and BRIGHT, placed before or after the gain. With DRIVE at 0 it adds nothing at all: the null is exact.</p></div></section>
 <!-- HOW IT WORKS -->
 <div class="sh" id="how">How it works</div>
 <section class="stack">
@@ -308,6 +366,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>DIALOGUE &amp; POST</b><p>ANANKE began as the final stage of a dialogue channel strip. RMS-leaning detection rides the syllable, CREST catches the plosive, and the image never shifts.</p></article>
+  <article><b>VOCALS</b><p>WARM and AUTO REL for a level that sits without pumping, RELIEF to keep the consonants alive, TUBE post for weight, and DELTA to check you have not taken the body.</p></article>
+  <article><b>DRUMS &amp; BASS</b><p>PUNCH, a fast attack and RELIEF up: the kit gets dense and the hits still crack. HOLD and EXT SC duck a bass under the kick; DIODE adds grit.</p></article>
+  <article><b>MIX BUS</b><p>Low ratio, wide knee, RANGE at a few dB and the SC HPF on: glue without the low end pumping the bus. MIX for parallel, M/S to hold the centre.</p></article>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-features" aria-labelledby="t-features">
+<h2 class="tp-title">Features</h2>
 <!-- DYNAMICS -->
 <div class="sh" id="dynamics">The compressor</div>
 <section class="stack">
@@ -454,7 +524,43 @@ footer a:hover{color:var(--gold)}
     <li><b>VIEW</b><span>Resizable window that reopens at the size you left it. Six skins, each a frosted glass pane over its own light: GLASS, DARK, LIGHT, NUCLEAR, RETRO and SYNTHWAVE. Oversampling OFF, 2× or 4× around the whole compressor.</span></li>
   </ul>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Feed-forward compressor with analog character (insert) · mono or stereo · optional sidechain input</td></tr>
+    <tr><th>DYNAMICS</th><td>THRESH −60–0 dB · RATIO 1:1–∞:1 · KNEE 0–24 dB · ATTACK 0.1–200 ms · RELEASE 5–1000 ms or AUTO (40–500 ms) · HOLD 0–500 ms · RANGE 0 to −60 dB / Off · RELIEF 0–100 %</td></tr>
+    <tr><th>DETECTION</th><td>Peak ↔ RMS blend, RMS window 1–50 ms · CREST path +3 to +30 dB above threshold, or off · LOOKAHEAD 0–20 ms · LINK 0–100 % · Stereo or Mid-Side</td></tr>
+    <tr><th>VOICE</th><td>CLEAN · WARM (optical) · PUNCH (fast VCA)</td></tr>
+    <tr><th>SIDECHAIN</th><td>Internal or external key · HPF 20–400 Hz · LPF 200 Hz–20 kHz · bell 200 Hz–8 kHz ±12 dB · LISTEN</td></tr>
+    <tr><th>CHARACTER</th><td>EMBER: TUBE · DIODE · BRIGHT · DRIVE 0–100 % · PRE or POST · ADAA anti-aliased, half-power makeup</td></tr>
+    <tr><th>OUTPUT</th><td>MAKEUP −12 to +24 dB · AUTO GAIN · MIX 0–100 %</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>METERING</th><td>Transfer curve · gain-reduction history with input / output waveforms, zoomable · input level ring on THRESH · integrated LUFS (BS.1770-4)</td></tr>
+    <tr><th>MONITORING</th><td>DELTA · CHARACTER DELTA · SC LISTEN</td></tr>
+    <tr><th>LATENCY</th><td>Equal to LOOKAHEAD, 0–20 ms (3.5 ms = 168 samples at 48 kHz by default), reported to the host. Oversampling 2× or 4× adds its filter delay, also reported.</td></tr>
+    <tr><th>PRESETS</th><td>Eleven factory presets · save and save as, in the plug-in's own menu · A/B with copy · type-in values</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · one activation per Mac · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under Dynamics)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 Big Sur or later · Universal: Apple Silicon and Intel · Developer ID signed, notarized</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>ANANKE's dynamics core is the Pass-4 compressor from ROGERIAN's dialogue strip, lifted into its own plug-in the way PNEUMA took ROGERIAN's equaliser, and grown well past it: CREST, RELIEF, the shapeable sidechain, Mid-Side and EMBER are ANANKE's own.</p>
+    <p>No standalone app. ANANKE lives in your DAW.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -468,51 +574,17 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>DIALOGUE &amp; POST</b><p>ANANKE began as the final stage of a dialogue channel strip. RMS-leaning detection rides the syllable, CREST catches the plosive, and the image never shifts.</p></article>
-  <article><b>VOCALS</b><p>WARM and AUTO REL for a level that sits without pumping, RELIEF to keep the consonants alive, TUBE post for weight, and DELTA to check you have not taken the body.</p></article>
-  <article><b>DRUMS &amp; BASS</b><p>PUNCH, a fast attack and RELIEF up: the kit gets dense and the hits still crack. HOLD and EXT SC duck a bass under the kick; DIODE adds grit.</p></article>
-  <article><b>MIX BUS</b><p>Low ratio, wide knee, RANGE at a few dB and the SC HPF on: glue without the low end pumping the bus. MIX for parallel, M/S to hold the centre.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Feed-forward compressor with analog character (insert) · mono or stereo · optional sidechain input</td></tr>
-    <tr><th>DYNAMICS</th><td>THRESH −60–0 dB · RATIO 1:1–∞:1 · KNEE 0–24 dB · ATTACK 0.1–200 ms · RELEASE 5–1000 ms or AUTO (40–500 ms) · HOLD 0–500 ms · RANGE 0 to −60 dB / Off · RELIEF 0–100 %</td></tr>
-    <tr><th>DETECTION</th><td>Peak ↔ RMS blend, RMS window 1–50 ms · CREST path +3 to +30 dB above threshold, or off · LOOKAHEAD 0–20 ms · LINK 0–100 % · Stereo or Mid-Side</td></tr>
-    <tr><th>VOICE</th><td>CLEAN · WARM (optical) · PUNCH (fast VCA)</td></tr>
-    <tr><th>SIDECHAIN</th><td>Internal or external key · HPF 20–400 Hz · LPF 200 Hz–20 kHz · bell 200 Hz–8 kHz ±12 dB · LISTEN</td></tr>
-    <tr><th>CHARACTER</th><td>EMBER: TUBE · DIODE · BRIGHT · DRIVE 0–100 % · PRE or POST · ADAA anti-aliased, half-power makeup</td></tr>
-    <tr><th>OUTPUT</th><td>MAKEUP −12 to +24 dB · AUTO GAIN · MIX 0–100 %</td></tr>
-    <tr><th>METERING</th><td>Transfer curve · gain-reduction history with input / output waveforms, zoomable · input level ring on THRESH · integrated LUFS (BS.1770-4)</td></tr>
-    <tr><th>MONITORING</th><td>DELTA · CHARACTER DELTA · SC LISTEN</td></tr>
-    <tr><th>LATENCY</th><td>Equal to LOOKAHEAD, 0–20 ms (3.5 ms = 168 samples at 48 kHz by default), reported to the host. Oversampling 2× or 4× adds its filter delay, also reported.</td></tr>
-    <tr><th>PRESETS</th><td>Eleven factory presets · save and save as, in the plug-in's own menu · A/B with copy · type-in values</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · one activation per Mac · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under Dynamics)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 Big Sur or later · Universal: Apple Silicon and Intel · Developer ID signed, notarized</td></tr>
-  </table>
-  <div class="prose">
-    <p>ANANKE's dynamics core is the Pass-4 compressor from ROGERIAN's dialogue strip, lifted into its own plug-in the way PNEUMA took ROGERIAN's equaliser, and grown well past it: CREST, RELIEF, the shapeable sidechain, Mid-Side and EMBER are ANANKE's own.</p>
-    <p>No standalone app. ANANKE lives in your DAW.</p>
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow" id="price-ver">ANANKE · 1.3.1</div>
-  <p>A compressor that holds the level and leaves the transients, a crest path and a shapeable sidechain, three analog voices, and the tools to hear exactly what it changes. Nothing withheld.</p>
-  <div class="amt"><s>$99</s><strong>$45</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>ANANKE</b> · <s>$99</s> $45 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="https://www.kvraudio.com/marketplace/a-n-a-n-k-e-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire ANANKE on KVR · $45</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/ANANKE.dmg" data-trial="ANANKE" data-launch>Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS UNIVERSAL · VST3 / AU / AAX INCLUDED</div>
+  </span>
 </section>
 
 <footer><a href="store.html">STORE</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -744,6 +816,7 @@ function drawHistory(ctx, r, rb, opts) {
 
 // ---------- HERO ----------
 (() => {
+  if (!document.getElementById('hero')) return;
   const cv = document.getElementById('hero'), ctx = cv.getContext('2d');
   const W = cv.width, H = cv.height;
   const P = { T: -16, R: 3, W: 6, atk: 8, rel: 120, auto: true, voice: 1, range: -12, blend: .45, relief: .4, crest: 12, rmsMs: 10, hold: 0 };
@@ -1012,6 +1085,42 @@ const fmtMs = v => v < 10 ? v.toFixed(2) + ' ms' : v < 100 ? v.toFixed(1) + ' ms
   }
   draw();
 })();
+})();
+</script>
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
 })();
 </script>
 <script src="./download-gate.js"></script>

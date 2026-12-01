@@ -247,6 +247,42 @@ footer a:hover{color:var(--gold)}
 .hero > div:last-child{width:100%;max-width:400px;justify-self:center}
 .chips{display:flex;flex-wrap:wrap}
 .chip{white-space:nowrap;height:auto}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0;display:block;width:100%;max-width:100%;height:auto}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -269,15 +305,16 @@ footer a:hover{color:var(--gold)}
     <h1 class="wordmark">MOIR&Eacute;</h1>
     <div class="lede">
       <p>Two combs sliding through each other. MOIR&Eacute; is a real through-zero flanger: the wet delay sweeps past the dry signal instead of stopping short of it, so twice every cycle the two land on top of each other and the sound drops through a hole in itself.</p>
-      <p>Crossing zero costs latency, and MOIR&Eacute; tells you exactly how much, on its face and to your DAW. Switch THRU-ZERO off and the dry path runs live at zero latency. The display in the middle is computed from the same numbers as the sound, and it moves only when there is sound.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get MOIR&Eacute;</a>
-      <a class="btn ghost" href="#lab">Watch it cross zero</a>
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon and Intel</span><span class="chip">Stereo</span></div>
   </div>
-  <div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/moire/hero_v130.png?v=261107" width="2140" height="1634" alt="The MOIRÉ v1.3.0 panel on HOT TAPE: DEPTH, RATE and LFO SHAPE (SINE, TRI, RAND, SMOOTH, TAPE) on the left, the MOIRÉ FIELD display in the middle with NOTCH 299 HZ, SWEEP 0.3-2.5 MS and ORDERS 7 under it, FEEDBACK, MANUAL, SPREAD and MIX on the right above THRU-ZERO, INVERT and AUTO LEVEL set to CLIP, and a new bottom row with ENV, BARBER set to DOWN, RETRIG set to PLAY and DRIVE at 100 %">
+  </div>
+  <div hidden aria-hidden="true"><!-- old hero display, hidden 2026-12 (page scripts still draw into it) -->
     <div class="well">
       <div class="well-head"><span id="h-mode-cap">MOIRÉ FIELD · INIT</span>
       </div>
@@ -287,9 +324,37 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<section class="face-top" style="margin-block:0 var(--s6,56px)">
-  <img src="assets/moire/hero_v130.png?v=261107" width="2140" height="1634" alt="The MOIRÉ v1.3.0 panel on HOT TAPE: DEPTH, RATE and LFO SHAPE (SINE, TRI, RAND, SMOOTH, TAPE) on the left, the MOIRÉ FIELD display in the middle with NOTCH 299 HZ, SWEEP 0.3-2.5 MS and ORDERS 7 under it, FEEDBACK, MANUAL, SPREAD and MIX on the right above THRU-ZERO, INVERT and AUTO LEVEL set to CLIP, and a new bottom row with ENV, BARBER set to DOWN, RETRIG set to PLAY and DRIVE at 100 %">
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="MOIR&Eacute; at a glance">
+  <article><b>REAL THROUGH-ZERO</b><p>The wet delay sweeps past the dry signal, so twice every cycle the sound drops through a hole in itself.</p></article>
+  <article><b>HONEST LATENCY</b><p>Crossing zero costs latency, and MOIR&Eacute; shows exactly how much. Switch THRU-ZERO off for zero latency.</p></article>
+  <article><b>TWO COMBS</b><p>SPREAD sets the left and right combs apart, and the FIELD display shows them beating against each other.</p></article>
+  <article><b>DRAWN FROM THE SOUND</b><p>The display is computed from the same numbers as the audio, and moves only when there is sound.</p></article>
+  <article><b>CLICK-FREE MOVES</b><p>Every control is smoothed for automation, and INVERT crossfades over 5 ms instead of flipping.</p></article>
+  <article><b>AUTO LEVEL</b><p>Moving FEEDBACK changes the colour and leaves the volume alone.</p></article>
 </section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow">MOIR&Eacute; · 1.3.0</div>
+  <p>MOIR&Eacute; is calibrated and available for immediate deployment. Through zero, the full panel, both display modes and AUTO LEVEL, nothing withheld.</p>
+  <div class="amt"><s>$50</s><strong>$25</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://www.kvraudio.com/marketplace/m-o-i-r-e-by-theta-audio-research" target="_blank" rel="noopener">Acquire MOIR&Eacute; on KVR · $25</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/MOIRE.dmg" data-trial="MOIRE">Try 7 days free</a>
+  </div>
+  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED</div>
+</section>
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="MOIR&Eacute; details"><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="true"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div id="p-overview" hidden data-held="details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>Crossing zero costs latency, and MOIR&Eacute; tells you exactly how much, on its face and to your DAW. Switch THRU-ZERO off and the dry path runs live at zero latency. The display in the middle is computed from the same numbers as the sound, and it moves only when there is sound.</p></div></section>
 
 <!-- HOW IT WORKS -->
 <div class="sh" id="how">How it works</div>
@@ -339,6 +404,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>MIX ENGINEERS</b><p>The real tape-flange move on a bus or a vocal, with the latency it costs reported to your session. AUTO LEVEL keeps a resonant setting from winning an A/B on volume alone.</p></article>
+  <article><b>GUITAR &amp; SYNTHS</b><p>Positive feedback for the pitched jet, negative for the hollow one. TAPE JET and ZERO CROSS are the places to start.</p></article>
+  <article><b>DRUMS</b><p>A slow sweep across overheads or a loop, with SPREAD pulling it across the stereo field. Short MANUAL and high FEEDBACK make METAL COMB's ringing tone.</p></article>
+  <article><b>SOUND DESIGN</b><p>RAND steps through a fixed eighteen-position pattern. Add full feedback and every step rings at its own pitch, which is FRIKKIN LAZERBEAMS. Turn RATE up for a stutter.</p></article>
+</section>
+
+</div>
+
+<div id="p-features" hidden data-held="details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Features</h2>
 <!-- LAB -->
 <div class="sh" id="lab">The zero-cross lab</div>
 <section class="stack">
@@ -467,7 +544,43 @@ footer a:hover{color:var(--gold)}
     <div class="cap" id="al-cap">ILLUSTRATION · THE OFF CURVE IS COMPUTED: THE COMB'S LEVEL ON WHITE NOISE AT MIX 100 %, +10.1 dB AT ±95. THE 6.60 AND 2.43 dB FIGURES ARE MEASURED ON THE RELEASE HARNESS'S PROBE</div>
   </div>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Stereo through-zero flanger (insert)</td></tr>
+    <tr><th>CONTROLS</th><td>DEPTH · RATE · SHAPE · FEEDBACK · MANUAL · SPREAD · MIX · DRIVE · ENV · BARBER · RETRIG · THRU-ZERO · INVERT · AUTO LEVEL · BYPASS</td></tr>
+    <tr><th>DELAY</th><td>MANUAL 0.1–20 ms · sweep 2.9 ms at 100 % DEPTH · third-order Lagrange interpolation, left and right independent</td></tr>
+    <tr><th>LFO</th><td>0.02–8 Hz · SINE, TRI, RAND (18-step fixed pattern), SMOOTH, TAPE · BARBER UP or DOWN for an endless sweep · RETRIG on HIT or PLAY · right channel 0–180° ahead (SPREAD)</td></tr>
+    <tr><th>FEEDBACK</th><td>Bipolar, −95 to +95 %</td></tr>
+    <tr><th>THRU-ZERO</th><td>Dry path delayed to the sweep midpoint, rounded to whole samples and reported to the host · off: zero latency</td></tr>
+    <tr><th>LATENCY</th><td>THRU-ZERO on: MANUAL + 1.45 ms × DEPTH, up to 21.45 ms (76 samples at 48 kHz at the defaults) · off: 0 · the same in every AUTO LEVEL mode</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>OUTPUT</th><td>AUTO LEVEL: OFF · TRANSPARENT · GLUE · CLIP, −0.3 dBFS ceiling, no added latency</td></tr>
+    <tr><th>DISPLAY</th><td>MOIRÉ FIELD (two meshes, 0–10 kHz) · lit by a 64-band analysis of the input</td></tr>
+    <tr><th>CHANNELS</th><td>Stereo in, stereo out</td></tr>
+    <tr><th>PRESETS</th><td>Thirteen factory sounds (INIT, TAPE JET, ZERO CROSS, BARBER SLOW, METAL COMB, WIDE WASH, PINBACKER, FRIKKIN LAZERBEAMS, ENDLESS RISE, ENDLESS FALL, HOT TAPE, DRUM ZIP, WANDER); your own presets with save and save as</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>MOIR&Eacute; shares its AUTO LEVEL output stage with the rest of the Theorem Collection, so level-matched A/Bs work the same way across THETA's plug-ins.</p>
+    <p>No chorus voices, no modulation matrix, no tempo grid. Two delay lines per channel, one LFO, and a display that shows what they are doing.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -481,52 +594,19 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>MIX ENGINEERS</b><p>The real tape-flange move on a bus or a vocal, with the latency it costs reported to your session. AUTO LEVEL keeps a resonant setting from winning an A/B on volume alone.</p></article>
-  <article><b>GUITAR &amp; SYNTHS</b><p>Positive feedback for the pitched jet, negative for the hollow one. TAPE JET and ZERO CROSS are the places to start.</p></article>
-  <article><b>DRUMS</b><p>A slow sweep across overheads or a loop, with SPREAD pulling it across the stereo field. Short MANUAL and high FEEDBACK make METAL COMB's ringing tone.</p></article>
-  <article><b>SOUND DESIGN</b><p>RAND steps through a fixed eighteen-position pattern. Add full feedback and every step rings at its own pitch, which is FRIKKIN LAZERBEAMS. Turn RATE up for a stutter.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Stereo through-zero flanger (insert)</td></tr>
-    <tr><th>CONTROLS</th><td>DEPTH · RATE · SHAPE · FEEDBACK · MANUAL · SPREAD · MIX · DRIVE · ENV · BARBER · RETRIG · THRU-ZERO · INVERT · AUTO LEVEL · BYPASS</td></tr>
-    <tr><th>DELAY</th><td>MANUAL 0.1–20 ms · sweep 2.9 ms at 100 % DEPTH · third-order Lagrange interpolation, left and right independent</td></tr>
-    <tr><th>LFO</th><td>0.02–8 Hz · SINE, TRI, RAND (18-step fixed pattern), SMOOTH, TAPE · BARBER UP or DOWN for an endless sweep · RETRIG on HIT or PLAY · right channel 0–180° ahead (SPREAD)</td></tr>
-    <tr><th>FEEDBACK</th><td>Bipolar, −95 to +95 %</td></tr>
-    <tr><th>THRU-ZERO</th><td>Dry path delayed to the sweep midpoint, rounded to whole samples and reported to the host · off: zero latency</td></tr>
-    <tr><th>LATENCY</th><td>THRU-ZERO on: MANUAL + 1.45 ms × DEPTH, up to 21.45 ms (76 samples at 48 kHz at the defaults) · off: 0 · the same in every AUTO LEVEL mode</td></tr>
-    <tr><th>OUTPUT</th><td>AUTO LEVEL: OFF · TRANSPARENT · GLUE · CLIP, −0.3 dBFS ceiling, no added latency</td></tr>
-    <tr><th>DISPLAY</th><td>MOIRÉ FIELD (two meshes, 0–10 kHz) · lit by a 64-band analysis of the input</td></tr>
-    <tr><th>CHANNELS</th><td>Stereo in, stereo out</td></tr>
-    <tr><th>PRESETS</th><td>Thirteen factory sounds (INIT, TAPE JET, ZERO CROSS, BARBER SLOW, METAL COMB, WIDE WASH, PINBACKER, FRIKKIN LAZERBEAMS, ENDLESS RISE, ENDLESS FALL, HOT TAPE, DRUM ZIP, WANDER); your own presets with save and save as</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized</td></tr>
-  </table>
-  <div class="prose">
-    <p>MOIR&Eacute; shares its AUTO LEVEL output stage with the rest of the Theorem Collection, so level-matched A/Bs work the same way across THETA's plug-ins.</p>
-    <p>No chorus voices, no modulation matrix, no tempo grid. Two delay lines per channel, one LFO, and a display that shows what they are doing.</p>
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow">MOIR&Eacute; · 1.0.0</div>
-  <p>MOIR&Eacute; is calibrated and available for immediate deployment. Through zero, the full panel, both display modes and AUTO LEVEL, nothing withheld.</p>
-  <div class="amt"><s>$50</s><strong>$25</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>MOIR&Eacute;</b> · <s>$50</s> $25 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="https://www.kvraudio.com/marketplace/m-o-i-r-e-by-theta-audio-research" target="_blank" rel="noopener">Acquire MOIR&Eacute; on KVR · $25</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/MOIRE.dmg" data-trial="MOIRE">Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED</div>
+  </span>
 </section>
+
 <footer><a href="color_collection.html">PART OF THE THEOREM COLLECTION</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
 </div>
 
@@ -859,6 +939,42 @@ requestAnimationFrame(frame);
 })();
 </script>
 
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
+})();
+</script>
 <script src="./download-gate.js"></script>
 </body>
 </html>

@@ -241,6 +241,42 @@ footer a:hover{color:var(--gold)}
 .hero > div:last-child{width:100%;max-width:400px;justify-self:center}
 .chips{display:flex;flex-wrap:wrap}
 .chip{white-space:nowrap;height:auto}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0;display:block;width:100%;max-width:100%;height:auto}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -269,15 +305,16 @@ footer a:hover{color:var(--gold)}
     <h2>Turn sound <em>into geometry.</em></h2>
     <div class="lede">
       <p>EUCLID splits your stereo mix into 513 frequencies and gives each one a point on a plane: where it sits in the spectrum one way, how wide it is the other. Then it moves the whole plane at once. Shear it, scale it, rotate it, and every frequency's width follows the geometry.</p>
-      <p>The point's second coordinate is not thrown away. It sets that frequency's own delay tap, so one turn of ROTATION trades width for time across the whole spectrum. The Mid is never touched, so the mix folds to mono exactly as it went in.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get EUCLID</a>
-      <a class="btn ghost" href="#lab">Move the field</a>
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon and Intel</span><span class="chip">Windows · VST3</span></div>
   </div>
-  <div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/euclid/euclid_v113_panel.png?v=261106" width="2140" height="1730" alt="The EUCLID panel, v1.1.3: RADIUS and ORIGIN on the left with SPIN, ORBIT and WARP under them and the FREEZE and HOST pills, the field display in the middle with the input floating over a floor plate, ANGLE, ROTATION, RATIO, SPAN, SYMMETRY and GRAVITY on the right, the DELAY FIELD row with ORBIT RATE, DELAY, FEEDBACK, DEPTH, MIX and OUTPUT along the bottom, and BYPASS, AUTO LEVEL and the licence line in the footer">
+  </div>
+  <div hidden aria-hidden="true"><!-- old hero display, hidden 2026-12 (page scripts still draw into it) -->
     <div class="well">
       <div class="well-head"><span>FIELD · FACTORY PRESETS</span>
         <span class="seg" role="group" aria-label="Factory preset for the hero display" id="heroPresets"></span>
@@ -290,9 +327,39 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<section class="face-top" style="margin-block:0 var(--s6,56px)">
-  <img src="assets/euclid/euclid_v113_panel.png?v=261106" width="2140" height="1730" alt="The EUCLID panel, v1.1.3: RADIUS and ORIGIN on the left with SPIN, ORBIT and WARP under them and the FREEZE and HOST pills, the field display in the middle with the input floating over a floor plate, ANGLE, ROTATION, RATIO, SPAN, SYMMETRY and GRAVITY on the right, the DELAY FIELD row with ORBIT RATE, DELAY, FEEDBACK, DEPTH, MIX and OUTPUT along the bottom, and BYPASS, AUTO LEVEL and the licence line in the footer">
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="EUCLID at a glance">
+  <article><b>513 FREQUENCIES ON A PLANE</b><p>Each frequency gets a point: where it sits in the spectrum one way, how wide it is the other.</p></article>
+  <article><b>SHEAR, SCALE, ROTATE</b><p>Move the whole plane at once and every frequency's width follows the geometry.</p></article>
+  <article><b>WIDTH INTO TIME</b><p>The second coordinate sets each frequency's own delay tap, so ROTATION trades width for time.</p></article>
+  <article><b>MONO SAFE</b><p>The Mid is never touched, so the mix folds to mono exactly as it went in.</p></article>
+  <article><b>A LIVE FIELD</b><p>The display draws what the audio has just measured: your input above, EUCLID's output on the floor.</p></article>
+  <article><b>AUTO LEVEL</b><p>Holds the output at your input level, so widening changes the image and not the volume.</p></article>
 </section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow">EUCLID</div>
+  <p>EUCLID is calibrated and available for immediate deployment. The full field, the delay, the Side-spectrum set and AUTO LEVEL, nothing withheld.</p>
+  <div class="amt"><s>$50</s><strong>$25</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="https://www.kvraudio.com/marketplace/e-u-c-l-i-d-by-theta-audio-research" target="_blank" rel="noopener">Acquire EUCLID on KVR · $25</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/EUCLID.dmg" data-trial="EUCLID">Try 7 days free</a>
+  </div>
+  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED · WINDOWS VST3</div>
+  
+</section>
+
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="EUCLID details"><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="true"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div id="p-overview" hidden data-held="details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>The point's second coordinate is not thrown away. It sets that frequency's own delay tap, so one turn of ROTATION trades width for time across the whole spectrum. The Mid is never touched, so the mix folds to mono exactly as it went in.</p></div></section>
 
 <!-- HOW IT WORKS -->
 <div class="sh" id="beforeafter">Before and after</div>
@@ -354,6 +421,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>MIX ENGINEERS</b><p>WIDE FIELD opens the top of a mix while the low end stays centred, in one move instead of four bands. MONO FOLD and RADIUS 0 check the centre. AUTO LEVEL keeps width from winning on volume.</p></article>
+  <article><b>MASTERING</b><p>Small ANGLE with ORIGIN low tilts width with frequency, and the Mid is never touched, so the mono fold is exactly what came in. Every setting nulls back to the input when you return it.</p></article>
+  <article><b>SOUND DESIGN</b><p>FIELD SPIN and TOTAL COLLAPSE turn the delay field and ORBIT into moving spectral echoes. FREEZE holds a halo under a live part, and WARP turns the width into a harmony.</p></article>
+  <article><b>PRODUCERS</b><p>SPIN makes a mono synth or vocal wide without a chorus. SYNC locks ORBIT and DELAY to the song, so the field turns on the bar and the echoes land on the grid.</p></article>
+</section>
+
+</div>
+
+<div id="p-features" hidden data-held="details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Features</h2>
 <!-- LAB -->
 <div class="sh" id="lab">The field lab</div>
 <section class="stack">
@@ -503,7 +582,43 @@ footer a:hover{color:var(--gold)}
     <div class="cap">ILLUSTRATION · THE 14.35, 0.01 AND 0.02 dB FIGURES ARE MEASURED IN THE RELEASE HARNESS (RADIUS 4, RATIO 0.5, QUIET PROBE)</div>
   </div>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Geometric stereo processor and spectral delay (insert)</td></tr>
+    <tr><th>ENGINE</th><td>1024-point square-root Hann STFT, 75 % overlap, per-bin Mid/Side, Side rebuilt with its own phase</td></tr>
+    <tr><th>GEOMETRY</th><td>RADIUS · ORIGIN · ANGLE · ROTATION · RATIO · SPAN · SYMMETRY · GRAVITY</td></tr>
+    <tr><th>SIDE SPECTRUM</th><td>SPIN · WARP (±12 st) · FREEZE · ORBIT (±90°) · ORBIT RATE (0.25–30 s)</td></tr>
+    <tr><th>DELAY FIELD</th><td>DELAY 5–1500 ms · FEEDBACK 0–95 % · DEPTH · one tap per bin, set by the field · SYNC FREE, 1/4, 1/2, 1, 2 or 4 BARS</td></tr>
+    <tr><th>OUTPUT</th><td>MIX · OUTPUT · AUTO LEVEL: OFF · TRANSPARENT · GLUE · CLIP, −0.3 dBTP ceiling · BYPASS</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>LATENCY</th><td>1060 samples at every rate and in every mode, reported to the host</td></tr>
+    <tr><th>CHANNELS</th><td>Stereo in, stereo out</td></tr>
+    <tr><th>DISPLAY</th><td>Field display: 96 × 32 input and output fields, 128 bending threads, loudest-band callouts, live correlation, 30 Hz · drag to turn · window resizes 50–150 %</td></tr>
+    <tr><th>PRESETS</th><td>Six factory fields (INIT, WIDE FIELD, MONO FOLD, SPECTRAL TILT, FIELD SPIN, TOTAL COLLAPSE); your own presets with save and save as</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized<br>Windows 10 or later (VST3)</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>EUCLID shares its AUTO LEVEL output stage with CINDER, GIRE and CONCORD, so level-matched A/Bs work the same way across THETA's plug-ins.</p>
+    <p>No chorus, no Haas trick, no fixed crossover bands. One coordinate transform over every frequency, with both of its outputs audible.</p>
+    
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -518,52 +633,17 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>MIX ENGINEERS</b><p>WIDE FIELD opens the top of a mix while the low end stays centred, in one move instead of four bands. MONO FOLD and RADIUS 0 check the centre. AUTO LEVEL keeps width from winning on volume.</p></article>
-  <article><b>MASTERING</b><p>Small ANGLE with ORIGIN low tilts width with frequency, and the Mid is never touched, so the mono fold is exactly what came in. Every setting nulls back to the input when you return it.</p></article>
-  <article><b>SOUND DESIGN</b><p>FIELD SPIN and TOTAL COLLAPSE turn the delay field and ORBIT into moving spectral echoes. FREEZE holds a halo under a live part, and WARP turns the width into a harmony.</p></article>
-  <article><b>PRODUCERS</b><p>SPIN makes a mono synth or vocal wide without a chorus. SYNC locks ORBIT and DELAY to the song, so the field turns on the bar and the echoes land on the grid.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Geometric stereo processor and spectral delay (insert)</td></tr>
-    <tr><th>ENGINE</th><td>1024-point square-root Hann STFT, 75 % overlap, per-bin Mid/Side, Side rebuilt with its own phase</td></tr>
-    <tr><th>GEOMETRY</th><td>RADIUS · ORIGIN · ANGLE · ROTATION · RATIO · SPAN · SYMMETRY · GRAVITY</td></tr>
-    <tr><th>SIDE SPECTRUM</th><td>SPIN · WARP (±12 st) · FREEZE · ORBIT (±90°) · ORBIT RATE (0.25–30 s)</td></tr>
-    <tr><th>DELAY FIELD</th><td>DELAY 5–1500 ms · FEEDBACK 0–95 % · DEPTH · one tap per bin, set by the field · SYNC FREE, 1/4, 1/2, 1, 2 or 4 BARS</td></tr>
-    <tr><th>OUTPUT</th><td>MIX · OUTPUT · AUTO LEVEL: OFF · TRANSPARENT · GLUE · CLIP, −0.3 dBTP ceiling · BYPASS</td></tr>
-    <tr><th>LATENCY</th><td>1060 samples at every rate and in every mode, reported to the host</td></tr>
-    <tr><th>CHANNELS</th><td>Stereo in, stereo out</td></tr>
-    <tr><th>DISPLAY</th><td>Field display: 96 × 32 input and output fields, 128 bending threads, loudest-band callouts, live correlation, 30 Hz · drag to turn · window resizes 50–150 %</td></tr>
-    <tr><th>PRESETS</th><td>Six factory fields (INIT, WIDE FIELD, MONO FOLD, SPECTRAL TILT, FIELD SPIN, TOTAL COLLAPSE); your own presets with save and save as</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized<br>Windows 10 or later (VST3)</td></tr>
-  </table>
-  <div class="prose">
-    <p>EUCLID shares its AUTO LEVEL output stage with CINDER, GIRE and CONCORD, so level-matched A/Bs work the same way across THETA's plug-ins.</p>
-    <p>No chorus, no Haas trick, no fixed crossover bands. One coordinate transform over every frequency, with both of its outputs audible.</p>
-    
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow">EUCLID</div>
-  <p>EUCLID is calibrated and available for immediate deployment. The full field, the delay, the Side-spectrum set and AUTO LEVEL, nothing withheld.</p>
-  <div class="amt"><s>$50</s><strong>$25</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>EUCLID</b> · <s>$50</s> $25 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="https://www.kvraudio.com/marketplace/e-u-c-l-i-d-by-theta-audio-research" target="_blank" rel="noopener">Acquire EUCLID on KVR · $25</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/EUCLID.dmg" data-trial="EUCLID">Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED · WINDOWS VST3</div>
-  
+  </span>
 </section>
 
 <footer><a href="color_collection.html">PART OF THE THEOREM COLLECTION</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -1131,6 +1211,42 @@ requestAnimationFrame(frame);
 
 </script>
 
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
+})();
+</script>
 <script src="./download-gate.js"></script>
 </body>
 </html>

@@ -198,6 +198,42 @@ footer a:hover{color:var(--gold)}
 .code{font-family:var(--f-mono);color:var(--gold-hot);letter-spacing:.12em}
 .tabshot{margin:var(--s6) 0 0 0;display:grid;gap:var(--s5)} .tabshot img{display:block;width:100%;height:auto;border-radius:8px} .tabshot.trio{grid-template-columns:repeat(3,minmax(0,1fr))} @media (max-width:800px){.tabshot.trio{grid-template-columns:1fr}}
 [data-launch][hidden]{display:none !important}
+
+/* ---- tabbed layout (2026-12 trial) ---- */
+.hero{align-items:start}
+.hero-face{padding-top:4px;min-width:0}
+.hero-face img{display:block;width:100%;height:auto;border:0}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot)}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot);border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -221,7 +257,6 @@ footer a:hover{color:var(--gold)}
     <h1 class="wordmark">BARYON</h1>
     <div class="lede">
       <p>BARYON listens to the bass you have and plays the bass underneath it. A three-band generator tracks the low end and divides it down an octave, a third or a fourth. A second engine, modelled on the NEVE DFC console's synthesizer, finds the true fundamental of a bass line and plays any interval from unison to two octaves below it.</p>
-      <p>Around the generators sit the tools that make new low end sit in a mix: PUNCH and TONE, an EDGE saturator for the sub alone, a beat-locked LFO, dynamic EQ before and after, ANANKE compression, a gate and a true look-ahead limiter.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get BARYON</a>
@@ -229,19 +264,41 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon &amp; Intel</span><span class="chip">Mono · Stereo</span></div>
   </div>
-  <div>
-    <div class="well">
-      <div class="well-head"><span>WATERFALL · 20 Hz – 1 kHz · LIVE</span><span>OUTPUT</span></div>
-      <div class="crt"><canvas id="hero" width="1040" height="640" aria-label="BARYON's waterfall display, drawn as the plug-in draws it: frequency runs left to right from 20 hertz to 1 kilohertz, time runs back into the screen. A bass line and kick run through it, and the sub BARYON generates raises the ridges at the far left, an octave under each note."></canvas></div>
-      <div class="well-foot"><span>NOTE <b id="h-note">-</b></span><span>SUB <b id="h-sub">-</b></span><span>ADDED <b id="h-add">-</b></span></div>
-    </div>
+  <div class="hero-face"><img fetchpriority="high" src="assets/baryon/hero_v110.png?v=261106c" alt="The BARYON panel in its GLASS skin: the module tabs over the live waterfall with the SRC, POST and ADDED readouts, the three band cells with LEVEL, LOW, HIGH and RATIO, and the GENERATOR and CONTROLS sections" width="2324" height="1410"></div>
+</section>
+
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="BARYON at a glance">
+  <article><b>MADE FOR THE SUBWOOFER</b><p>BARYON writes the octave your subwoofer is there to play. BASS MONO keeps the new sub centred, and a true look-ahead limiter sets its ceiling.</p></article>
+  <article><b>TWO GENERATORS</b><p>A three-band divider (÷2, ÷3, ÷4) like the classic hardware boxes, or ROOT, a DFC-style tracker that finds the true fundamental.</p></article>
+  <article><b>LOCKED TO THE NOTE</b><p>Identical hits give identical subs. New notes retune in 5 ms, slides glide, and a sub gate stops noise from droning.</p></article>
+  <article><b>A FINISHED LOW END</b><p>Dynamic EQ before and after, ANANKE compression, a gate and a true look-ahead limiter, all built for the bottom octave.</p></article>
+  <article><b>MOVES IN TIME</b><p>A beat-locked LFO makes the sub breathe, pulse or pump, on the sub alone or on the whole signal.</p></article>
+  <article><b>SIMPLE VIEW</b><p>One click folds every tab onto one page of six cards. The full depth stays one click away.</p></article>
+</section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow">BARYON · 1.3.1 · DSP v14</div>
+  <p>Two generators, the full sub-shaping chain, dynamic EQ before and after, ANANKE compression, a gate and a true look-ahead limiter. Nothing withheld.</p>
+  <div class="amt"><s>$99</s><strong>$45</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="https://www.kvraudio.com/product/b-a-r-y-o-n-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire BARYON on KVR · $45</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/BARYON.dmg" data-trial="BARYON" data-launch>Try 7 days free</a>
   </div>
+  <div class="cap">MACOS APPLE SILICON &amp; INTEL · VST3 / AU / AAX INCLUDED</div>
 </section>
 
-<section class="face-top" style="margin-top:var(--s6)">
-  <img src="assets/baryon/hero_v110.png?v=261106c" alt="The BARYON panel in its GLASS skin: the module tabs over the live waterfall with the SRC, POST and ADDED readouts, the three band cells with LEVEL, LOW, HIGH and RATIO, and the GENERATOR and CONTROLS sections" width="2324" height="1410">
-</section>
 
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="BARYON details"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button><button type="button" role="tab" id="t-features" aria-controls="p-features" aria-selected="false" tabindex="-1">Features</button><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="false" tabindex="-1"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div class="tabpanel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>Around the generators sit the tools that make new low end sit in a mix: PUNCH and TONE, an EDGE saturator for the sub alone, a beat-locked LFO, dynamic EQ before and after, ANANKE compression, a gate and a true look-ahead limiter.</p></div></section>
 <div class="sh" id="simple">Simple view</div>
 <section class="stack">
   <div class="prose"><p>Press SIMPLE in the masthead and every tab folds onto one page. Six cards read in the order the signal runs: make the sub with SUB, CHARACTER and MOVEMENT, then finish it with EQ, DYNAMICS and OUTPUT. Each card holds the controls you reach for most, and the EQ keeps its full graphic, so you still drag the nodes and watch the dynamic bells move.</p>
@@ -314,6 +371,27 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>BASS &amp; KICK</b><p>Put weight under a DI bass that never had it, or tighten a kick with PUNCH. Identical hits give identical subs, so a loop stays steady.</p></article>
+  <article><b>808 &amp; SYNTH BASS</b><p>ROOT at 0 st reinforces the fundamental of a slide without fighting it; −12 st adds the octave under it and follows every bend.</p></article>
+  <article><b>POST &amp; LFE</b><p>Build a sub feed from a full mix or a stem: focus the source with EQ IN, generate, and finish it with the gate and the limiter's ceiling.</p></article>
+  <article><b>SOUND DESIGN</b><p>Two octaves down, OCT fuzz on top, an LFO pumping in time and EDGE pushed hard. The low end as an instrument.</p></article>
+</section>
+
+<div class="sh" id="skins">Skins</div>
+<section class="stack">
+  <p>GLASS is the default. SYNTHWAVE and ARCADE recolour the whole reactor, the band cells and every control without moving a pixel.</p>
+  <div class="two">
+    <figure style="margin:0"><img src="assets/baryon/skin_synthwave.png?v=261029" width="1116" height="659" alt="BARYON in the SYNTHWAVE skin" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"><figcaption class="cap">SYNTHWAVE</figcaption></figure>
+    <figure style="margin:0"><img src="assets/baryon/skin_arcade.png?v=261029" width="1116" height="659" alt="BARYON in the ARCADE skin" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"><figcaption class="cap">ARCADE</figcaption></figure>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-features" aria-labelledby="t-features">
+<h2 class="tp-title">Features</h2>
 <!-- 3-BAND -->
 <div class="sh" id="generator">The classic generator</div>
 <section class="stack">
@@ -484,16 +562,40 @@ footer a:hover{color:var(--gold)}
   <figure class="tabshot trio"><img src="assets/baryon/dynamics_v012.png?v=261029" alt="The DYNAMICS tab" width="1116" height="659" loading="lazy"><img src="assets/baryon/eq_v012.png?v=261029" alt="The EQ tab" width="1116" height="659" loading="lazy"><img src="assets/baryon/output_v012.png?v=261029" alt="The OUTPUT tab" width="1116" height="659" loading="lazy"></figure>
 </section>
 
-<!-- LICENCE -->
-<div class="sh" id="skins">Skins</div>
-<section class="stack">
-  <p>GLASS is the default. SYNTHWAVE and ARCADE recolour the whole reactor, the band cells and every control without moving a pixel.</p>
-  <div class="two">
-    <figure style="margin:0"><img src="assets/baryon/skin_synthwave.png?v=261029" width="1116" height="659" alt="BARYON in the SYNTHWAVE skin" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"><figcaption class="cap">SYNTHWAVE</figcaption></figure>
-    <figure style="margin:0"><img src="assets/baryon/skin_arcade.png?v=261029" width="1116" height="659" alt="BARYON in the ARCADE skin" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"><figcaption class="cap">ARCADE</figcaption></figure>
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Subharmonic generator with dynamic EQ, compression, saturation, LFO, gate and look-ahead limiter (insert)</td></tr>
+    <tr><th>3-BAND</th><td>3 bands · 20–300 Hz edges · DIVIDE / SYNTH / HYBRID · ÷2 / ÷3 / ÷4 · level 0–200 % · solo</td></tr>
+    <tr><th>ROOT</th><td>2 bands · capture 15–160 Hz · width ±1–12 st · 0 to −24 semitones · YIN fundamental tracking · OCT layer</td></tr>
+    <tr><th>SUB</th><td>SUB LEVEL 0–200 % · SUB GATE −80 to −20 dB · PUNCH 20–120 Hz · TONE 40–160 Hz · EDGE 0–24 dB, 6 curves · BASS MONO · WIDTH</td></tr>
+    <tr><th>EQ</th><td>Input and output: 24 dB/oct HPF and LPF, one dynamic bell · LINK · LISTEN</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>DYNAMICS</th><td>ANANKE true-RMS compressor · gate · true look-ahead brickwall limiter</td></tr>
+    <tr><th>LATENCY</th><td>Limiter look-ahead (0–5 ms, 1.5 ms default) plus the oversampler's delay when SAT runs at 2× or 4×. All reported to the host.</td></tr>
+    <tr><th>CHANNELS</th><td>Mono or stereo</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under Harmonic)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · universal: Apple Silicon and Intel · Developer ID signed, notarized</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>All of BARYON's DSP is written from scratch, with no third-party DSP libraries. Its engine laws are a test suite of 135 assertions that runs on every build, including the torture tests quoted on this page.</p>
+    <p>No standalone app ships. BARYON lives in your DAW.</p>
   </div>
 </section>
 
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <div class="sh" id="licence">The licence</div>
 <section class="two">
   <div class="prose">
@@ -506,48 +608,17 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>BASS &amp; KICK</b><p>Put weight under a DI bass that never had it, or tighten a kick with PUNCH. Identical hits give identical subs, so a loop stays steady.</p></article>
-  <article><b>808 &amp; SYNTH BASS</b><p>ROOT at 0 st reinforces the fundamental of a slide without fighting it; −12 st adds the octave under it and follows every bend.</p></article>
-  <article><b>POST &amp; LFE</b><p>Build a sub feed from a full mix or a stem: focus the source with EQ IN, generate, and finish it with the gate and the limiter's ceiling.</p></article>
-  <article><b>SOUND DESIGN</b><p>Two octaves down, OCT fuzz on top, an LFO pumping in time and EDGE pushed hard. The low end as an instrument.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Subharmonic generator with dynamic EQ, compression, saturation, LFO, gate and look-ahead limiter (insert)</td></tr>
-    <tr><th>3-BAND</th><td>3 bands · 20–300 Hz edges · DIVIDE / SYNTH / HYBRID · ÷2 / ÷3 / ÷4 · level 0–200 % · solo</td></tr>
-    <tr><th>ROOT</th><td>2 bands · capture 15–160 Hz · width ±1–12 st · 0 to −24 semitones · YIN fundamental tracking · OCT layer</td></tr>
-    <tr><th>SUB</th><td>SUB LEVEL 0–200 % · SUB GATE −80 to −20 dB · PUNCH 20–120 Hz · TONE 40–160 Hz · EDGE 0–24 dB, 6 curves · BASS MONO · WIDTH</td></tr>
-    <tr><th>EQ</th><td>Input and output: 24 dB/oct HPF and LPF, one dynamic bell · LINK · LISTEN</td></tr>
-    <tr><th>DYNAMICS</th><td>ANANKE true-RMS compressor · gate · true look-ahead brickwall limiter</td></tr>
-    <tr><th>LATENCY</th><td>Limiter look-ahead (0–5 ms, 1.5 ms default) plus the oversampler's delay when SAT runs at 2× or 4×. All reported to the host.</td></tr>
-    <tr><th>CHANNELS</th><td>Mono or stereo</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under Harmonic)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · universal: Apple Silicon and Intel · Developer ID signed, notarized</td></tr>
-  </table>
-  <div class="prose">
-    <p>All of BARYON's DSP is written from scratch, with no third-party DSP libraries. Its engine laws are a test suite of 135 assertions that runs on every build, including the torture tests quoted on this page.</p>
-    <p>No standalone app ships. BARYON lives in your DAW.</p>
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow">BARYON · 1.3.1 · DSP v14</div>
-  <p>Two generators, the full sub-shaping chain, dynamic EQ before and after, ANANKE compression, a gate and a true look-ahead limiter. Nothing withheld.</p>
-  <div class="amt"><s>$99</s><strong>$45</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
-    <a class="btn primary" href="#kvr-pending" target="_blank" rel="noopener" data-launch hidden>Acquire BARYON on KVR · $45</a>
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>BARYON</b> · <s>$99</s> $45 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
+    <a class="btn primary" href="https://www.kvraudio.com/product/b-a-r-y-o-n-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire on KVR · $45</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/BARYON.dmg" data-trial="BARYON" data-launch>Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS APPLE SILICON &amp; INTEL · VST3 / AU / AAX INCLUDED</div>
+  </span>
 </section>
 
 <footer><a href="store.html">STORE</a><span>THETA AUDIO RESEARCH // 2026 · BARYON 1.3.1 · DSP v14</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -629,7 +700,7 @@ function label(ctx, s, x, y, col, size, align) { ctx.fillStyle = col; ctx.font =
 
 // ---------- HERO: the waterfall ----------
 (() => {
-  const cv = document.getElementById('hero'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const cv = document.getElementById('hero'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
   const NB = 150, NR = 34, FL = Math.log10(20), FR = Math.log10(1000) - FL;
   const BF = Array.from({ length: NB }, (_, i) => Math.pow(10, FL + i / (NB - 1) * FR));
   const rows = []; for (let j = 0; j < NR; j++) rows.push(new Float32Array(NB).fill(-90));
@@ -982,6 +1053,42 @@ function dftMag(x, freqs, len, step) {
   }
   draw();
 })();
+})();
+</script>
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
 })();
 </script>
 <script src="./download-gate.js"></script>

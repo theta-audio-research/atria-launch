@@ -224,6 +224,42 @@ footer a:hover{color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){.path .flow{animation:none}}
 [data-launch][hidden]{display:none !important}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -247,7 +283,6 @@ footer a:hover{color:var(--gold)}
     <h1 class="wordmark">PNEUMA</h1>
     <div class="lede">
       <p>Sixteen analog-matched bands, each with its own two-way dynamics and its own PUSH: a knob that drives that band's region, and only that region, into tube, tape or clip harmonics. Warm the low mids, put a little edge on the presence band, and leave the rest of the mix clean.</p>
-      <p>Behind the curves sit three independent analog modules, BODY, AIR and SAT, and a choice of zero or linear phase. With PUSH at 0, a band adds nothing at all: the null is exact.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get PNEUMA</a>
@@ -255,27 +290,50 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS 11+ · Apple Silicon and Intel</span></div>
   </div>
-  <div>
-    <div class="well">
-      <div class="well-head"><span>FREQUENCY RESPONSE · ANALYZER</span><span>±12 dB</span></div>
-      <canvas id="hero" width="1200" height="520" role="img" aria-label="Animated PNEUMA frequency display with input and output spectra and seven EQ nodes"></canvas>
-      <div class="well-foot"><span>INPUT <b style="color:#d86180">PRE</b></span><span>OUTPUT <b style="color:#8bd0df">POST</b></span><span>GLASS <b>7 BANDS</b></span></div>
-    </div>
-    <div class="tagline">ROSE IS INPUT · CYAN IS OUTPUT · EMBER IS PUSH HEAT</div>
-  </div>
-</section>
-
-<section class="face-top">
+  <div class="hero-face face-top">
   <div class="pn-fold">
-    <img class="pn-top" src="assets/pneuma/hero_v130_neutral.webp?v=261109" alt="The PNEUMA v1.3.0 panel in its DARK skin: the EQ graph with its analyzer and seven bands, the CHARACTER switch, the selected band strip, and the BODY, SATURATION and AIR plates. It opens on the NEUTRAL character with the plates showing, folds the plates away, then steps through COOL, SHARP and MUSICAL, and the EQ curve changes with each." width="1716" height="1504">
+    <img fetchpriority="high" class="pn-top" src="assets/pneuma/hero_v130_neutral.webp?v=261109" alt="The PNEUMA v1.3.0 panel in its DARK skin: the EQ graph with its analyzer and seven bands, the CHARACTER switch, the selected band strip, and the BODY, SATURATION and AIR plates. It opens on the NEUTRAL character with the plates showing, folds the plates away, then steps through COOL, SHARP and MUSICAL, and the EQ curve changes with each." width="1716" height="1504">
     <img class="pn-char pn-cool" src="assets/pneuma/hero_v130_cool.webp?v=261109" alt="" width="1588" height="576">
     <img class="pn-char pn-sharp" src="assets/pneuma/hero_v130_sharp.webp?v=261109" alt="" width="1588" height="576">
     <img class="pn-char pn-musical" src="assets/pneuma/hero_v130_musical.webp?v=261109" alt="" width="1588" height="576">
     <img class="pn-color" src="assets/pneuma/hero_v130_color_closed.webp?v=261109" alt="" width="210" height="30">
     <div class="pn-cap" aria-hidden="true"></div>
   </div>
+  </div>
 </section>
 
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="PNEUMA at a glance">
+  <article><b>SIXTEEN BANDS</b><p>Analog-matched bells, shelves, cuts, notches, tilts and more, each on stereo, mid, side, left or right.</p></article>
+  <article><b>PUSH ON EVERY BAND</b><p>Drive one band's region into TUBE, TAPE or CLIP harmonics and leave the rest clean. PUSH 0 is an exact null.</p></article>
+  <article><b>TWO-WAY DYNAMICS</b><p>Each band's own detector rides its gain down when it gets loud, up when it goes quiet, or both.</p></article>
+  <article><b>SEE THE HEAT</b><p>Wherever PUSH adds harmonics, the EQ curve blooms in ember: brighter and redder the more it adds.</p></article>
+  <article><b>BODY, AIR, SAT</b><p>Three analog modules add broadband colour, before or after the bands.</p></article>
+  <article><b>ZERO OR LINEAR PHASE</b><p>Pick per session. PUSH adds no latency in either.</p></article>
+</section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow" id="price-ver">PNEUMA · 1.3</div>
+  <p>Sixteen bands, two-way dynamics and PUSH on every one of them, three analog modules, zero and linear phase. Nothing withheld.</p>
+  <div class="amt"><s>$99</s><strong>$45</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="https://www.kvraudio.com/marketplace/p-n-e-u-m-a-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire PNEUMA on KVR · $45</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/PNEUMA.dmg" data-trial="PNEUMA" data-launch>Try 7 days free</a>
+  </div>
+  <div class="cap">MACOS 11+ · APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED</div>
+</section>
+
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="PNEUMA details"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button><button type="button" role="tab" id="t-features" aria-controls="p-features" aria-selected="false" tabindex="-1">Features</button><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="false" tabindex="-1"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div class="tabpanel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>Behind the curves sit three independent analog modules, BODY, AIR and SAT, and a choice of zero or linear phase. With PUSH at 0, a band adds nothing at all: the null is exact.</p></div></section>
 <!-- HOW IT WORKS -->
 <div class="sh" id="how">How it works</div>
 <section class="stack">
@@ -324,6 +382,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>MIX ENGINEERS</b><p>Dynamic bands do the riding, so a static boost can be smaller. PUSH on two or three bands gives the console-EQ feel without a saturator colouring the whole channel.</p></article>
+  <article><b>MASTERING</b><p>LINEAR phase for the broad moves, mid and side bands for the image, two-way dynamics to hold a resonance down only when it flares. Every colour knob starts at an exact null.</p></article>
+  <article><b>VOCALS</b><p>A dynamic band in the sibilance range cuts on the S and lifts the air back between words. PUSH on TUBE in the chest region adds weight you can hear before you can see.</p></article>
+  <article><b>DRUMS &amp; BASS</b><p>Duck the box on every kick, key a bass band from the kick with the sidechain, and push the snare's crack on CLIP while the low end stays clean.</p></article>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-features" aria-labelledby="t-features">
+<h2 class="tp-title">Features</h2>
 <!-- PUSH -->
 <div class="sh" id="push">Harmonics on every band</div>
 <section class="stack">
@@ -468,7 +538,41 @@ footer a:hover{color:var(--gold)}
     <li><b>SOLO</b><span>SOLO on BODY or AIR plays only what that module adds. SOLO on SAT plays the engine's whole addition, every band's PUSH included.</span></li>
   </ul>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Dynamic parametric equaliser with per-band harmonics (insert)</td></tr>
+    <tr><th>BANDS</th><td>16 (7 classic + 9 sleeping) · 20 Hz–20 kHz · ±30 dB · Q 0.1–18 · 9 shapes · cuts at 12 / 24 / 48 dB/oct</td></tr>
+    <tr><th>DYNAMICS</th><td>Per band: ABOVE and BELOW ±30 dB · THRESHOLD −60–0 dB or AUTO · ATTACK 0.1–100 ms · RELEASE 5–500 ms · ONSET · sidechain key</td></tr>
+    <tr><th>PUSH</th><td>Per band, 0–100 % · TUBE / TAPE / CLIP · 4× (MAXTONE) or 2× (LOWLAT) oversampled, zero latency · HARMONICS meter</td></tr>
+    <tr><th>CHARACTER</th><td>NEUTRAL · COOL · SHARP · MUSICAL · N · A · P</td></tr>
+    <tr><th>ROUTING</th><td>Per band: Stereo · Mid · Side · Left · Right</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>MODULES</th><td>BODY · AIR · SATURATION with IRON, pre or post EQ</td></tr>
+    <tr><th>LATENCY</th><td>ZERO phase with LOWLAT: none. MAXTONE: about 2 ms. LINEAR at 48 kHz: 4,224 / 8,320 / 16,512 samples (Standard / High / Maximum). All reported to the host.</td></tr>
+    <tr><th>PRESETS</th><td>Save and save as, in the plug-in's own menu</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under EQ)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>PNEUMA's tonal core is the Pass-4 equaliser from ROGERIAN. Its bells are matched to the analog bell, so a boost or cut at 10 kHz keeps the shape you drew instead of cramping toward Nyquist.</p>
+    <p>No standalone app. PNEUMA lives in your DAW.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -482,49 +586,17 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>MIX ENGINEERS</b><p>Dynamic bands do the riding, so a static boost can be smaller. PUSH on two or three bands gives the console-EQ feel without a saturator colouring the whole channel.</p></article>
-  <article><b>MASTERING</b><p>LINEAR phase for the broad moves, mid and side bands for the image, two-way dynamics to hold a resonance down only when it flares. Every colour knob starts at an exact null.</p></article>
-  <article><b>VOCALS</b><p>A dynamic band in the sibilance range cuts on the S and lifts the air back between words. PUSH on TUBE in the chest region adds weight you can hear before you can see.</p></article>
-  <article><b>DRUMS &amp; BASS</b><p>Duck the box on every kick, key a bass band from the kick with the sidechain, and push the snare's crack on CLIP while the low end stays clean.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Dynamic parametric equaliser with per-band harmonics (insert)</td></tr>
-    <tr><th>BANDS</th><td>16 (7 classic + 9 sleeping) · 20 Hz–20 kHz · ±30 dB · Q 0.1–18 · 9 shapes · cuts at 12 / 24 / 48 dB/oct</td></tr>
-    <tr><th>DYNAMICS</th><td>Per band: ABOVE and BELOW ±30 dB · THRESHOLD −60–0 dB or AUTO · ATTACK 0.1–100 ms · RELEASE 5–500 ms · ONSET · sidechain key</td></tr>
-    <tr><th>PUSH</th><td>Per band, 0–100 % · TUBE / TAPE / CLIP · 4× (MAXTONE) or 2× (LOWLAT) oversampled, zero latency · HARMONICS meter</td></tr>
-    <tr><th>CHARACTER</th><td>NEUTRAL · COOL · SHARP · MUSICAL · N · A · P</td></tr>
-    <tr><th>ROUTING</th><td>Per band: Stereo · Mid · Side · Left · Right</td></tr>
-    <tr><th>MODULES</th><td>BODY · AIR · SATURATION with IRON, pre or post EQ</td></tr>
-    <tr><th>LATENCY</th><td>ZERO phase with LOWLAT: none. MAXTONE: about 2 ms. LINEAR at 48 kHz: 4,224 / 8,320 / 16,512 samples (Standard / High / Maximum). All reported to the host.</td></tr>
-    <tr><th>PRESETS</th><td>Save and save as, in the plug-in's own menu</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under EQ)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized</td></tr>
-  </table>
-  <div class="prose">
-    <p>PNEUMA's tonal core is the Pass-4 equaliser from ROGERIAN. Its bells are matched to the analog bell, so a boost or cut at 10 kHz keeps the shape you drew instead of cramping toward Nyquist.</p>
-    <p>No standalone app. PNEUMA lives in your DAW.</p>
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow" id="price-ver">PNEUMA · 1.3</div>
-  <p>Sixteen bands, two-way dynamics and PUSH on every one of them, three analog modules, zero and linear phase. Nothing withheld.</p>
-  <div class="amt"><s>$99</s><strong>$45</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>PNEUMA</b> · <s>$99</s> $45 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="https://www.kvraudio.com/marketplace/p-n-e-u-m-a-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire PNEUMA on KVR · $45</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/PNEUMA.dmg" data-trial="PNEUMA" data-launch>Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS 11+ · APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED</div>
+  </span>
 </section>
 
 <footer><a href="store.html">STORE</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -742,6 +814,7 @@ const sy = (d, r) => r.y + (SPMAX - clamp(d, SPMIN, SPMAX)) / (SPMAX - SPMIN) * 
 
 // ---------- HERO ----------
 (() => {
+  if (!document.getElementById('hero')) return;
   const cv = document.getElementById('hero');
   const ctx = cv.getContext('2d');
   cv.width = 1200;
@@ -1164,6 +1237,42 @@ const fmtDb = v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB';
   }
   draw();
 })();
+})();
+</script>
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
 })();
 </script>
 <script src="./download-gate.js"></script>
