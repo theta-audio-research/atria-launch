@@ -244,6 +244,11 @@ footer a:hover{color:var(--gold)}
 .char span{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--cy);border:1px solid rgba(255,138,90,.35);border-radius:4px;padding:3px 9px}
 @media (max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.bank{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.steps,.bank{grid-template-columns:minmax(0,1fr)}}
+.browse-shot{display:block;width:100%;max-width:1120px;height:auto;margin:0 auto}
+.bank.bank10{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.bank.bank10{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.bank.bank10{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip{display:block;width:100%;max-width:1076px;height:auto;margin:var(--s6,40px) auto 0}
 </style>
 </head>
 <body>
@@ -266,17 +271,17 @@ footer a:hover{color:var(--gold)}
     <div class="eyebrow">Polyphonic synthesizer · In development</div>
     <h1 class="wordmark">ARECIBO</h1>
     <div class="lede">
-      <p>ARECIBO is a polyphonic synthesizer that speaks in receiver language. Two oscillators and five layers make the voice; a transmission sequencer, a glitch engine and a fragment engine break it up; ring modulation, delay and a rack of spaces carry it out.</p>
-      <p>Everything plays from the keyboard. Hold a chord and the sequencer moves the whole chord in key. Turn one face knob and several parameters move together, always from the sound you saved.</p>
+      <p>ARECIBO is a polyphonic synthesizer that speaks in receiver language. Three oscillators that play analog waves, wavetables, grain clouds or a frozen spectrum, five layers and two filters make the voice; a 64-step transmission sequencer, a glitch engine and a fragment engine break it up; distortion, shards, ring modulation, delay, a compressor and a rack of spaces carry it out.</p>
+    <p>Everything plays from the keyboard, and from an MPE controller every finger shapes its own note. Hold a chord and the sequencer moves the whole chord in key. Turn one face knob and several parameters move together, always from the sound you saved.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="mailto:info@theta.audio?subject=ARECIBO%20launch" data-notify="ARECIBO">Notify me at launch</a>
     </div>
-    <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">macOS · Apple Silicon and Intel</span></div>
+    <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">Standalone</span><span class="chip">macOS · Apple Silicon and Intel</span></div>
   </div>
   <div>
     <div class="well ar">
-      <div class="well-head"><span>TRANSMISSION SEQUENCER · 16 STEPS</span><button type="button" class="gen" id="gen">GENERATE</button></div>
+      <div class="well-head"><span>TRANSMISSION SEQUENCER · UP TO 64 STEPS</span><button type="button" class="gen" id="gen">GENERATE</button></div>
       <canvas id="seq" width="1200" height="760" aria-label="An illustration of the ARECIBO transmission sequencer: sixteen steps drawn as scale-degree bars above and below a centre line, a gate strip under them, and glitch tags such as STUTTER, LOSS and SCAN on some steps, lighting as the playhead passes."></canvas>
       <div class="well-foot"><span>KEY <b>C MINOR</b> · RATE <b>1/16</b></span><span>GLITCH <b id="glitch">—</b></span></div>
     </div>
@@ -285,18 +290,31 @@ footer a:hover{color:var(--gold)}
 </section>
 
 <section class="face-top" style="margin-block:0 var(--s6,56px)">
-  <img src="assets/arecibo/panel_voice.png?v=261111" width="1120" height="1040" alt="The ARECIBO panel on the VOICE page with the ARECIBO starting point loaded: OSC A and OSC B with their wave pictures, the FILTER curve with cutoff at 3.2 kHz, the seven page tabs, the LAYERS mixer with SUB, STACK, NOISE, AIR and CLOUD columns, the unison fan in the VOICE card, and the shelf of AMP ENV, MOD ENV, LFO 1, LFO 2, seven MACROS and the XY · DICE pad">
+  <img src="assets/arecibo/panel_voice.png?v=261126" width="1120" height="1040" alt="The ARECIBO panel on the VOICE page with the ARECIBO starting point loaded: OSC A and OSC B with their wave pictures, the FILTER curve with its 1 | 2 tabs, the DICE and BLACK BOX strip, the seven page tabs, OSC C, the LAYERS mixer and the VOICE card, and the shelf of envelopes, LFOs, seven MACROS and the XY · DICE pad">
 </section>
 
 <div class="sh" id="voice">The voice</div>
 <section class="two">
   <div class="prose">
-    <p>Each voice starts with <strong>two oscillators</strong>: sine, warm, saw, pulse, triangle or noise, each with its own shape, level, octave and tune. Oscillator B can frequency-modulate A or ring it. You drag the wave picture itself to change its shape.</p>
+    <p>Each voice starts with <strong>three oscillators</strong>: sine, warm, saw, pulse, triangle or noise, each with its own shape, level, octave and tune. Oscillator B can frequency-modulate A or ring it, and it can sweep both filters at audio rate. You drag the wave picture itself to change its shape.</p>
     <p>Under them sit <strong>five layers</strong> with their own faders: a sub an octave down, a stack at a fixed interval up to two octaves, coloured noise, air, and a cloud of detuned partials that beats slowly against the note.</p>
   </div>
   <div class="prose">
-    <p>Up to 16 voices, played poly, mono or legato, with glide and a unison fan you widen and detune by dragging. A single filter switches between low-pass, band-pass, high-pass and notch, with drive, key tracking and velocity.</p>
-    <p>Two envelopes, two LFOs with six shapes including sample-and-hold and a smooth drift, mod wheel and pressure, and <strong>twelve modulation routes that reach any knob</strong>: right-click a knob or value to pick a source, or drag a handle from the shelf onto it.</p>
+    <p>Up to 16 voices, played poly, mono or legato, with glide and a unison fan you widen and detune by dragging. The first filter switches between low-pass, band-pass, high-pass and notch, with drive, key tracking and velocity. A <strong>second filter</strong> runs after it or beside it, with eight types of its own: low, band and high pass, notch, a driven four-pole ladder, a tuned comb, a formant filter that travels A E I O U, and a phaser.</p>
+    <p>Three envelopes, four LFOs with eight shapes, including sample-and-hold, a smooth drift, a <strong>shape you draw</strong> and a <strong>chaos</strong> attractor, plus mod wheel and pressure, and <strong>128 modulation routes that reach any knob</strong>: right-click a knob or value to pick a source, or drag a handle from the shelf onto it.</p>
+    <p><strong>Quality</strong> runs the oscillators, FM, ring and drive at two or four times the sample rate, so bright, hard-driven notes stay clean at the top. <strong>ECO</strong> does the opposite for a busy song: this copy plays at most eight voices and three unison layers at Normal quality, whatever the sound asks for.</p>
+  </div>
+</section>
+
+<div class="sh" id="sources">Tables, grains and frozen spectra</div>
+<section class="two">
+  <div class="prose">
+    <p>Every oscillator can play a signal instead of an analog wave. As a <strong>wavetable</strong>, Shape sweeps through the table, with Bend and Sync to warp it. As <strong>grains</strong>, the note becomes a cloud of up to 32 short pieces of the signal: drag the picture sideways to choose where they are read and up and down to scatter them, with Size, Density and Scan beneath.</p>
+    <p>As a <strong>spectrum</strong>, the note is one instant of the signal, frozen and held for as long as the key. Drag across the picture to move the instant, and up and down to move its formants an octave either way while the pitch stays put.</p>
+  </div>
+  <div class="prose">
+    <p>ARECIBO comes with eight tables and 28 signals built in, all of them from the radio sky: Pulsar Train, Hydrogen Line, Sferics, Jupiter, Dawn Chorus, Number Voice, a Morse key that spells ARECIBO, and more.</p>
+    <p><strong>Drop your own sounds</strong> on an oscillator: a .wav, .aif or .flac up to 30 seconds. ARECIBO finds the pitch for you, so the sound plays in tune across the keyboard.</p>
   </div>
 </section>
 
@@ -304,29 +322,43 @@ footer a:hover{color:var(--gold)}
 <section class="two">
   <div class="prose">
     <p><strong>Every knob is a target.</strong> Right-click any knob or value box, on any page, and choose what moves it and by how much: an envelope, an LFO, a macro, the mod wheel or pressure. Or drag a MOD handle from the shelf and drop it on the knob. A ring around the knob shows the route.</p>
-    <p>Twelve routes play at once, and they add on top of the sound you saved, so taking one away puts the patch back exactly as it was.</p>
+    <p>Routes add on top of the sound you saved, so taking one away puts the patch back exactly as it was. Draw an LFO's shape right on its picture, as a curve or as steps, or set it to chaos and let it loop, double or wander. <strong>Propagation</strong> sends each note on its own path past the receiver, with drift and a Doppler shift.</p>
   </div>
   <div class="prose">
     <p>The <strong>morph pad</strong> fills the MOD page. Its four corners each hold a sound: dial something in, click a corner to store it, and do the same for the others. Then drag the puck across the pad to blend between all four.</p>
     <p>Only what the corners disagree on moves; everything else stays live under your hands, and the macros and routes still play on top. The corners are saved with the preset.</p>
+    <p>The puck can move by itself: orbit, figure eight, bounce, wander, pendulum, a lap of the corners, or a path you draw with REC, in time with the host. A small copy of the pad sits in the header, so you can blend from any page.</p>
+  </div>
+</section>
+
+<div class="sh" id="mpe">Play it with your hands</div>
+<section class="two">
+  <div class="prose">
+    <p>Plug in an <strong>MPE controller</strong> and ARECIBO switches to it by itself. Every note gets its own bend, slide and pressure, and every factory sound already knows what to do with them: slide opens a note's filter, pressure brings in its cloud, its drive or its FM.</p>
+    <p>On an ordinary keyboard the same sounds answer aftertouch and the mod wheel.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Scale lock</strong> keeps every key in the key you choose, and <strong>chord mode</strong> plays a whole chord from one finger.</p>
+    <p>As its own app, ARECIBO opens every MIDI controller you plug in, so you can play it without a host.</p>
+    <p><strong>MIDI learn</strong>: right-click any knob, switch or picture, choose Learn MIDI controller and move a knob on your controller. The map stays with the project and with your computer, so a new copy starts with it.</p>
   </div>
 </section>
 
 <div class="sh" id="path">Signal path</div>
 <section class="stack">
   <ol class="steps">
-    <li><span class="num">1</span><b>VOICE</b><p>Two oscillators, five layers and the filter, up to 16 voices.</p></li>
+    <li><span class="num">1</span><b>VOICE</b><p>Three oscillators, five layers and two filters, up to 16 voices.</p></li>
     <li><span class="num">2</span><b>INTERFERENCE</b><p>Rhythmic glitches on the grid: stutter, loss, bits, scan, stop.</p></li>
     <li><span class="num">3</span><b>DIFFERENTIAL</b><p>The fragment engine, on the whole mix or inside every voice.</p></li>
-    <li><span class="num">4</span><b>FX</b><p>A ring modulator and a stereo delay.</p></li>
+    <li><span class="num">4</span><b>FX</b><p>Distortion, ring modulator, shards, stereo delay, compressor and warp.</p></li>
     <li><span class="num">5</span><b>SPACE</b><p>A rack of eight modules, from ensemble to worn tape.</p></li>
-    <li><span class="num">6</span><b>OUTPUT</b><p>An eight-band EQ with dynamics on every band, Quorra warp and a final wall stage.</p></li>
+    <li><span class="num">6</span><b>OUTPUT</b><p>An eight-band EQ with dynamics on every band, Quorra, IRON and a limiter.</p></li>
   </ol>
 </section>
 
 <div class="sh" id="pages">Seven pages, one panel</div>
 <section class="stack">
-  <div class="prose"><p>The whole window is one sheet of warm glass. The sound row, the shelf and the macros stay on screen; the seven tabs between them open each part of the chain, and none of the pages scroll.</p></div>
+  <div class="prose"><p>The whole window is one sheet of warm glass, and every picture on it moves with the sound as it plays. Hover over anything to see what it does, and the first time you open ARECIBO a short tour points out the main parts. The sound row, the shelf and the macros stay on screen; the seven tabs between them open each part of the chain.</p></div>
   <div class="tabs" role="group" aria-label="Choose a page">
     <button type="button" data-p="0" aria-pressed="true"><span>01</span>VOICE</button>
     <button type="button" data-p="1" aria-pressed="false"><span>02</span>MOD</button>
@@ -337,7 +369,7 @@ footer a:hover{color:var(--gold)}
     <button type="button" data-p="6" aria-pressed="false"><span>07</span>OUTPUT</button>
   </div>
   <div class="viewer">
-    <img id="pv-img" src="assets/arecibo/panel_voice.png?v=261111" width="1120" height="1040" alt="">
+    <img id="pv-img" src="assets/arecibo/panel_voice.png?v=261126" width="1120" height="1040" alt="">
     <div class="prose">
       <div class="tag" id="pv-tag">01 · VOICE</div>
       <h3 id="pv-h">Layers and unison</h3>
@@ -350,7 +382,8 @@ footer a:hover{color:var(--gold)}
 <section class="two">
   <div class="prose">
     <p>Interference is a glitch engine that does not wobble. Every event starts on the grid, does its job and gets out of the way. The five bars on the page are the controls: drag them to set how often each kind of event fires.</p>
-    <p>The <strong>transmission sequencer</strong> has sixteen steps. Held keys are the roots: each step strikes every held note, moved by its scale degree and snapped back into key, so a chord sequences as a chord. Lock it to the host and the pattern sits on the bar; leave it free and it starts from the first key you play.</p>
+    <p>The <strong>transmission sequencer</strong> runs up to 64 steps. Held keys are the roots: each step strikes every held note, moved by its scale degree and snapped back into key, so a chord sequences as a chord. Every step has its own length, tie, chance and ratchet. Lock it to the host and the pattern sits on the bar; leave it free and it starts from the first key you play.</p>
+    <p>Type a word or a callsign into <strong>CODE</strong> and it becomes the pattern, sent as Morse or read out like a number station. COPY turns any pattern into a short text code you can paste into another session or send to a friend. With MIDI Out on, the notes leave ARECIBO for any other instrument.</p>
   </div>
   <ul class="rows">
     <li><b>STUTTER · RATCHET</b><span>Captures a slice from 1/4 to 1/64 of a beat and repeats it. Ratchet halves the slice on every repeat.</span></li>
@@ -373,15 +406,21 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="fx">Ring modulation and delay</div>
+<div class="sh" id="fx">Distortion, shards, ring, delay, compression and warp</div>
 <section class="two">
   <div class="prose">
-    <p>The FX page carries two THETA plug-ins reduced to a synth player's controls. The <strong>ring modulator</strong> comes from <a href="ring_bearer.html">RING BEARER</a>: a carrier that bends from sine to a band-limited square, a slow swing on its pitch, a crossover that keeps the lows clean, and drive. Set it to track and the carrier follows the note you play.</p>
+    <p><strong>Distortion</strong> comes first, with six characters: Warm, Tube, Hard, Fold, Fuzz and Crush. Each is level-matched, so turning up the drive adds density, not volume. Drag the curve itself for drive and tone.</p>
+    <p>The FX page also carries three THETA plug-ins reduced to a synth player's controls. The <strong>ring modulator</strong> comes from <a href="ring_bearer.html">RING BEARER</a>: a carrier that bends from sine to a band-limited square, a slow swing on its pitch, a crossover that keeps the lows clean, and drive. Set it to track and the carrier follows the note you play.</p>
   </div>
   <div class="prose">
+    <p><strong>Shards</strong> comes from <a href="paradoxical_undressing.html">PARADOXICAL UNDRESSING</a>: the last moments of the sound are cut into slivers and played back out of order, freely, on the beat or when a note strikes, in four modes (Shards, Rewind, Smear and Prism). HOLD stops taking in sound and keeps playing from what it has.</p>
     <p>The <strong>delay</strong> comes from <a href="bucephalus.html">BUCEPHALUS</a>: free or host-synced time, feedback to 92%, grain or reverse in the loop, width, tone and Freeze. The repeats sit after the echo cloud, so they carry the whole sound.</p>
+    <p>Then a <strong>compressor</strong>, with parallel mix and a MULTI mode that gives the lows, mids and highs their own reduction.</p>
+    <p>Last comes <strong>warp</strong>: two read heads swept against each other for a moving, bent texture, with Feedback, Shuffle, Stereo and Mix. Its picture is a grid that bends as the heads move.</p>
   </div>
 </section>
+
+<img class="strip" src="assets/arecibo/panel_warp.png?v=261126" width="1076" height="206" alt="WARP on the FX page: the bent grid pulled by two read heads, with Amount, Sweep, Node, Mix, Feedback, Shuffle and Stereo">
 
 <div class="sh" id="space">The space rack</div>
 <section class="stack">
@@ -396,36 +435,57 @@ footer a:hover{color:var(--gold)}
   </ul>
 </section>
 
+<div class="sh" id="iron">IRON and the limiter</div>
+<section class="two">
+  <div class="prose">
+    <p><strong>IRON</strong> is an output stage in the spirit of classic console iron. Drive pushes the sound into it, from barely there to gritty; Weight adds a broad lift below 100 Hz; Bloom lets the colour grow as you play harder; Air opens the very top. Mix blends it with the clean sound.</p>
+    <p>Drag its picture sideways for Weight and up and down for Drive. It never adds more than about 1.5 dB, so pushing it changes the colour, not the loudness.</p>
+  </div>
+  <div class="prose">
+    <p>The <strong>limiter</strong> closes the chain: Attack and Sustain shape the front and the body of each hit, and Ceiling sets the top. With Trim at zero nothing is clipped before it, so the sound you made is the sound you hear.</p>
+  </div>
+</section>
+<img class="strip" src="assets/arecibo/panel_iron.png?v=261126" width="1076" height="143" alt="The IRON row at the foot of the OUTPUT page: its picture of level in against level out and the low and high lift, then Drive, Weight, Bloom, Air and Mix">
+
 <div class="sh" id="shelf">Macros, XY and Dice</div>
 <section class="two">
   <div class="prose">
     <p>Seven face knobs: <strong>Signal, Texture, Interference, Tape, Field, Drift and Motion</strong>. Each moves several parameters at once. At the centre the patch is exactly as saved; turn right to add, left to take away. Turn Drift up and a module that was off engages, fading in from silence.</p>
+    <p>Every preset can carry its own <strong>macro map</strong>: right-click any knob to assign it to a macro, or drop a macro's handle on it, then rename the macro to suit the sound.</p>
     <p>The <strong>XY · Dice</strong> pad scans two macros at once. It can move on its own (orbit, figure eight, bounce, wander) in time with the host, or follow a path you draw on it with REC.</p>
   </div>
   <div class="prose">
-    <p>Along the top: <strong>Dice</strong> rolls a new sound around the one you have, <strong>Variation</strong> nudges it, and <strong>Undo</strong> steps back to where you were. <strong>Keep tuning</strong> holds your pitch settings while you explore.</p>
-    <p><strong>Capture</strong> records what you play straight to a WAV file.</p>
+    <p>Along the top: <strong>Dice</strong> rolls a new sound around the one you have, as far as its Amount says, and the OSC, FLT, ENV, LFO and FX locks keep whole sections as they are. <strong>Variation</strong> nudges it, and <strong>Undo</strong> steps back to where you were. <strong>Keep tuning</strong> holds your pitch settings while you explore.</p>
+    <p>The <strong>Black Box</strong> remembers the last 200 moments: every roll, variation, preset and burst of tweaking. Scrub along it to hear any of them again, and KEEP brings one back as the sound.</p>
+    <p><strong>Capture</strong> records what you play straight to a WAV file, and <strong>Export IR</strong> renders the effect chain as you have it set into an impulse response.</p>
   </div>
 </section>
 
 <div class="sh" id="presets">Starting points</div>
 <section class="stack">
-  <div class="prose"><p>59 factory sounds, browsed by category from the preset bar. The ARECIBO starting point is two detuned saws through a warm low-pass, a touch of cloud, a short echo and a small room: play it, then turn the face knobs.</p></div>
-  <div class="bank">
-    <article><b>BASS <small>9</small></b><ul><li>Ground Wave Sub</li><li>Twin Carrier Reese Bass</li><li>Sideband Growl Bass</li><li>Dub Relay Bass</li></ul></article>
-    <article><b>PADS <small>9</small></b><ul><li>Eclipse Drift Pad</li><li>Relay Choir Pad</li><li>VHS Dusk Pad</li><li>Perihelion Bloom</li></ul></article>
-    <article><b>SEQUENCES <small>10</small></b><ul><li>Transponder Twelve Seq</li><li>Broken Uplink Seq</li><li>Squelch Acid Seq</li><li>Dub Station Seq</li></ul></article>
-    <article><b>KEYS · BELLS <small>9</small></b><ul><li>Dust Lantern Keys</li><li>Dusted Minor Nine</li><li>Warped Reel Keys</li><li>Station Bell Stack</li></ul></article>
-    <article><b>LEADS · PLUCKS <small>12</small></b><ul><li>Night Whistle Lead</li><li>Dead Air Glide Lead</li><li>Kalimba Beacon Pluck</li><li>Tape Skank Pluck</li></ul></article>
-    <article><b>FX · TEXTURES <small>9</small></b><ul><li>Solar Wind Sweep FX</li><li>Telemetry Blip FX</li><li>Orbital Signal Chirps</li><li>Broken Reel</li></ul></article>
+  <div class="prose"><p>112 factory sounds in ten categories, nearly dry so you add the room yourself. Most carry a morph pad with four versions of the sound, and every one has finger routes for an MPE controller. <strong>Browse</strong> opens the whole bank in the window, with categories, favourites, search and a description of each sound and its macros: click to hear one, double-click to load it. The ARECIBO starting point is a warm, quick saw and pulse that takes chords, lines and bass: play it, then turn the face knobs.</p>
+  <p>Three THETA packs come with it, each with its own menu: <strong>VINTAGE PACK</strong>, 130 retro analog sounds; <strong>NEON RAIN PACK</strong>, 50 sounds of rain-soaked, late-night sci-fi score; and <strong>LIGHTLINE PACK</strong>, 60 sounds of bright neon-grid score.</p></div>
+  <img class="browse-shot" src="assets/arecibo/panel_browser.png?v=261126" width="1120" height="1040" alt="The ARECIBO preset browser: the bank by category on the left, the factory presets with descriptions in the middle, and the selected sound, its description and its macros on the right">
+<div class="bank bank10">
+    <article><b>STARTING POINTS <small>12</small></b><ul><li>Arecibo</li><li>Start Grain</li><li>Start Spectral</li><li>Start Three Osc</li></ul></article>
+    <article><b>BASS <small>11</small></b><ul><li>Carrier Sub</li><li>Hydrogen Acid</li><li>Pulsar Growl</li><li>Twin Sideband Reese</li></ul></article>
+    <article><b>KEYS <small>11</small></b><ul><li>Felt Transmission</li><li>Dusk Reel Piano</li><li>Comb Wire Clav</li><li>Sideband Tines</li></ul></article>
+    <article><b>LEADS <small>11</small></b><ul><li>Acid Comet</li><li>Orbit Theremin</li><li>Sync Signal</li><li>Whistler</li></ul></article>
+    <article><b>PADS <small>11</small></b><ul><li>Breath of the Dish</li><li>Heliopause</li><li>Shattered Aurora</li><li>Tape Halo</li></ul></article>
+    <article><b>PLUCKS <small>11</small></b><ul><li>Koto Uplink</li><li>Geiger Pluck</li><li>Ratchet Pluck</li><li>Nylon Signal</li></ul></article>
+    <article><b>BELLS <small>11</small></b><ul><li>Gamelan Array</li><li>Frozen Glass Bell</li><li>Music Box Uplink</li><li>Ring Station</li></ul></article>
+    <article><b>TEXTURES <small>11</small></b><ul><li>Jupiter Surf</li><li>Sferics Field</li><li>Static Cathedral</li><li>Data Rain</li></ul></article>
+    <article><b>SEQUENCES <small>11</small></b><ul><li>Morse Key</li><li>Numbers Broadcast</li><li>Ratchet Satellite</li><li>Seven Against Four</li></ul></article>
+    <article><b>FX <small>12</small></b><ul><li>Doppler Flyby</li><li>Uplink Riser</li><li>Shard Cascade</li><li>Signal Lost</li></ul></article>
   </div>
+
 </section>
 
 <section class="who" style="margin-top:var(--s8)">
   <article><b>PRODUCERS</b><p>Hold a chord, lock the sequencer to the bar and let the glitch lane break it up on the beat.</p></article>
-  <article><b>SOUND DESIGNERS</b><p>Ring the carrier against the note, fragment each voice on its own, and record the result with Capture.</p></article>
+  <article><b>SOUND DESIGNERS</b><p>Drop in your own recordings and play them as grains or a frozen spectrum, fragment each voice on its own, and record the result with Capture.</p></article>
   <article><b>AMBIENT &amp; SCORE</b><p>Long pads through ensemble, field and worn tape, with Evolve drifting the colour under a held chord.</p></article>
-  <article><b>BEAT MAKERS</b><p>Bass, plucks and stabs that stutter, drop out and bounce in time with the host.</p></article>
+  <article><b>BEAT MAKERS</b><p>Bass, plucks and stabs that stutter, shatter and bounce in time with the host.</p></article>
 </section>
 
 <!-- SPECS -->
@@ -433,17 +493,18 @@ footer a:hover{color:var(--gold)}
 <section class="two">
   <table class="specs">
     <tr><th>TYPE</th><td>Polyphonic synthesizer (instrument)</td></tr>
-    <tr><th>VOICE</th><td>Up to 16 voices · poly, mono, legato · glide · unison · 2 oscillators (sine, warm, saw, pulse, triangle, noise) with FM and ring · sub, stack, noise, air and cloud layers</td></tr>
-    <tr><th>FILTER</th><td>Low-pass, band-pass, high-pass, notch · drive, envelope, key and velocity</td></tr>
-    <tr><th>MODULATION</th><td>Amp and mod envelopes · 2 LFOs, 6 shapes, free or synced · mod wheel, pressure, velocity, pitch bend, sustain · 12 routes, any knob a target · morph pad with four stored corners · 7 macros · XY pad with motion and recorded paths</td></tr>
-    <tr><th>SEQUENCING</th><td>16-step transmission sequencer with scale lock and glitch lane · arpeggiator (up, down, up/down, random, as played, chord)</td></tr>
-    <tr><th>EFFECTS</th><td>Interference · DIFFERENTIAL fragment engine · Bounce · ring modulator · stereo delay · ensemble, drift, breathe, field, pulse, pan, tape · 8-band output EQ with per-band dynamics · Quorra · wall stage</td></tr>
-    <tr><th>PRESETS</th><td>59 factory sounds in 9 categories · user presets · Dice, Variation, Undo</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit</td></tr>
+    <tr><th>VOICE</th><td>Up to 16 voices · poly, mono, legato · glide · unison · 3 oscillators (sine, warm, saw, pulse, triangle, noise) with FM and ring · wavetable, grain and spectral sources with 8 tables, 28 signals and your own audio · sub, stack, noise, air and cloud layers · Normal, High and Ultra quality · ECO mode</td></tr>
+    <tr><th>FILTER</th><td>Filter 1: low-pass, band-pass, high-pass, notch · drive, envelope, key and velocity · Filter 2, series or parallel: low, band, high, notch, ladder, comb, formant, phaser · audio-rate filter FM</td></tr>
+    <tr><th>MODULATION</th><td>3 envelopes · 4 LFOs, 8 shapes including drawn and chaos, free or synced · Propagation path drift and Doppler · per-note modulation · mod wheel, pressure, velocity, pitch bend, sustain · 128 routes, any knob a target · morph pad with four stored corners and motion · 7 macros with per-preset mapping · XY pad with motion and recorded paths</td></tr>
+    <tr><th>SEQUENCING</th><td>Transmission sequencer up to 64 steps with scale lock, glitch lane, per-step length, tie, chance and ratchet · CODE (Morse, number station) · pattern codes · arpeggiator (up, down, up/down, random, as played, chord) · MIDI out</td></tr>
+    <tr><th>PLAYING</th><td>MPE with plug-and-play controllers · finger routes in every factory sound · scale lock and chord mode · MIDI learn on any control</td></tr>
+    <tr><th>EFFECTS</th><td>Interference · DIFFERENTIAL fragment engine · Bounce · distortion (6 characters) · ring modulator · Shards · stereo delay · compressor with MULTI · ensemble, drift, breathe, field, pulse, pan, tape · warp · 8-band output EQ with per-band dynamics · Quorra · IRON output stage · limiter</td></tr>
+    <tr><th>PRESETS</th><td>112 factory sounds in 10 categories · VINTAGE PACK (130), NEON RAIN PACK (50) and LIGHTLINE PACK (60) · browser with favourites and search · user presets · your own sounds · Dice with amount and locks, Variation, Undo, Black Box</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX · Standalone</td></tr>
     <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal)</td></tr>
   </table>
   <div class="prose">
-    <p>Stereo out, MIDI in. Notes, pedal and pitch bend land at their exact sample position, and the sequencer and Bounce follow the host's song position.</p>
+    <p>Stereo out, MIDI in and out. Notes, pedal and pitch bend land at their exact sample position, and the sequencer and Bounce follow the host's song position.</p>
     <p>The pictures are the controls: drag a wave, a filter curve, a delay tap or a room corner to play it, and double-click to reset. Hover a knob to see its value.</p>
   </div>
 </section>
@@ -452,12 +513,12 @@ footer a:hover{color:var(--gold)}
 <div class="sh" id="price">Deployment status</div>
 <section class="price">
   <div class="eyebrow">ARECIBO</div>
-  <p>ARECIBO is in development. The voice, the sequencer, all seven pages and the 59 starting points are working; we are finishing it before release.</p>
+  <p>ARECIBO is in development. The voice, the sequencer, all seven pages and the factory sounds are working; we are finishing it before release.</p>
   <div class="amt"><strong>$99</strong></div>
   <div class="ctas" style="justify-content:center">
     <a class="btn primary" href="mailto:info@theta.audio?subject=ARECIBO%20launch" data-notify="ARECIBO">Notify me at launch</a>
   </div>
-  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 · AU</div>
+  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 · AU · AAX</div>
 </section>
 
 <footer><a href="store.html">ALL THETA PLUG-INS</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -468,15 +529,15 @@ footer a:hover{color:var(--gold)}
 'use strict';
 /* Page viewer */
 const P=[
- ['voice','01 · VOICE','Layers and unison','The layer mixer under the sound row: drag a column for its level, click its tag for wave, interval or colour. Beside it, the unison fan: drag sideways for width, up and down for detune. Drift and Warmth give every voice a slightly different life.'],
- ['mod','02 · MOD','The morph pad','Four corners, four stored sounds: click a corner to store what you hear, then drag the puck to blend between them. Beside it, the LFO detail and the Perform card for the mod wheel and pressure.'],
- ['interference','03 · INTERFERENCE','Glitches on the grid','The five bars set how often Stutter, Loss, Bits, Scan and Stop fire. Under them, the transmission sequencer: sixteen degree bars, gate strips and a glitch tag on any step. The arpeggiator sits beside it.'],
+ ['voice_grain','01 · VOICE','Three oscillators','OSC C joins A and B under the sound row, each with its own TABLE pill for wavetables, grains or a frozen spectrum. The filter header swaps between filter 1 and filter 2. Beside the layers, the unison fan, Drift, Warmth and Quality.'],
+ ['mod','02 · MOD','The morph pad','Four corners, four stored sounds: click a corner to store what you hear, then drag the puck to blend between them, or let it move on its own with MOVE, RATE and SIZE. Beside it, the LFO detail, where you can draw the shape itself.'],
+ ['interference','03 · INTERFERENCE','Glitches on the grid','The five bars set how often Stutter, Loss, Bits, Scan and Stop fire. Under them, the transmission sequencer: up to 64 steps on four pages, with length, chance and ratchet per step, and CODE to spell a word in Morse.'],
  ['differential','04 · DIFFERENTIAL','Fragments, per voice','Eight slot cards over the Chop and Repeat puck. Choose a character, push it with the macros, or give a slot an operation of its own. Bounce sits on the right, laying gaps over the bar.'],
- ['fx','05 · FX','Ring and delay','The carrier wave is the ring modulator control: drag it for carrier and depth. The delay taps are the delay control: drag the first tap for time, up for feedback. Freeze holds the repeats.'],
+ ['fx','05 · FX','The effects chain','In the order the sound meets them: distortion, the ring modulator, shards, the delay, the compressor and warp. Each picture is its control: drag the distortion curve for drive and tone, the shards picture for sliver and span.'],
  ['space','06 · SPACE','The rack','Eight modules with power lights on the left; the chosen one opens large on the right. Here, Field: drag the room corner to size it.'],
- ['output','07 · OUTPUT','Output surgery','Drag a numbered node on the EQ screen for frequency and gain; the knobs below follow the band you picked, with dynamics, attack and release. Quorra shows its warp as an orbit you drag, and the wall stage shows one hit under the ceiling.']];
+ ['output','07 · OUTPUT','Output surgery, IRON and the limiter','Drag a numbered node on the EQ screen for frequency and gain; the knobs below follow the band you picked, with dynamics, attack and release. Quorra shows its warp as an orbit you drag, the limiter shows one hit under the ceiling, and IRON sits along the foot of the page.']];
 const img=document.getElementById('pv-img'),tag=document.getElementById('pv-tag'),h=document.getElementById('pv-h'),p=document.getElementById('pv-p');
-function show(i){const d=P[i];img.src='assets/arecibo/panel_'+d[0]+'.png?v=261111';img.alt='The ARECIBO panel on the '+d[1].slice(5)+' page';tag.textContent=d[1];h.textContent=d[2];p.textContent=d[3];
+function show(i){const d=P[i];img.src='assets/arecibo/panel_'+d[0]+'.png?v=261126';img.alt='The ARECIBO panel on the '+d[1].slice(5)+' page';tag.textContent=d[1];h.textContent=d[2];p.textContent=d[3];
  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==String(i)?'true':'false'));}
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.p)));
 show(2);
