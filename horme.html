@@ -213,6 +213,42 @@ footer a:hover{color:var(--gold)}
 }
 
 [data-launch][hidden]{display:none !important}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -236,7 +272,6 @@ footer a:hover{color:var(--gold)}
     <h1 class="wordmark">HORME</h1>
     <div class="lede">
       <p>Six bands of ATTACK, SUSTAIN and DECAY on a Linkwitz-Riley split that sums back to the input exactly and adds no latency at any setting. Bring the stick forward on the snare, pull the room out of the kick, and leave the cymbals alone.</p>
-      <p>The detector is aimed separately from the audio. Two nodes decide which frequencies count as a hit and two more decide how hard each band is shaped, and none of the four puts a filter in the signal. At its opening settings HORME tracks the input to the float noise floor.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get HORME</a>
@@ -244,20 +279,43 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon</span></div>
   </div>
-  <div>
-    <div class="well">
-      <div class="well-head"><span>SIMPLE · GAIN RIBBON · LIVE</span><span>±12 dB · 6 s</span></div>
-      <canvas id="hero" width="1040" height="660" aria-label="HORME's SIMPLE view in its GLASS skin. A drum loop runs through it with ATTACK up and SUSTAIN down. The grey mirrored shape is the input; the green curve above the line is the gain HORME adds on each hit, the blue curve below is the gain it takes from the tail. At the left, one bar per band shows what each of the six bands is doing right now."></canvas>
-      <div class="well-foot"><span>ATTACK <b>+40 %</b></span><span>SUSTAIN <b>−45 %</b></span><span>APPLIED NOW <b id="h-now">-</b></span></div>
-    </div>
-    <div class="tagline">GREEN ADDS ON THE HIT · BLUE TAKES FROM THE TAIL · GREY IS THE INPUT</div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/horme/hero_v100.png?v=261109" alt="The HORME panel in its DARK skin: the SIMPLE gain ribbon with its per-band strip, the detection focus and shaping emphasis strip under it, and the SHAPE row of ATTACK, SUSTAIN, DECAY, MIX and OUTPUT" width="1852" height="1234">
   </div>
 </section>
 
-<section class="face-top">
-  <img src="assets/horme/hero_v100.png?v=261109" alt="The HORME panel in its DARK skin: the SIMPLE gain ribbon with its per-band strip, the detection focus and shaping emphasis strip under it, and the SHAPE row of ATTACK, SUSTAIN, DECAY, MIX and OUTPUT" width="1852" height="1234">
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="HORME at a glance">
+  <article><b>SIX BANDS</b><p>The kick, the snare and the hats each get detectors of their own, instead of all answering to the loudest drum.</p></article>
+  <article><b>ZERO LATENCY</b><p>A Linkwitz-Riley split that sums back to the input exactly and adds no delay at any setting.</p></article>
+  <article><b>ATTACK, SUSTAIN, DECAY</b><p>Reacts to how the level moves, not how loud it is, so a quiet hit and a loud one get the same treatment.</p></article>
+  <article><b>AIM THE DETECTOR</b><p>Two nodes decide which frequencies count as a hit and two more how hard each band is shaped. None filters the audio.</p></article>
+  <article><b>SEE THE SHAPING</b><p>The gain ribbon shows what is added on each hit and what is taken from the tail, band by band.</p></article>
+  <article><b>LISTEN PER BAND</b><p>Shift-click a band to hear only that band with its shaping.</p></article>
+</section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow" id="price-ver">HORME · 1.0.3</div>
+  <p>Six bands of ATTACK, SUSTAIN and DECAY, a detector you aim separately, zero latency at every setting. Nothing withheld.</p>
+  <div class="amt"><s>$99</s><strong>$45</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="https://www.kvraudio.com/product/h-o-r-m-e-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire HORME on KVR · $45</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/HORME.dmg" data-trial="HORME" data-launch>Try 7 days free</a>
+  </div>
+  <div class="cap">MACOS APPLE SILICON · VST3 / AU / AAX INCLUDED</div>
 </section>
 
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="HORME details"><button type="button" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button><button type="button" role="tab" id="t-features" aria-controls="p-features" aria-selected="false" tabindex="-1">Features</button><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="false" tabindex="-1"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div class="tabpanel" role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>The detector is aimed separately from the audio. Two nodes decide which frequencies count as a hit and two more decide how hard each band is shaped, and none of the four puts a filter in the signal. At its opening settings HORME tracks the input to the float noise floor.</p></div></section>
 <!-- HOW IT WORKS -->
 <div class="sh" id="how">How it works</div>
 <section class="stack">
@@ -306,6 +364,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>DRUMS</b><p>Per-band ATTACK lifts the snare's crack in the presence band while the kick's sub keeps its own envelope. SUSTAIN below zero takes room out of close mics one band at a time.</p></article>
+  <article><b>SOUND DESIGN</b><p>Push the front of an impact up and pull its tail down in different bands, then LISTEN to one band to hear exactly what that slice is doing.</p></article>
+  <article><b>POST &amp; FOLEY</b><p>Footsteps, cloth and props carry their own room. Negative SUSTAIN and DECAY dry them out, and MIX keeps some of it if you want it back.</p></article>
+  <article><b>GAME AUDIO</b><p>Zero latency and no oversampling, so HORME sits on a live chain. EXPORT IR hands a colour to tools that only take a convolver.</p></article>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-features" aria-labelledby="t-features">
+<h2 class="tp-title">Features</h2>
 <!-- SHAPE LAB -->
 <div class="sh" id="shape">Attack, sustain, decay</div>
 <section class="stack">
@@ -418,7 +488,44 @@ footer a:hover{color:var(--gold)}
     <li><b>PRESETS</b><span>Save and save as, in the plug-in's own preset strip.</span></li>
   </ul>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Multiband transient designer (insert)</td></tr>
+    <tr><th>BANDS</th><td>6 · Linkwitz-Riley LR4 crossovers at 120 / 400 / 1k / 3k / 8k Hz · perfect reconstruction</td></tr>
+    <tr><th>SHAPE</th><td>ATTACK · SUSTAIN · DECAY −100 to +100 % · MIX 0–100 % · OUTPUT ±12 dB (shaped path only)</td></tr>
+    <tr><th>GAIN</th><td>±12 dB per band · silence gate −55 dB</td></tr>
+    <tr><th>MULTIBAND</th><td>Per band: ATTACK and SUSTAIN offsets ±100 % · band on/off · LISTEN</td></tr>
+    <tr><th>FOCUS</th><td>Detection high-pass 20 Hz–2 kHz · low-pass 200 Hz–20 kHz · detector only</td></tr>
+    <tr><th>EMPHASIS</th><td>Two nodes · 40 Hz–18 kHz · ±18 dB · Q 0.3–8 · ×0 to ×2 shaping per band</td></tr>
+    <tr><th>LATENCY</th><td>Zero, at every setting, reported to the host as 0 · no oversampling</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>TRANSPARENCY</th><td>At opening settings, output tracks input to within −140 dB (the float noise floor) · MIX 0 returns the input bit for bit</td></tr>
+    <tr><th>CHANNELS</th><td>Mono or stereo · left and right detect independently</td></tr>
+    <tr><th>EXPORT</th><td>EXPORT IR · 500 ms · 32-bit float stereo WAV</td></tr>
+    <tr><th>VIEW</th><td>SIMPLE and MULTIBAND pages · GLASS · DARK · LIGHT · NUCLEAR · RETRO · SYNTHWAVE</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon (arm64) · Developer ID signed, notarized</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>HORME's split is the zero-latency, perfect-reconstruction crossover first proven in ROGERIAN's dialogue noise reducer, and its detectors began as the transient module in ROGERIAN SFX. The DSP is a framework-free header that a test harness compiles as is: 23 checks, run against the code that ships.</p>
+    <p>Stereo channels are detected separately. A source that is very different left to right is shaped differently left to right.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -432,52 +539,17 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>DRUMS</b><p>Per-band ATTACK lifts the snare's crack in the presence band while the kick's sub keeps its own envelope. SUSTAIN below zero takes room out of close mics one band at a time.</p></article>
-  <article><b>SOUND DESIGN</b><p>Push the front of an impact up and pull its tail down in different bands, then LISTEN to one band to hear exactly what that slice is doing.</p></article>
-  <article><b>POST &amp; FOLEY</b><p>Footsteps, cloth and props carry their own room. Negative SUSTAIN and DECAY dry them out, and MIX keeps some of it if you want it back.</p></article>
-  <article><b>GAME AUDIO</b><p>Zero latency and no oversampling, so HORME sits on a live chain. EXPORT IR hands a colour to tools that only take a convolver.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Multiband transient designer (insert)</td></tr>
-    <tr><th>BANDS</th><td>6 · Linkwitz-Riley LR4 crossovers at 120 / 400 / 1k / 3k / 8k Hz · perfect reconstruction</td></tr>
-    <tr><th>SHAPE</th><td>ATTACK · SUSTAIN · DECAY −100 to +100 % · MIX 0–100 % · OUTPUT ±12 dB (shaped path only)</td></tr>
-    <tr><th>GAIN</th><td>±12 dB per band · silence gate −55 dB</td></tr>
-    <tr><th>MULTIBAND</th><td>Per band: ATTACK and SUSTAIN offsets ±100 % · band on/off · LISTEN</td></tr>
-    <tr><th>FOCUS</th><td>Detection high-pass 20 Hz–2 kHz · low-pass 200 Hz–20 kHz · detector only</td></tr>
-    <tr><th>EMPHASIS</th><td>Two nodes · 40 Hz–18 kHz · ±18 dB · Q 0.3–8 · ×0 to ×2 shaping per band</td></tr>
-    <tr><th>LATENCY</th><td>Zero, at every setting, reported to the host as 0 · no oversampling</td></tr>
-    <tr><th>TRANSPARENCY</th><td>At opening settings, output tracks input to within −140 dB (the float noise floor) · MIX 0 returns the input bit for bit</td></tr>
-    <tr><th>CHANNELS</th><td>Mono or stereo · left and right detect independently</td></tr>
-    <tr><th>EXPORT</th><td>EXPORT IR · 500 ms · 32-bit float stereo WAV</td></tr>
-    <tr><th>VIEW</th><td>SIMPLE and MULTIBAND pages · GLASS · DARK · LIGHT · NUCLEAR · RETRO · SYNTHWAVE</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon (arm64) · Developer ID signed, notarized</td></tr>
-  </table>
-  <div class="prose">
-    <p>HORME's split is the zero-latency, perfect-reconstruction crossover first proven in ROGERIAN's dialogue noise reducer, and its detectors began as the transient module in ROGERIAN SFX. The DSP is a framework-free header that a test harness compiles as is: 23 checks, run against the code that ships.</p>
-    <p>Stereo channels are detected separately. A source that is very different left to right is shaped differently left to right.</p>
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow" id="price-ver">HORME · 1.0.3</div>
-  <p>Six bands of ATTACK, SUSTAIN and DECAY, a detector you aim separately, zero latency at every setting. Nothing withheld.</p>
-  <div class="amt"><s>$99</s><strong>$45</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>HORME</b> · <s>$99</s> $45 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="https://www.kvraudio.com/product/h-o-r-m-e-by-theta-audio-research" target="_blank" rel="noopener" data-launch>Acquire HORME on KVR · $45</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/HORME.dmg" data-trial="HORME" data-launch>Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS APPLE SILICON · VST3 / AU / AAX INCLUDED</div>
+  </span>
 </section>
 
 <footer><a href="store.html">STORE</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -740,6 +812,7 @@ const fmtHz = v => v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 1 : 2) + ' kHz' :
 
 // ---------- HERO: the SIMPLE view, scrolling ----------
 (() => {
+  if (!document.getElementById('hero')) return;
   const cv = document.getElementById('hero'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
   const P = { atk: .4, sus: -.45, dec: 0, mix: 1, out: 0, mb: false, bAtk: [0, 0, 0, 0, 0, 0], bSus: [0, 0, 0, 0, 0, 0], bOn: [1, 1, 1, 1, 1, 1], hp: 20, lp: 20000, emph: [{ f: 1000, d: 0, q: 1 }, { f: 4000, d: 0, q: 1 }], solo: -1 };
   const R = run(P), NS = R.nSlots, WIN = 360;
@@ -1085,6 +1158,42 @@ const playPos = () => AU.playing && AU.ctx ? ((AU.ctx.currentTime - AU.t0) % LOO
   });
   draw();
 })();
+})();
+</script>
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
 })();
 </script>
 <script src="./download-gate.js"></script>

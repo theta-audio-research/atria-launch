@@ -208,6 +208,42 @@ footer a:hover{color:var(--gold)}
 }
 
 [data-launch][hidden]{display:none !important}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -231,28 +267,48 @@ footer a:hover{color:var(--gold)}
     <h1 class="wordmark">CATHARSIS</h1>
     <div class="lede">
       <p>Room tone, air conditioning, traffic and preamp hiss come out from under the dialogue, and the words stay as they were spoken. MULTIBAND does it in twelve bands with zero latency, so it can sit on a live chain or against picture. SPECTRAL works bin by bin for the deepest clean-up, and it is built to run live in your mix session: an insert that plays in real time with every other track, not a file you send off and render.</p>
-      <p>CATHARSIS only ever subtracts. It never resynthesises a voice and never invents a sound. AMBIENCE keeps a steady bed of the real room, so a gap sounds like a quiet room instead of the tape stopping.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get CATHARSIS</a>
-      <a class="btn ghost" href="#multiband">Try the engine</a>
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon + Intel</span><span class="chip soon">Windows · coming soon</span></div>
   </div>
-  <div>
-    <div class="well">
-      <div class="well-head"><span>GLASS · MULTIBAND · LIVE</span><span>REMOVED −24 dB</span></div>
-      <canvas id="hero" width="1040" height="660" aria-label="CATHARSIS's display in its GLASS skin. A voice over location room tone runs through the multiband engine. The faint gold mass in the top half is the input spectrum and the twelve amber dots are the band handles. The purple fill hanging below the centre line is what is being removed right now: deep in the gaps between phrases, almost nothing while the voice speaks."></canvas>
-      <div class="well-foot"><span>GAPS <b id="h-gap" class="heat">-</b></span><span>NOW <b id="h-now">-</b></span><span>LATENCY <b>0 SAMPLES</b></span></div>
-    </div>
-    <div class="tagline">GOLD IS THE INPUT · PURPLE IS WHAT LEAVES</div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/catharsis/hero_v071.png?v=261106c" alt="The CATHARSIS v0.7.1 panel in its GLASS skin: the MULTIBAND and SPECTRAL engine switch, the twelve band handles over the display, and the REDUCTION, PROFILE and MODES sections" width="1920" height="1262">
   </div>
 </section>
 
-<section class="face-top">
-  <img src="assets/catharsis/hero_v071.png?v=261106c" alt="The CATHARSIS v0.7.1 panel in its GLASS skin: the MULTIBAND and SPECTRAL engine switch, the twelve band handles over the display, and the REDUCTION, PROFILE and MODES sections" width="1920" height="1262">
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="CATHARSIS at a glance">
+  <article><b>TWO ENGINES</b><p>MULTIBAND works in twelve bands with zero latency. SPECTRAL works bin by bin for the deepest clean-up.</p></article>
+  <article><b>LIVE IN THE MIX</b><p>SPECTRAL is an ordinary insert that plays in real time with every other track. Nothing to render and send back.</p></article>
+  <article><b>ONLY EVER SUBTRACTS</b><p>It never resynthesises a voice and never invents a sound. The words stay as they were spoken.</p></article>
+  <article><b>KEEPS THE ROOM</b><p>AMBIENCE leaves a steady bed of the real room, so a gap sounds like a quiet room, not the tape stopping.</p></article>
+  <article><b>LEARN AND SUGGEST</b><p>Capture the room with LEARN NOISE. SUGGEST reads the measured floor and sets SENS, AMOUNT and the bands.</p></article>
+  <article><b>TRANSPARENT AT ZERO</b><p>A fresh instance passes audio untouched until you turn AMOUNT up, to as much as 30 dB.</p></article>
+</section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow" id="price-ver">CATHARSIS · 1.0.8</div>
+  <p>Two engines, twelve bands at zero latency, the spectral engine live in your mix session, LEARN, SUGGEST and AMBIENCE. Nothing withheld.</p>
+  <div class="amt"><s>$99</s><strong>$45</strong></div>
+  <p>In development, coming to KVR. The trial will be the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="mailto:info@theta.audio?subject=CATHARSIS%20launch" data-notify="CATHARSIS" data-prelaunch>Notify me at launch</a>
+  </div>
+  <div class="cap">MACOS · UNIVERSAL · VST3 / AU / AAX INCLUDED</div>
 </section>
 
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="CATHARSIS details"><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="true"><span class="lg">Specifications</span><span class="sm">Specs</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div id="p-overview" hidden data-held="CATHARSIS details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>CATHARSIS only ever subtracts. It never resynthesises a voice and never invents a sound. AMBIENCE keeps a steady bed of the real room, so a gap sounds like a quiet room instead of the tape stopping.</p></div></section>
 <!-- HOW IT WORKS -->
 <div class="sh" id="how">How it works</div>
 <section class="stack">
@@ -306,6 +362,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>DIALOGUE EDITORS</b><p>Production sound with a hum, a fan or traffic under it. LEARN a clean patch of room, set AMBIENCE so the cuts still breathe, and let the editorial stay invisible. SPECTRAL stays live on the track, so the clean-up can still be adjusted in the mix.</p></article>
+  <article><b>PODCAST &amp; VO</b><p>Home studios with a computer fan or a hiss in the preamp. SUGGEST gets most rooms most of the way in one click; SPECTRAL takes the rest.</p></article>
+  <article><b>FIELD &amp; DOC</b><p>Interviews in rooms you could not choose. AUTO follows a changing location, and nothing is ever resynthesised, so the words are exactly the words that were said.</p></article>
+  <article><b>BROADCAST &amp; LIVE</b><p>MULTIBAND adds no delay, so it can sit on a microphone channel, a stream or a talkback chain without moving the voice off the picture.</p></article>
+</section>
+
+</div>
+
+<div id="p-features" hidden data-held="CATHARSIS details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Features</h2>
 <!-- MULTIBAND -->
 <div class="sh" id="multiband">Multiband · zero latency</div>
 <section class="stack">
@@ -440,7 +508,42 @@ footer a:hover{color:var(--gold)}
     <li><b>VIEW</b><span>Six skins, each a frosted glass pane over its own light: GLASS, DARK, LIGHT, NUCLEAR, ARCADE and SYNTHWAVE, kept as your preference and never in presets or sessions. Presets save and save as from the plug-in's own menu.</span></li>
   </ul>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">Specifications</h2>
+<!-- SPECS -->
+<div class="sh" id="specs">Technical specifications</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>TYPE</th><td>Dialogue noise reduction (insert)</td></tr>
+    <tr><th>MULTIBAND</th><td>12-band downward expander, cut only · Linkwitz-Riley crossovers at 60, 120, 250, 500, 900 Hz, 1.5, 2.5, 4, 6.3, 10, 14 kHz, exact reconstruction · 0 samples latency</td></tr>
+    <tr><th>SPECTRAL</th><td>STFT MMSE-LSA with speech-presence (OM-LSA) weighting and cepstral smoothing · 512-point frames, 50 % overlap · 512 samples latency at every rate</td></tr>
+    <tr><th>CONTROLS</th><td>AMOUNT 0–30 dB · SENS 0–30 dB · ATTACK 0.2–50 ms · RELEASE 5–1000 ms · MIX 0–100 % · AMBIENCE off, −60 to 0 dB</td></tr>
+    <tr><th>PER BAND</th><td>12 handles: share of AMOUNT 0–100 %, bypass, LISTEN to what is removed</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>PROFILE</th><td>AUTO (live tracking) or LEARN (captured, saved with the session) · SUGGEST</td></tr>
+    <tr><th>CHANNELS</th><td>Mono and stereo · stereo-linked detection in both engines</td></tr>
+    <tr><th>SAMPLE RATES</th><td>44.1 to 192 kHz</td></tr>
+    <tr><th>PRESETS</th><td>Save and save as, in the plug-in's own menu</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under Noise Reduction)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Universal: Apple Silicon and Intel · Developer ID signed, notarized</td></tr>
+    </table>
+  </div>
+  <div class="prose">
+    <p>CATHARSIS's engines began as the NOISE stage of ROGERIAN DIA and have been their own since: stereo-linked, twelve bands instead of six, three generations of work against musical noise, AMBIENCE, and a LEARN that holds through every host re-prepare.</p>
+    <p>Classical signal processing, deterministic by nature: the same audio and the same settings give the same result on every pass, wherever playback starts.</p>
+    <p>No standalone app in the installer. CATHARSIS lives in your DAW.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -454,51 +557,16 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>DIALOGUE EDITORS</b><p>Production sound with a hum, a fan or traffic under it. LEARN a clean patch of room, set AMBIENCE so the cuts still breathe, and let the editorial stay invisible. SPECTRAL stays live on the track, so the clean-up can still be adjusted in the mix.</p></article>
-  <article><b>PODCAST &amp; VO</b><p>Home studios with a computer fan or a hiss in the preamp. SUGGEST gets most rooms most of the way in one click; SPECTRAL takes the rest.</p></article>
-  <article><b>FIELD &amp; DOC</b><p>Interviews in rooms you could not choose. AUTO follows a changing location, and nothing is ever resynthesised, so the words are exactly the words that were said.</p></article>
-  <article><b>BROADCAST &amp; LIVE</b><p>MULTIBAND adds no delay, so it can sit on a microphone channel, a stream or a talkback chain without moving the voice off the picture.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Dialogue noise reduction (insert)</td></tr>
-    <tr><th>MULTIBAND</th><td>12-band downward expander, cut only · Linkwitz-Riley crossovers at 60, 120, 250, 500, 900 Hz, 1.5, 2.5, 4, 6.3, 10, 14 kHz, exact reconstruction · 0 samples latency</td></tr>
-    <tr><th>SPECTRAL</th><td>STFT MMSE-LSA with speech-presence (OM-LSA) weighting and cepstral smoothing · 512-point frames, 50 % overlap · 512 samples latency at every rate</td></tr>
-    <tr><th>CONTROLS</th><td>AMOUNT 0–30 dB · SENS 0–30 dB · ATTACK 0.2–50 ms · RELEASE 5–1000 ms · MIX 0–100 % · AMBIENCE off, −60 to 0 dB</td></tr>
-    <tr><th>PER BAND</th><td>12 handles: share of AMOUNT 0–100 %, bypass, LISTEN to what is removed</td></tr>
-    <tr><th>PROFILE</th><td>AUTO (live tracking) or LEARN (captured, saved with the session) · SUGGEST</td></tr>
-    <tr><th>CHANNELS</th><td>Mono and stereo · stereo-linked detection in both engines</td></tr>
-    <tr><th>SAMPLE RATES</th><td>44.1 to 192 kHz</td></tr>
-    <tr><th>PRESETS</th><td>Save and save as, in the plug-in's own menu</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools, listed under Noise Reduction)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Universal: Apple Silicon and Intel · Developer ID signed, notarized</td></tr>
-  </table>
-  <div class="prose">
-    <p>CATHARSIS's engines began as the NOISE stage of ROGERIAN DIA and have been their own since: stereo-linked, twelve bands instead of six, three generations of work against musical noise, AMBIENCE, and a LEARN that holds through every host re-prepare.</p>
-    <p>Classical signal processing, deterministic by nature: the same audio and the same settings give the same result on every pass, wherever playback starts.</p>
-    <p>No standalone app in the installer. CATHARSIS lives in your DAW.</p>
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow" id="price-ver">CATHARSIS · 0.7</div>
-  <p>Two engines, twelve bands at zero latency, the spectral engine live in your mix session, LEARN, SUGGEST and AMBIENCE. Nothing withheld.</p>
-  <div class="amt"><s>$99</s><strong>$49.50</strong></div>
-  <p>Launch sale. Use code <span class="code">MIXING50</span> at checkout for 50% off. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>CATHARSIS</b> · in development · get word at launch</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="mailto:info@theta.audio?subject=CATHARSIS%20launch" data-notify="CATHARSIS" data-prelaunch>Notify me at launch</a>
-    <a class="btn primary" href="https://thetaaudiuo.lemonsqueezy.com/checkout/buy/65531cf3-5ba4-43c7-baf6-51b735a07555?embed=1" data-launch hidden>Acquire CATHARSIS · $49.50</a>
-    <a class="btn ghost" href="https://thetaaudiuo.lemonsqueezy.com/checkout/buy/1859c809-8c29-46d0-b042-63c388fe7f11?embed=1" data-launch hidden>Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS · UNIVERSAL · VST3 / AU / AAX INCLUDED</div>
+  </span>
 </section>
 
 <footer><a href="store.html">STORE</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -837,6 +905,7 @@ const fmtRed = v => (!isFinite(v) || v > -.05) ? '0.0 dB' : v.toFixed(1) + ' dB'
 
 // ---------- HERO ----------
 (() => {
+  if (!document.getElementById('hero')) return;
   const ch = new Chain(20261029), E = ch.E;
   E.amount = 20; E.sens = 16;
   ch.run(SR * 3);   // pre-roll: the floor tracker needs a second of room
@@ -1047,7 +1116,42 @@ const lsaGain = (xi, gam) => { const v = Math.max(xi / (1 + xi) * gam, 1e-6); re
 })();
 })();
 </script>
-<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
+})();
+</script>
 <script src="./download-gate.js"></script>
 </body>
 </html>

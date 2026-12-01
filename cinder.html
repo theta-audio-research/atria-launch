@@ -236,6 +236,42 @@ footer a:hover{color:var(--gold)}
 .hero > div:last-child{width:100%;max-width:400px;justify-self:center}
 .chips{display:flex;flex-wrap:wrap}
 .chip{white-space:nowrap;height:auto}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0;display:block;width:100%;max-width:100%;height:auto}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -259,16 +295,17 @@ footer a:hover{color:var(--gold)}
     <div class="eyebrow">Five circuits and one you draw · Version 1.9.0</div>
     <h1 class="wordmark">CINDER</h1>
     <div class="lede">
-      <p>Five waveshaping circuits and FORGE, a sixth you draw yourself, a saturation stage that puts even and odd harmonics on their own knobs, an LFO that makes the drive breathe and the EQ move, and a transfer curve drawn by the same code that processes your audio.</p>
-      <p>AUTO LEVEL holds the loudness still while you drive it, so turning the knob changes the tone and not the volume, and nothing leaves above −0.3 dB true peak. 44 samples of latency, at every sample rate.</p>
+      <p>Six waveshaping circuits with a saturation stage and advanced LFO and EQ Control Panels.</p>
     </div>
     <div class="ctas">
       <a class="btn primary" href="#price">Get CINDER</a>
-      <a class="btn ghost" href="#lab">See the curve work</a>
     </div>
     <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon and Intel</span><span class="chip soon">Windows · coming soon</span></div>
   </div>
-  <div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/cinder/hero_v170.png?v=261123" alt="The CINDER v1.7.0 panel with FORGE picked on the CIRCUIT switch (EMBER, CHAR, ASH, FLINT, SLAG, FORGE), DRIVE 11.6 with BIAS and LFO under it, undo, redo and A | B in the header, the transfer display as a drawing board with NODES, DRAW, SYM, EDGE: HOLD, A | B, SPARK and MOULDS along its top, a drawn S-shaped curve with a node wearing a modulation ring, MORPH and MOD under it, OS, KERNEL and LATENCY below, EQ, SAG, MIX, INPUT, BALANCE and OUTPUT with the L/R and M/S switch, the SATURATION row with TUBE, IRON and VAR, and AUTO LEVEL set to OFF" width="2140" height="1410">
+  </div>
+  <div hidden aria-hidden="true"><!-- old hero display, hidden 2026-12 (page scripts still draw into it) -->
     <div class="well">
       <div class="well-head"><span>TRANSFER · LFO ON DRIVE</span>
         <span class="seg" role="group" aria-label="Circuit for the hero display">
@@ -282,16 +319,47 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<section class="face-top" style="margin-block:0 var(--s6,56px)">
-  <img src="assets/cinder/hero_v170.png?v=261123" alt="The CINDER v1.7.0 panel with FORGE picked on the CIRCUIT switch (EMBER, CHAR, ASH, FLINT, SLAG, FORGE), DRIVE 11.6 with BIAS and LFO under it, undo, redo and A | B in the header, the transfer display as a drawing board with NODES, DRAW, SYM, EDGE: HOLD, A | B, SPARK and MOULDS along its top, a drawn S-shaped curve with a node wearing a modulation ring, MORPH and MOD under it, OS, KERNEL and LATENCY below, EQ, SAG, MIX, INPUT, BALANCE and OUTPUT with the L/R and M/S switch, the SATURATION row with TUBE, IRON and VAR, and AUTO LEVEL set to OFF" width="2140" height="1410">
+
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="CINDER at a glance">
+  <article><b>START WITH A PRESET</b><p>Pick one of eighteen presets that is close to what you want, then turn DRIVE to taste.</p></article>
+  <article><b>TURN UP DRIVE</b><p>More DRIVE, more grit. AUTO LEVEL holds the volume steady, so what you hear is the tone changing.</p></article>
+  <article><b>TRY ANOTHER CIRCUIT</b><p>Flip CIRCUIT, from gentle warmth on EMBER to broken fuzz on SLAG. Or open FORGE and draw your own.</p></article>
+  <article><b>BODY OR BITE</b><p>TUBE adds body without bite, IRON adds bite without body. Use one, the other, or both.</p></article>
+  <article><b>MAKE IT MOVE</b><p>Turn up LFO and the drive breathes. Switch on SYNC and it pulses in time with your song.</p></article>
+  <article><b>BLEND IT IN</b><p>Use MIX to tuck the distortion under the dry sound, so drums and vocals keep their punch.</p></article>
+</section>
+<!-- PRICE (moved up) -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow">CINDER · 1.9</div>
+  <p>CINDER 1.9 is calibrated and available for immediate deployment. Every circuit, FORGE, the movement and the tone shaping, the full panel, nothing withheld.</p>
+  <div class="amt"><s>$50</s><strong>$25</strong></div>
+  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="https://www.kvraudio.com/marketplace/c-i-n-d-e-r-by-theta-audio-research" target="_blank" rel="noopener">Acquire CINDER on KVR · $25</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/CINDER.dmg" data-trial="CINDER">Try 7 days free</a>
+  </div>
+  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED · WINDOWS COMING SOON</div>
+  
 </section>
 
-<!-- WALKTHROUGH -->
+
+<!-- WALKTHROUGH (visible on the page, Steve 2026-12-01) -->
 <div class="sh" id="walkthrough">Walkthrough</div>
 <section style="display:flex;flex-direction:column;align-items:center;gap:14px">
   <video src="assets/cinder/cinder_walkthrough_16x9.mp4?v=261126" poster="assets/cinder/cinder_walkthrough_16x9_poster.jpg?v=261126" controls playsinline preload="none" width="1920" height="1080" style="width:100%;aspect-ratio:16/9;height:auto;display:block;border-radius:8px;background:#000" aria-label="CINDER walkthrough: a two-minute tour of the plug-in, covering DRIVE, the circuits, the LFO and drawing your own curve in FORGE"></video>
   <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;color:#8d8779;text-transform:uppercase">Sound on</div>
 </section>
+
+<!-- DETAIL TABS: every panel is in the HTML (crawlable, works without JS); the script shows one at a time -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="CINDER details"><button type="button" role="tab" id="t-specifications" aria-controls="p-specifications" aria-selected="true"><span class="lg">How to use</span><span class="sm">Use</span></button><button type="button" role="tab" id="t-licensing" aria-controls="p-licensing" aria-selected="false" tabindex="-1">Licence</button></div>
+
+<div id="p-overview" hidden data-held="details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Overview</h2>
+<section class="stack" style="margin-top:var(--s6)"><div class="prose"><p>AUTO LEVEL holds the loudness still while you drive it, so turning the knob changes the tone and not the volume, and nothing leaves above −0.3 dB true peak. 44 samples of latency, at every sample rate.</p></div></section>
+
 
 <!-- HOW IT WORKS -->
 <div class="sh" id="how">How it works</div>
@@ -345,6 +413,18 @@ footer a:hover{color:var(--gold)}
   </ol>
 </section>
 
+<div class="sh" id="who">Who it is for</div>
+<section class="who">
+  <article><b>MIX ENGINEERS</b><p>RUST BUS is parallel warmth for a whole mix or a drum bus. AUTO LEVEL means pushing DRIVE never wins an A/B on volume alone, and TRANSPARENT holds the ceiling without being heard.</p></article>
+  <article><b>GUITAR, BASS &amp; VOCALS</b><p>CHAR's asymmetry and a touch of BIAS give an amp-like bite without an amp sim. TUBE adds body without bite, IRON the reverse. EMBER LEAD is the place to start, and FLINT EDGE when it should bite harder.</p></article>
+  <article><b>DRUMS</b><p>SAG ducks the drive on the hit and lets it breathe back in behind, so the tail opens out. MIX keeps the transient while the crunch sits under it.</p></article>
+  <article><b>SOUND DESIGN</b><p>ASH folds instead of flattening; sweep DRIVE and every change of shape is a new timbre. Put the LFO on it, add VAR for width, and expect OUTPUT well below zero. SLAG FUZZ sputters and gates; sweep an EQ band with ENV MOD for a filter that follows your playing. Or open FORGE, press SPARK until something surprises you, set EDGE to FOLD and put a ring on a node.</p></article>
+</section>
+
+</div>
+
+<div id="p-features" hidden data-held="details held back until release (Steve 2026-12-01)">
+<h2 class="tp-title">Features</h2>
 <!-- LAB -->
 <div class="sh" id="lab">The curve lab</div>
 <section class="stack">
@@ -540,7 +620,50 @@ footer a:hover{color:var(--gold)}
     <p><strong>A | B</strong> holds two complete settings to flip between. Click B, change it, then click A and B to hear one against the other; A→B copies the one you are on into the other slot. Both slots save with your session. The window sizes from 75 to 150 %, and CINDER remembers the size you pick.</p>
   </div>
 </section>
+</div>
 
+<div class="tabpanel" role="tabpanel" id="p-specifications" aria-labelledby="t-specifications">
+<h2 class="tp-title">How to use</h2>
+<!-- HOW TO USE (replaces the technical specifications, Steve 2026-12-01) -->
+<div class="sh" id="specs">How to use CINDER</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>MAKE IT MOVE</th><td>Turn up the LFO knob and DRIVE starts to breathe. Right-click LFO, or click the word LFO under it, to open its panel. Set RATE, or switch on SYNC and pick a DIVISION to lock it to your song. SHAPE gives a smooth sweep (SINE, TRI), a switch between two settings (SQR) or a random step (S&amp;H).</td></tr>
+    <tr><th>FOLLOW YOUR PLAYING</th><td>In the same panel, set SOURCE to ENVELOPE. The knob now reads ENV, and loud notes break up more than quiet ones. ATTACK sets how fast it reacts, RELEASE how fast it lets go.</td></tr>
+    <tr><th>CHANGE THE COLOUR</th><td>Set TARGET to BIAS and the LFO or ENV moves the character of the distortion.</td></tr>
+    <tr><th>LINK MORE KNOBS</th><td>ALSO MOVES, on the right of the same panel, lets the LFO or ENV move EQ, MIX, TUBE, IRON and VAR too. Click a name to link it, then drag FROM and TO on its bar to set where it travels: MIX 20 → 65 pulses the blend, TUBE 95 → 45 runs the other way. Click the name again to unlink, and the knob goes back where you left it.</td></tr>
+    <tr><th>SHAPE THE TONE</th><td>Right-click EQ, or click the word EQ, to open the EQ. Drag a point to shape the sound. PRE DRIVE changes what gets distorted, POST DRIVE shapes what comes out. Turn the EQ knob to bring the curve in, or past centre to flip it.</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>MOVE THE EQ</th><td>Under each band, the MOD dials let the EQ move. Pick LFO MOD for a steady sweep, like a wah, or ENV MOD so it moves as you play harder: a filter that opens up as you dig in, or a dip that only happens on loud notes.</td></tr>
+    <tr><th>DRAW YOUR OWN</th><td>Pick FORGE on CIRCUIT and draw on the display. Start from one of the MOULDS or press SPARK. Click to add a point, double-click to remove one, and switch on SYM to keep both halves alike. Draw a second curve on B and slide MORPH between them; MOD lets the LFO or ENV do the sliding.</td></tr>
+    <tr><th>MOVE ONE POINT</th><td>In FORGE, right-click any point and choose MOVED BY: LFO or ENVELOPE. A ring appears around it; drag the ring larger or smaller to set how far the point travels.</td></tr>
+    <tr><th>PUMP AND BREATHE</th><td>SAG pulls the drive down on loud hits and lets it bloom back behind them. A little adds movement; a lot gives drums a pumped feel.</td></tr>
+    <tr><th>SIT IT IN THE MIX</th><td>MIX blends the distortion with the dry sound, always in phase. AUTO LEVEL keeps the loudness matched while you push, and INPUT sets how hot the signal arrives.</td></tr>
+    <tr><th>KNOB TIPS</th><td>Drag to turn, hold Shift for fine moves, double-click to reset, and double-click the number underneath to type a value.</td></tr>
+    </table>
+  </div>
+</section>
+<div class="sh" id="system">What you get</div>
+<section class="stack specs-split">
+  <div class="specs-cols">
+    <table class="specs">
+    <tr><th>CHANNELS</th><td>Mono, mono to stereo, stereo</td></tr>
+    <tr><th>PRESETS</th><td>Eighteen factory presets · undo / redo · A | B compare</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel<br>Windows (VST3): coming soon</td></tr>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-licensing" aria-labelledby="t-licensing">
+<h2 class="tp-title">Licence</h2>
 <!-- LICENCE -->
 <div class="sh" id="licence">The licence</div>
 <section class="two">
@@ -550,57 +673,21 @@ footer a:hover{color:var(--gold)}
   </div>
   <div class="prose">
     <p>Click the licence line, paste the key from your purchase email and press ACTIVATE. Keys bought from KVR and other THETA resellers start with THETA- and activate the same way. Activation needs an internet connection once; after that CINDER works offline. One licence covers three computers, an activation covers every user account on that Mac, and DEACTIVATE THIS COMPUTER frees a seat so you can move it without writing to us.</p>
-    <p><strong>An activated copy is never silenced by a licence problem.</strong> After a hardware change, or with the activation server out of reach, it keeps making sound and asks you to reactivate.</p>
+    <p><strong>An activated copy always keeps playing.</strong> After a hardware change, or with the activation server out of reach, it keeps making sound and asks you to reactivate.</p>
   </div>
 </section>
 
-<div class="sh" id="who">Who it is for</div>
-<section class="who">
-  <article><b>MIX ENGINEERS</b><p>RUST BUS is parallel warmth for a whole mix or a drum bus. AUTO LEVEL means pushing DRIVE never wins an A/B on volume alone, and TRANSPARENT holds the ceiling without being heard.</p></article>
-  <article><b>GUITAR, BASS &amp; VOCALS</b><p>CHAR's asymmetry and a touch of BIAS give an amp-like bite without an amp sim. TUBE adds body without bite, IRON the reverse. EMBER LEAD is the place to start, and FLINT EDGE when it should bite harder.</p></article>
-  <article><b>DRUMS</b><p>SAG ducks the drive on the hit and lets it breathe back in behind, so the tail opens out. MIX keeps the transient while the crunch sits under it.</p></article>
-  <article><b>SOUND DESIGN</b><p>ASH folds instead of flattening; sweep DRIVE and every change of shape is a new timbre. Put the LFO on it, add VAR for width, and expect OUTPUT well below zero. SLAG FUZZ sputters and gates; sweep an EQ band with ENV MOD for a filter that follows your playing. Or open FORGE, press SPARK until something surprises you, set EDGE to FOLD and put a ring on a node.</p></article>
-</section>
+</div>
 
-<!-- SPECS -->
-<div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
-    <tr><th>TYPE</th><td>Five-circuit distortion with a drawable sixth (insert)</td></tr>
-    <tr><th>CIRCUITS</th><td>EMBER (symmetric soft clip) · CHAR (asymmetric soft clip) · ASH (wavefolder) · FLINT (hard diode clip) · SLAG (germanium rectifier) · FORGE (your own drawn curve)</td></tr>
-    <tr><th>FORGE</th><td>Up to 64 nodes, SMOOTH, CORNER or JUMP · NODES or freehand DRAW · SYM · EDGE: HOLD, FOLD or WRAP · two drawings, A | B, with MORPH and MOD from the LFO or envelope · any node moved by the LFO or envelope · 8 MOULDS · SPARK · anti-aliased like the five circuits</td></tr>
-    <tr><th>CONTROLS</th><td>DRIVE · BIAS · LFO · EQ · SAG · MIX · INPUT · BALANCE · OUTPUT · L/R | M/S · TUBE · IRON · VAR · AUTO LEVEL · BYPASS</td></tr>
-    <tr><th>LFO</th><td>Depth 0–100 % on DRIVE (±12 dB) or BIAS (±1.00) · RATE 0.05–20 Hz or tempo SYNC, 4 BAR to 1/32 with triplets · SINE, TRI, SQR, S&amp;H · or an envelope follower, ATTACK 1–200 ms, RELEASE 10–1000 ms</td></tr>
-    <tr><th>EQ</th><td>8 bands, PRE or POST DRIVE: 24 dB/oct high- and low-pass, low shelf, four bells, high shelf · per-band MOD F (±4 oct), MOD G (±18 dB), MOD Q (±2 oct) from the LFO or the envelope</td></tr>
-    <tr><th>PROCESSING</th><td>4×, 8× or 16× oversampling (QUALITY), 63-tap up / 35-tap down at 4×, first-order ADAA around the nonlinearity</td></tr>
-    <tr><th>OUTPUT</th><td>AUTO LEVEL: OFF · TRANSPARENT · GLUE · CLIP, −0.3 dBTP ceiling</td></tr>
-    <tr><th>LATENCY</th><td>44 samples at every rate and in every mode, reported to the host</td></tr>
-    <tr><th>CHANNELS</th><td>Mono, mono to stereo, stereo</td></tr>
-    <tr><th>PRESETS</th><td>Eighteen factory sounds in the bar and in the host's own preset menu · previous / next arrows · save, save as, save as default · undo / redo (100 steps) · A | B compare</td></tr>
-    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · one activation covers every user account on a Mac · activate once online, then runs offline</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX (Pro Tools)</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal) · Developer ID signed, notarized<br>Windows (VST3): coming soon</td></tr>
-  </table>
-  <div class="prose">
-    <p>CINDER shares its AUTO LEVEL output stage with the rest of the Theorem Collection, so level-matched A/Bs work the same way across THETA's plug-ins.</p>
-    <p>No amp sim, no cabinet, no convolution. A single-purpose distortion and the small set of utility controls that make one usable on a bus.</p>
-    
-  </div>
-</section>
+</div>
 
-<!-- PRICE -->
-<div class="sh" id="price">Deployment status</div>
-<section class="price">
-  <div class="eyebrow">CINDER · 1.9</div>
-  <p>CINDER 1.9 is calibrated and available for immediate deployment. Five circuits and FORGE, the LFO, the moving EQ, the full panel, nothing withheld.</p>
-  <div class="amt"><s>$50</s><strong>$25</strong></div>
-  <p>Launch sale, now on KVR. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
-  <div class="ctas" style="justify-content:center">
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>CINDER</b> · <s>$50</s> $25 · 7-day full trial</span>
+  <span class="ctas" style="margin:0">
     <a class="btn primary" href="https://www.kvraudio.com/marketplace/c-i-n-d-e-r-by-theta-audio-research" target="_blank" rel="noopener">Acquire CINDER on KVR · $25</a>
     <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/CINDER.dmg" data-trial="CINDER">Try 7 days free</a>
-  </div>
-  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED · WINDOWS COMING SOON</div>
-  
+  </span>
 </section>
 
 <footer><a href="color_collection.html">PART OF THE THEOREM COLLECTION</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -1095,6 +1182,42 @@ requestAnimationFrame(frame);
 })();
 </script>
 
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    const p = el && el.closest('[role=tabpanel]');
+    if (p && p.hidden) { show(panels.indexOf(p)); }
+  }, true);
+})();
+</script>
 <script src="./download-gate.js"></script>
 </body>
 </html>
