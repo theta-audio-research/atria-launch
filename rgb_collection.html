@@ -163,6 +163,8 @@ section[id],.sh[id]{scroll-margin-top:110px}
 .ctl.pre span{color:var(--text-2);border-style:dashed}
 .circ .pic{background:#000;display:flex;align-items:center;justify-content:center;min-height:100%}
 .circ .pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.circ .adv{max-width:520px}
+.circ .adv img{display:block;width:100%;height:auto}
 
 /* specs */
 .specs{width:100%;border-collapse:collapse;font-size:15.5px}
@@ -245,15 +247,15 @@ footer a:hover{color:var(--gold)}
 <!-- THE SIX -->
 <div class="sh" id="six">The six</div>
 <section class="six">
-  <a class="card" href="#red" style="--c:var(--red)"><div class="shot"><img src="assets/rgb/red.png?v=261101" alt="RED, the saturation circuit"></div><div class="body"><div class="nm"><b>RED</b><span>036_RED</span></div><div class="role">Saturation / distortion</div><p>Weight, warmth and heat, with AUTO LEVEL so louder never fools you.</p></div></a>
-  <a class="card" href="#green" style="--c:var(--green)"><div class="shot"><img src="assets/rgb/green.png?v=261101" alt="GREEN, the delay circuit"></div><div class="body"><div class="nm"><b>GREEN</b><span>037_GRN</span></div><div class="role">Delay / detuned tails</div><p>Tap the knob for tempo, turn it and the repeats drift out of tune.</p></div></a>
-  <a class="card" href="#blue" style="--c:var(--blue)"><div class="shot"><img src="assets/rgb/blue.png?v=261101" alt="BLUE, the modulation circuit"></div><div class="body"><div class="nm"><b>BLUE</b><span>038_BLU</span></div><div class="role">Modulation / liquid core</div><p>From stereo shimmer to undertow, in CLEAR, DEEP and ABYSS.</p></div></a>
-  <a class="card" href="#brown" style="--c:var(--brown)"><div class="shot"><img src="assets/rgb/brown.png?v=261101" alt="BROWN, the transient shaper"></div><div class="body"><div class="nm"><b>BROWN</b><span>039_BRN</span></div><div class="role">Bilateral transient</div><p>Left softens the hit, right sharpens it, centre does nothing at all.</p></div></a>
-  <a class="card" href="#grey" style="--c:var(--grey)"><div class="shot"><img src="assets/rgb/grey.png?v=261101d" alt="GREY, the compressor"></div><div class="body"><div class="nm"><b>GREY</b><span>040_GRY</span></div><div class="role">Compressor</div><p>Gentle levelling to firm control, with makeup gain handled for you.</p></div></a>
-  <a class="card" href="#black" style="--c:var(--black)"><div class="shot"><img src="assets/rgb/black.png?v=261101d" alt="BLACK, the limiter and clipper"></div><div class="body"><div class="nm"><b>BLACK</b><span>041_BLK</span></div><div class="role">Limiter / clipper</div><p>Peak limiting that turns into assertive clipping. The last thing on the bus.</p></div></a>
+  <a class="card" href="#red" style="--c:var(--red)"><div class="shot"><img src="assets/rgb/red.png?v=261202" alt="RED, the saturation circuit"></div><div class="body"><div class="nm"><b>RED</b><span>036_RED</span></div><div class="role">Saturation / distortion</div><p>Weight, warmth and heat, with AUTO LEVEL so louder never fools you.</p></div></a>
+  <a class="card" href="#green" style="--c:var(--green)"><div class="shot"><img src="assets/rgb/green.png?v=261202" alt="GREEN, the delay circuit"></div><div class="body"><div class="nm"><b>GREEN</b><span>037_GRN</span></div><div class="role">Delay / detuned tails</div><p>Tap the knob for tempo, turn it and the repeats drift out of tune.</p></div></a>
+  <a class="card" href="#blue" style="--c:var(--blue)"><div class="shot"><img src="assets/rgb/blue.png?v=261202" alt="BLUE, the modulation circuit"></div><div class="body"><div class="nm"><b>BLUE</b><span>038_BLU</span></div><div class="role">Modulation / liquid core</div><p>From stereo shimmer to undertow, in CLEAR, DEEP and ABYSS.</p></div></a>
+  <a class="card" href="#brown" style="--c:var(--brown)"><div class="shot"><img src="assets/rgb/brown.png?v=261202" alt="BROWN, the transient shaper"></div><div class="body"><div class="nm"><b>BROWN</b><span>039_BRN</span></div><div class="role">Bilateral transient</div><p>Left softens the hit, right sharpens it, centre does nothing at all.</p></div></a>
+  <a class="card" href="#grey" style="--c:var(--grey)"><div class="shot"><img src="assets/rgb/grey.png?v=261202" alt="GREY, the compressor"></div><div class="body"><div class="nm"><b>GREY</b><span>040_GRY</span></div><div class="role">Compressor</div><p>Gentle levelling to firm control, with makeup gain handled for you.</p></div></a>
+  <a class="card" href="#black" style="--c:var(--black)"><div class="shot"><img src="assets/rgb/black.png?v=261202" alt="BLACK, the limiter and clipper"></div><div class="body"><div class="nm"><b>BLACK</b><span>041_BLK</span></div><div class="role">Limiter / clipper</div><p>Peak limiting that turns into assertive clipping. The last thing on the bus.</p></div></a>
 </section>
 
-<!-- ONE KNOB LAB -->
+<!-- ONE KNOB LAB: HIDDEN_FOR_NOW (Steve 2026-12-02)
 <div class="sh" id="knob">Turn one knob</div>
 <section class="lab" aria-label="Interactive: what each circuit's knob does">
   <div class="lab-top">
@@ -276,6 +278,7 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 <p class="cap">Drawings of each knob's behaviour, made for this page to show the shape of the change. They are illustrations, not the plug-ins' audio.</p>
+-->
 
 <!-- IN DEPTH -->
 <div class="sh" id="depth">The circuits</div>
@@ -290,7 +293,7 @@ footer a:hover{color:var(--gold)}
       <div class="lab2">Advanced</div>
       <div class="ctl"><span>DRIVE</span><span>BODY</span><span>BITE</span><span>SHAPE</span><span>DYNAMICS</span><span>MIX</span><span>OUTPUT</span><span>LINKED / DUAL</span><span>AUTO LEVEL</span></div>
     </div>
-    <div class="pic"><img src="assets/rgb/red.png?v=261101" alt="RED's panel" loading="lazy"></div>
+    <div class="pic"><img src="assets/rgb/red.png?v=261202" alt="RED's panel" loading="lazy"></div>
   </article>
 
   <article class="circ" id="green" style="--c:var(--green)">
@@ -302,7 +305,7 @@ footer a:hover{color:var(--gold)}
       <div class="lab2">Advanced</div>
       <div class="ctl"><span>TIME</span><span>FEEDBACK</span><span>DETUNE</span><span>DRIFT</span><span>DIFFUSION</span><span>TONE</span><span>WIDTH</span><span>MIX</span><span>STEREO PONG</span><span>HOST SYNC</span></div>
     </div>
-    <div class="pic"><img src="assets/rgb/green.png?v=261101" alt="GREEN's panel" loading="lazy"></div>
+    <div class="pic"><img src="assets/rgb/green.png?v=261202" alt="GREEN's panel" loading="lazy"></div>
   </article>
 
   <article class="circ" id="blue" style="--c:var(--blue)">
@@ -314,7 +317,7 @@ footer a:hover{color:var(--gold)}
       <div class="lab2">Advanced</div>
       <div class="ctl"><span>RATE</span><span>DEPTH</span><span>MIX</span><span>TONE</span><span>FEEDBACK</span><span>DRIFT</span><span>ENTROPY</span><span>SLOW TIDE</span><span>FEEDBACK POLARITY</span></div>
     </div>
-    <div class="pic"><img src="assets/rgb/blue.png?v=261101" alt="BLUE's panel" loading="lazy"></div>
+    <div class="pic"><img src="assets/rgb/blue.png?v=261202" alt="BLUE's panel" loading="lazy"></div>
   </article>
 
   <article class="circ" id="brown" style="--c:var(--brown)">
@@ -325,8 +328,9 @@ footer a:hover{color:var(--gold)}
       <p>Behind the knob is the transient engine from HORME, moving attack and sustain together from one broadband detector, so the whole sound moves as one with no band splitting. Zero latency, so it sits anywhere.</p>
       <div class="lab2">Advanced</div>
       <div class="ctl"><span>ATTACK</span><span>SUSTAIN</span><span>DECAY</span><span>DETECTOR FILTERS</span><span>MIX</span><span>OUTPUT</span></div>
+      <div class="adv"><img src="assets/rgb/brown_advanced.png?v=261202" alt="BROWN's advanced panel" loading="lazy"></div>
     </div>
-    <div class="pic"><img src="assets/rgb/brown.png?v=261101" alt="BROWN's panel" loading="lazy"></div>
+    <div class="pic"><img src="assets/rgb/brown.png?v=261202" alt="BROWN's panel" loading="lazy"></div>
   </article>
 
   <article class="circ" id="grey" style="--c:var(--grey)">
@@ -335,8 +339,11 @@ footer a:hover{color:var(--gold)}
       <h3>Compression, without the complication</h3>
       <p>Turn the central control to move from gentle levelling to firm, confident compression. GREY coordinates threshold, ratio, knee, attack, hold and release for you, and its automatic makeup gain restores the body while the peaks stay down.</p>
       <p>The pin-matrix display reads the music: a quiet skyline at rest, amber flashes when it is working. Open Advanced for the full compressor.</p>
+      <div class="lab2">Advanced · 7-band dynamics</div>
+      <p>Drag a band's line up or down to set where it catches, and set how far each band can duck with its RANGE. Double-click any line to reset it.</p>
+      <div class="adv"><img src="assets/rgb/grey_advanced.png?v=261202" alt="GREY's advanced panel: 7-band dynamics" loading="lazy"></div>
     </div>
-    <div class="pic"><img src="assets/rgb/grey.png?v=261101d" alt="GREY's panel" loading="lazy"></div>
+    <div class="pic"><img src="assets/rgb/grey.png?v=261202" alt="GREY's panel" loading="lazy"></div>
   </article>
 
   <article class="circ" id="black" style="--c:var(--black)">
@@ -348,7 +355,7 @@ footer a:hover{color:var(--gold)}
       <div class="lab2">Advanced</div>
       <div class="ctl"><span>LIMIT-TO-CLIP BALANCE</span><span>OUTPUT CEILING</span><span>LOOKAHEAD</span><span>RELEASE</span><span>AUTO RELEASE</span><span>STEREO LINK</span><span>AUTO LEVEL</span><span>UP TO 16× OVERSAMPLING</span></div>
     </div>
-    <div class="pic"><img src="assets/rgb/black.png?v=261101d" alt="BLACK's panel" loading="lazy"></div>
+    <div class="pic"><img src="assets/rgb/black.png?v=261202" alt="BLACK's panel" loading="lazy"></div>
   </article>
 </section>
 
@@ -380,6 +387,7 @@ footer a:hover{color:var(--gold)}
 
 <script>
 (function(){
+if(!document.getElementById('labSeg'))return;
 'use strict';
 const C = [
   {k:'RED',  code:'036_RED',role:'SATURATION',  hex:'#e0524a',line:'Distortion with weight.'},
