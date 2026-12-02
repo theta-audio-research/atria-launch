@@ -163,6 +163,8 @@ section[id],.sh[id]{scroll-margin-top:110px}
 .ctl.pre span{color:var(--text-2);border-style:dashed}
 .circ .pic{background:#000;display:flex;align-items:center;justify-content:center;min-height:100%}
 .circ .pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.circ .adv{max-width:520px}
+.circ .adv img{display:block;width:100%;height:auto}
 
 /* specs */
 .specs{width:100%;border-collapse:collapse;font-size:15.5px}
@@ -253,7 +255,7 @@ footer a:hover{color:var(--gold)}
   <a class="card" href="#black" style="--c:var(--black)"><div class="shot"><img src="assets/rgb/black.png?v=261101d" alt="BLACK, the limiter and clipper"></div><div class="body"><div class="nm"><b>BLACK</b><span>041_BLK</span></div><div class="role">Limiter / clipper</div><p>Peak limiting that turns into assertive clipping. The last thing on the bus.</p></div></a>
 </section>
 
-<!-- ONE KNOB LAB -->
+<!-- ONE KNOB LAB: HIDDEN_FOR_NOW (Steve 2026-12-02)
 <div class="sh" id="knob">Turn one knob</div>
 <section class="lab" aria-label="Interactive: what each circuit's knob does">
   <div class="lab-top">
@@ -276,6 +278,7 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 <p class="cap">Drawings of each knob's behaviour, made for this page to show the shape of the change. They are illustrations, not the plug-ins' audio.</p>
+-->
 
 <!-- IN DEPTH -->
 <div class="sh" id="depth">The circuits</div>
@@ -325,6 +328,7 @@ footer a:hover{color:var(--gold)}
       <p>Behind the knob is the transient engine from HORME, moving attack and sustain together from one broadband detector, so the whole sound moves as one with no band splitting. Zero latency, so it sits anywhere.</p>
       <div class="lab2">Advanced</div>
       <div class="ctl"><span>ATTACK</span><span>SUSTAIN</span><span>DECAY</span><span>DETECTOR FILTERS</span><span>MIX</span><span>OUTPUT</span></div>
+      <div class="adv"><img src="assets/rgb/brown_advanced.png?v=261202" alt="BROWN's advanced panel" loading="lazy"></div>
     </div>
     <div class="pic"><img src="assets/rgb/brown.png?v=261101" alt="BROWN's panel" loading="lazy"></div>
   </article>
@@ -335,6 +339,9 @@ footer a:hover{color:var(--gold)}
       <h3>Compression, without the complication</h3>
       <p>Turn the central control to move from gentle levelling to firm, confident compression. GREY coordinates threshold, ratio, knee, attack, hold and release for you, and its automatic makeup gain restores the body while the peaks stay down.</p>
       <p>The pin-matrix display reads the music: a quiet skyline at rest, amber flashes when it is working. Open Advanced for the full compressor.</p>
+      <div class="lab2">Advanced · 7-band dynamics</div>
+      <p>Drag a band's line up or down to set where it catches, and set how far each band can duck with its RANGE. Double-click any line to reset it.</p>
+      <div class="adv"><img src="assets/rgb/grey_advanced.png?v=261202" alt="GREY's advanced panel: 7-band dynamics" loading="lazy"></div>
     </div>
     <div class="pic"><img src="assets/rgb/grey.png?v=261101d" alt="GREY's panel" loading="lazy"></div>
   </article>
@@ -380,6 +387,7 @@ footer a:hover{color:var(--gold)}
 
 <script>
 (function(){
+if(!document.getElementById('labSeg'))return;
 'use strict';
 const C = [
   {k:'RED',  code:'036_RED',role:'SATURATION',  hex:'#e0524a',line:'Distortion with weight.'},
