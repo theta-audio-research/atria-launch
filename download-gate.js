@@ -26,6 +26,38 @@
     STORAGE: 'theta_lead'
   };
 
+
+  // Kit tag for each download, keyed by the plugin value sent to Kit
+  // (trial: X / free: X / waitlist: X tags, created 2026-12-04).
+  // New plugin = add one line here + create the tag in Kit.
+  var KIT_TAGS = {
+    'ANANKE (trial)': 26883082,
+    'BARYON (trial)': 26883083,
+    'CATHODE (trial)': 26883084,
+    'CINDER (trial)': 26883085,
+    'CONCORD (trial)': 26883086,
+    'CREOSOTE (trial)': 26883087,
+    'EIDOS (trial)': 26883088,
+    'EUCLID (trial)': 26883089,
+    'GIRE (trial)': 26883090,
+    'HORME (trial)': 26883091,
+    'MOIRE (trial)': 26883092,
+    'PNEUMA (trial)': 26883093,
+    'RGB COLLECTION (trial)': 26883094,
+    'VESTIGE (trial)': 26883095,
+    'EFFEK': 26883096,
+    'ENTROPY': 26883097,
+    'OLFACTORY': 26883098,
+    'PENROSE': 26883099,
+    'ARECIBO (waitlist)': 26883100,
+    'ATRIA (waitlist)': 26883101,
+    'CATHARSIS (waitlist)': 26883102,
+    'COMPLIANCE (waitlist)': 26883103,
+    'SMOLL (waitlist)': 26883104,
+    'THE CREATOR (waitlist)': 26883105,
+    'TWILIGHT (waitlist)': 26883106
+  };
+
   var C = {
     bg: '#0C1519', panel: '#080F12', line: '#283B28', lineDim: '#3A3534',
     cream: '#DCCDBF', silver: '#B0B2B7', dim: '#81848A',
@@ -146,6 +178,8 @@
       if (rec.role) body.append('fields[role]', rec.role);
       if (rec.source) body.append('fields[source]', rec.source);
       body.append('fields[plugin]', rec.plugin);
+      var tag = KIT_TAGS[String(rec.plugin).toUpperCase()];
+      if (tag) body.append('tags[]', tag);
     }
     return fetch(CONFIG.ENDPOINT, { method: 'POST', body: body, mode: 'cors' })
       .catch(function (e) { console.warn('[theta] list submit failed, lead kept locally', e); });
