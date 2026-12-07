@@ -247,9 +247,11 @@
       if (!u.email) return;
       kitPending(u);
       panelSignedIn(u);
+      navMark(u);
     };
     M.on('signed-up', go);
     M.on('signed-in', go);
+    M.on('signed-out', function () { navMark(null); });
   }
   // Send every remembered trial to Kit with the account's email + name.
   function kitPending(u) {
@@ -282,6 +284,29 @@
         })();
       });
     }).catch(function () { return null; });
+  }
+  window.thetaUser = mbUser;
+
+  // Nav: the ACCOUNT button shows a signed-in THETA account on every page.
+  // Moonbase keeps the session in this site's storage (moonbase_auth), so
+  // no widget load is needed to know someone is signed in.
+  function savedSession() {
+    try { var v = localStorage.getItem('moonbase_auth'); return !!(v && v.length > 4 && v !== 'null'); } catch (e) { return false; }
+  }
+  function navMark(u) {
+    var links = document.querySelectorAll('nav a[href$="account.html"]');
+    [].forEach.call(links, function (a) {
+      if (!a.hasAttribute('data-th-nav')) a.setAttribute('data-th-nav', a.textContent);
+      if (u) {
+        a.textContent = '';
+        a.appendChild(el('span', 'display:inline-block;width:6px;height:6px;border-radius:50%;background:#7fc28a;box-shadow:0 0 6px #7fc28a;margin-right:8px;vertical-align:1px'));
+        a.appendChild(document.createTextNode('MY ACCOUNT'));
+        a.title = 'Signed in' + (u.name ? ' as ' + u.name : '');
+      } else {
+        a.textContent = a.getAttribute('data-th-nav');
+        a.removeAttribute('title');
+      }
+    });
   }
   function accountTrial(plugin, href) {
     pendAdd(plugin);
@@ -516,6 +541,15 @@
       }
     }
     markWaitlisted();
+    if (savedSession()) navMark({});
+    // Signed in: ACCOUNT opens the account panel (plugins, account, KVR
+    // serial) right on the page. Signed out: it goes to account.html.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('nav a[href$="account.html"]');
+      if (!a || !savedSession() || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      mb().then(function (M) { hookMb(M); M.view_products(); }).catch(function () { location.href = a.href; });
+    }, true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

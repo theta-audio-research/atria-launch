@@ -106,7 +106,7 @@
   </section>
 </main>
 
-<script src="./download-gate.js?v=261207e"></script>
+<script src="./download-gate.js?v=261207h"></script>
 <script>
 (function () {
   function ready(M) {
@@ -118,6 +118,8 @@
     M.on('signed-in', function (e) { show(e && e.user); });
     M.on('signed-up', function (e) { show(e && e.user); });
     M.on('signed-out', function () { show(null); });
+    // a saved sign-in (from any page) shows as signed in on arrival
+    if (window.thetaUser) window.thetaUser().then(function (u) { if (u) show(u); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-mb]');
       if (!a) return;
