@@ -290,7 +290,18 @@
   }
   // The signed-in user, once the widget has checked the saved session
   // (null when signed out or if the widget can't load).
+  // Moonbase saves the signed-in customer (name, email, tokens) in this
+  // site's storage under moonbase_auth: read it directly, no widget needed.
+  function localUser() {
+    try {
+      var o = JSON.parse(localStorage.getItem('moonbase_auth') || 'null');
+      if (o && o.email) return { name: o.name || '', email: o.email };
+    } catch (e) {}
+    return null;
+  }
   function mbUser() {
+    var lu = localUser();
+    if (lu) { navMark(lu); mb().then(hookMb).catch(function () {}); return Promise.resolve(lu); }
     return mb().then(function (M) {
       hookMb(M);
       return new Promise(function (res) {
@@ -345,6 +356,8 @@
   function accountTrial(plugin, href) {
     pendAdd(plugin);
     accountDone(plugin, href, {});
+    var lu = localUser();
+    if (lu) { kitPending(lu); panelSignedIn(lu); navMark(lu); mb().then(hookMb).catch(function () {}); return; }
     mbUser().then(function (u) {
       if (u && u.email) { kitPending(u); panelSignedIn(u); }
     });
@@ -575,7 +588,8 @@
       }
     }
     markWaitlisted();
-    if (savedSession()) navMark({ name: storedName() });
+    if (localUser()) navMark(localUser());
+    else if (savedSession()) navMark({ name: storedName() });
     // pages that draw themselves after load replace the nav: paint it again
     if (window.MutationObserver) new MutationObserver(function () {
       if (navUser && document.querySelector('nav a[href$="account.html"]:not([data-th-on])')) paintNav();
