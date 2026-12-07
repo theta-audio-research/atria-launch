@@ -51,7 +51,12 @@
     var input = el('input', 'flex:1 1 260px;min-width:0;box-sizing:border-box;background:rgba(255,255,255,0.03);border:1px solid ' + C.line + ';color:' + C.silver + ';font-family:Montserrat,sans-serif;font-size:13px;font-weight:300;letter-spacing:1px;padding:18px 16px;outline:none;border-radius:0;appearance:none');
     input.type = 'email';
     input.name = 'email_address';
-    input.autocomplete = 'email';
+    // password managers (Keeper, 1Password, LastPass, Bitwarden, Dashlane)
+    // skip this box, so signing in elsewhere doesn't fill it and scroll here
+    input.autocomplete = 'off';
+    ['data-keeper-lockout', 'data-1p-ignore', 'data-bwignore'].forEach(function (k) { input.setAttribute(k, ''); });
+    input.setAttribute('data-lpignore', 'true');
+    input.setAttribute('data-form-type', 'other');
     input.placeholder = 'you@studio.com';
     input.setAttribute('aria-label', 'Email address');
     input.addEventListener('focus', function () { input.style.borderColor = C.gold; });

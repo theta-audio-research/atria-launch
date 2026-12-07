@@ -215,13 +215,31 @@
     }
   };
   var mbReady = null;
+  // While the widget starts up it must not move the page: for 3 seconds,
+  // focus landing on a page field (not the account panel) is undone,
+  // unless the visitor is scrolling or typing themselves.
+  function keepScroll() {
+    var y = window.scrollY, user = false, t0 = Date.now();
+    function mine() { user = true; }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { window.addEventListener(k, mine, { once: true, passive: true }); });
+    function back(e) {
+      if (user || Date.now() - t0 > 3000) return document.removeEventListener('focusin', back, true);
+      var n = e.target;
+      if (n && n.closest && n.closest('nav, [data-th-gate-overlay]')) return;
+      if (n && n.ownerDocument === document && n.closest && !n.closest('[class*="moonbase" i],[id*="moonbase" i]')) {
+        n.blur && n.blur(); window.scrollTo(0, y);
+      }
+    }
+    document.addEventListener('focusin', back, true);
+    setTimeout(function () { if (!user && Math.abs(window.scrollY - y) > 200) window.scrollTo(0, y); }, 1500);
+  }
   function mb() {
     if (mbReady) return mbReady;
     mbReady = new Promise(function (res, rej) {
       if (window.Moonbase && window.Moonbase.__thReady) return res(window.Moonbase);
       var s = document.createElement('script');
       s.src = 'https://assets.moonbase.sh/storefront/moonbase.js';
-      s.onload = function () { window.Moonbase.setup(MB_URL, MB_OPTS); window.Moonbase.__thReady = true; res(window.Moonbase); };
+      s.onload = function () { keepScroll(); window.Moonbase.setup(MB_URL, MB_OPTS); window.Moonbase.__thReady = true; res(window.Moonbase); };
       s.onerror = rej;
       document.head.appendChild(s);
     });
@@ -279,7 +297,7 @@
         var s = M.storefront, n = 0;
         (function poll() {
           var done = s && s.loadedUser && s.loadedUser.value;
-          if (done || n++ > 30) return res((s && s.currentUser && s.currentUser.value) || null);
+          if (done || n++ > 30) { var u = (s && s.currentUser && s.currentUser.value) || null; if (u && u.email) navMark(u); return res(u); }
           setTimeout(poll, 150);
         })();
       });
@@ -290,19 +308,35 @@
   // Nav: the ACCOUNT button shows a signed-in THETA account on every page.
   // Moonbase keeps the session in this site's storage (moonbase_auth), so
   // no widget load is needed to know someone is signed in.
+  var ACCT = 'theta_account';
   function savedSession() {
-    try { var v = localStorage.getItem('moonbase_auth'); return !!(v && v.length > 4 && v !== 'null'); } catch (e) { return false; }
+    try {
+      if (localStorage.getItem(ACCT)) return true;
+      var v = localStorage.getItem('moonbase_auth'); return !!(v && v.length > 4 && v !== 'null');
+    } catch (e) { return false; }
   }
+  var navUser = null;
+  function storedName() { try { var n = localStorage.getItem(ACCT); return n && n !== '1' ? n : ''; } catch (e) { return ''; } }
   function navMark(u) {
+    navUser = u || null;
+    try { if (u) localStorage.setItem(ACCT, (u && u.name) || '1'); else localStorage.removeItem(ACCT); } catch (e) {}
+    paintNav();
+  }
+  function paintNav() {
+    var u = navUser;
     var links = document.querySelectorAll('nav a[href$="account.html"]');
     [].forEach.call(links, function (a) {
       if (!a.hasAttribute('data-th-nav')) a.setAttribute('data-th-nav', a.textContent);
       if (u) {
+        if (a.hasAttribute('data-th-on')) return;
+        a.setAttribute('data-th-on', '');
         a.textContent = '';
         a.appendChild(el('span', 'display:inline-block;width:6px;height:6px;border-radius:50%;background:#7fc28a;box-shadow:0 0 6px #7fc28a;margin-right:8px;vertical-align:1px'));
         a.appendChild(document.createTextNode('MY ACCOUNT'));
         a.title = 'Signed in' + (u.name ? ' as ' + u.name : '');
       } else {
+        if (!a.hasAttribute('data-th-on')) return;
+        a.removeAttribute('data-th-on');
         a.textContent = a.getAttribute('data-th-nav');
         a.removeAttribute('title');
       }
@@ -541,7 +575,11 @@
       }
     }
     markWaitlisted();
-    if (savedSession()) navMark({});
+    if (savedSession()) navMark({ name: storedName() });
+    // pages that draw themselves after load replace the nav: paint it again
+    if (window.MutationObserver) new MutationObserver(function () {
+      if (navUser && document.querySelector('nav a[href$="account.html"]:not([data-th-on])')) paintNav();
+    }).observe(document.documentElement, { childList: true, subtree: true });
     // Signed in: ACCOUNT opens the account panel (plugins, account, KVR
     // serial) right on the page. Signed out: it goes to account.html.
     document.addEventListener('click', function (e) {
