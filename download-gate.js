@@ -208,7 +208,7 @@
     theme: {
       dark: true,
       colors: { primary: '#C8A86B' },
-      fonts: { heading: 'Montserrat', body: 'inherit' },
+      fonts: { heading: 'Montserrat' },
       corners: 'sharp',
       buttons: 'outlined',
       cards: 'outlined'
