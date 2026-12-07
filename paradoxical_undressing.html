@@ -218,6 +218,8 @@ footer a:hover{color:var(--gold)}
   .site-nav .links a{padding:6px 10px;letter-spacing:2px}
   .wordmark{letter-spacing:.22em}
 }
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+@media (max-width:900px){.specs-cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -237,7 +239,7 @@ footer a:hover{color:var(--gold)}
 <section class="hero" id="top">
   <div>
     <div class="maker"><img src="assets/paradoxical/theta-wave-gold.svg?v=261102" alt="THETA" width="160" height="94"><span>THETA AUDIO RESEARCH</span></div>
-    <div class="eyebrow">Perceptual de-processor · Version 0.2.8</div>
+    <div class="eyebrow">Perceptual de-processor · Version 1.0.0</div>
     <h1 class="wordmark"><span>PARADOXICAL</span><span>UNDRESSING</span></h1>
     <div class="lede">
       <p>PARADOXICAL UNDRESSING takes a sound apart into seven perceptual layers: space, stereo, harmonics, texture, body, transient and the core underneath them. One knob, UNDRESS, peels them away in order. As they go, what is left is made larger, hotter and more detailed, so a fully stripped sound comes out louder than it went in.</p>
@@ -245,10 +247,11 @@ footer a:hover{color:var(--gold)}
       <p>Paradoxical undressing is the name for the moment someone freezing to death feels burning hot and pulls their clothes off. The plug-in does the same thing to audio.</p>
     </div>
     <div class="ctas">
-      <a class="btn primary" href="mailto:info@theta.audio?subject=PARADOXICAL%20UNDRESSING%20launch" data-notify="PARADOXICAL UNDRESSING">Notify me at launch</a>
+      <a class="btn primary" href="#kvr-pending" target="_blank" rel="noopener">Acquire PARADOXICAL UNDRESSING on KVR · $75</a>
+      <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/PARADOXICAL_UNDRESSING.dmg" data-trial="PARADOXICAL UNDRESSING">Try 7 days free</a>
       <!-- <a class="btn ghost" href="#listen">Hear it</a> -->
     </div>
-    <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">macOS · Apple Silicon and Intel</span><span class="chip soon">Windows · coming soon</span></div>
+    <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon and Intel</span><span class="chip soon">Windows · coming soon</span></div>
   </div>
   <div>
     <div class="well">
@@ -262,7 +265,7 @@ footer a:hover{color:var(--gold)}
 </section>
 
 <section class="face-top" style="margin-block:0 var(--s6)">
-  <img src="assets/paradoxical/redress_view.webp?v=261102" alt="The PARADOXICAL UNDRESSING panel on the RE-DRESS page, with the gold THETA wave in the header: the thermal scan with its nested layer boxes at the top, the RE-DRESS amount with the four orders SHARDS, REWIND, SMEAR and PRISM, the CUT and REASSEMBLY knobs, the dice, and the 16-step PATTERN along the bottom" width="1600" height="1233">
+  <img src="assets/paradoxical/main_v0225.webp?v=261206" alt="The PARADOXICAL UNDRESSING panel on the MAIN page, with the gold THETA wave in the header: the THERMAL SCAN with its nested layer boxes around the FUNDAMENTAL, the LAYERS rail with a bar for each layer, the UNDRESS knob at 0 reading DRESSED, RANGE and FOLLOW, and the THERMAL, PROXIMITY, INSTABILITY and OUTPUT modules" width="1600" height="1280">
 </section>
 
 <!-- HOW IT WORKS -->
@@ -324,8 +327,8 @@ footer a:hover{color:var(--gold)}
     <li data-s="4"><span class="rng">88 – 100%</span><b>PARADOXICAL</b><p>Stripped to an extreme state while internal detail becomes strangely intense.</p></li>
   </ol>
   <figure class="shot">
-    <img src="assets/paradoxical/main_view.webp?v=261102" alt="The MAIN page at UNDRESS 0, DRESSED: the thermal scan with every layer box in place, the UNDRESS iris, the STATE, SURFACE, LAYERS, DENSITY, DRIFT and SCAN readouts, and the THERMAL, PROXIMITY, INSTABILITY and OUTPUT modules" width="1600" height="1233" loading="lazy">
-    <figcaption>THE MAIN PAGE · DRESSED · ALL 7 LAYERS IN PLACE</figcaption>
+    <img src="assets/paradoxical/redress_v0225.webp?v=261206" alt="The PARADOXICAL UNDRESSING panel on the RE-DRESS page: the SLIVER LOOM display with the source above and the rebuilt sound below, the LAYERS rail on the right, the RE-DRESS amount at 100 % with REWIND picked from SHARDS, REWIND, SMEAR and PRISM, the MORE view with WHEN, SCATTER, SPREAD, SCALE, FOLLOW MOVES and the PITCH SET, and the 16-step PATTERN along the bottom" width="1600" height="1280" loading="lazy">
+    <figcaption>THE RE-DRESS PAGE</figcaption>
   </figure>
 </section>
 
@@ -401,7 +404,7 @@ footer a:hover{color:var(--gold)}
       <p>Every step, corner and switch is part of the patch: presets, A/B, undo and saved sessions keep all of it.</p>
     </div>
   </div>
-  <figure class="shot"><img src="assets/paradoxical/xy_pad.webp?v=261102" alt="The RE-DRESS panel with the X-Y PAD on: corners A SHARDS, B REWIND on TAPE with dice, C SMEAR with FEEDBACK and WARP, D PRISM on DIGITAL with dice, the dot in the middle, and the PATTERN row underneath" width="1600" height="525" loading="lazy"><figcaption>X-Y PAD ON · KNOBS / PAD SWAPS CUT AND REASSEMBLY FOR THE PAD</figcaption></figure>
+  <figure class="shot"><img src="assets/paradoxical/xy_pad_panel.webp?v=261206" alt="The RE-DRESS panel with the X-Y PAD on: corners A SHARDS, B REWIND on TAPE with dice, C SMEAR with FEEDBACK and WARP, D PRISM on DIGITAL with dice, the dot in the middle, and the PATTERN row underneath" width="1542" height="492" loading="lazy"><figcaption>X-Y PAD ON · KNOBS / PAD SWAPS CUT AND REASSEMBLY FOR THE PAD</figcaption></figure>
 </section>
 
 <!-- LISTEN: hidden 2026-11-08 until Steve supplies new audio samples. To restore, delete the comment markers around this block and the two "Hear it" buttons.
@@ -430,7 +433,7 @@ footer a:hover{color:var(--gold)}
   </ul>
   <div class="two">
     <figure class="shot"><img src="assets/paradoxical/layers_view.webp?v=261102" alt="The LAYERS page: a presence pill and a character knob for each layer" width="1200" height="925" loading="lazy"><figcaption>LAYERS · THE RACK</figcaption></figure>
-    <figure class="shot"><img src="assets/paradoxical/presets_view.webp?v=261102" alt="The PRESETS page with the five banks" width="1200" height="925" loading="lazy"><figcaption>PRESETS · FIVE BANKS</figcaption></figure>
+    <figure class="shot"><img src="assets/paradoxical/field_v0225.webp?v=261206" alt="The FIELD page: the GEOMETRIC FIELD display with the input and output in 3D beside THE PLANE, the LAYERS rail, and the FIELD MIX, GEOMETRY, MOTION and TIME panels" width="1200" height="960" loading="lazy"><figcaption>FIELD · THE GEOMETRIC FIELD</figcaption></figure>
   </div>
 </section>
 
@@ -465,9 +468,9 @@ footer a:hover{color:var(--gold)}
     <tr><th>RE-DRESS</th><td>Four orders (SHARDS, REWIND, SMEAR, PRISM) · twelve bands · 2.5 s history · FEED WHOLE / TAKEN · SYNC FREE / GRID / HITS · four dice · FEEDBACK · four PLAYBACK characters · FORMANT ±12 st</td></tr>
     <tr><th>PERFORMANCE</th><td>X-Y pad over four full RE-DRESS corners · 16-step PATTERN on the host beat</td></tr>
     <tr><th>LATENCY</th><td>1276 samples at 48 kHz (26.6 ms), reported to the host; the dry path is aligned to match</td></tr>
-    <tr><th>PRESETS</th><td>32 factory presets in five banks, plus INIT · A/B · 12-step undo</td></tr>
+    <tr><th>PRESETS</th><td>67 factory presets in seven banks, plus INIT · A/B · 12-step undo</td></tr>
     <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline · perpetual</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX</td></tr>
     <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal)<br>Windows (VST3): coming soon</td></tr>
   </table>
   <div class="prose">
@@ -480,13 +483,14 @@ footer a:hover{color:var(--gold)}
 <section class="price">
   <img class="mark" src="assets/paradoxical/theta-wave-gold.svg?v=261102" alt="" width="96" height="56">
   <div class="eyebrow">PARADOXICAL UNDRESSING</div>
-  <div class="amt"><strong>IN CALIBRATION</strong></div>
-  <p>PARADOXICAL UNDRESSING is in its final calibration runs. Leave your address and you will hear the day it deploys. The trial will be the same installer everyone buys, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
+  <div class="amt"><s>$125</s><strong>$75</strong></div>
+  <p>Launch sale on KVR until 31 March 2027. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
   <div class="ctas" style="justify-content:center">
-    <a class="btn primary" href="mailto:info@theta.audio?subject=PARADOXICAL%20UNDRESSING%20launch" data-notify="PARADOXICAL UNDRESSING">Notify me at launch</a>
+    <a class="btn primary" href="#kvr-pending" target="_blank" rel="noopener">Acquire PARADOXICAL UNDRESSING on KVR · $75</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/PARADOXICAL_UNDRESSING.dmg" data-trial="PARADOXICAL UNDRESSING">Try 7 days free</a>
     <!-- <a class="btn ghost" href="#listen">Hear it</a> -->
   </div>
-  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU · WINDOWS COMING SOON</div>
+  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED · WINDOWS COMING SOON</div>
 </section>
 
 <footer><a href="store.html">THETA STORE</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>

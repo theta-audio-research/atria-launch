@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RING BEARER Product Page</title>
-<meta name="description" content="RING BEARER is a 16x oversampled ring modulator: sine, triangle or square carrier, Keep Lows, Drive and The Forge, Motion and texture, and live Fork, Light and Curtain views of the sidebands. VST3 for macOS.">
+<meta name="description" content="RING BEARER is a 16x oversampled ring modulator: seven carrier shapes, a carrier you can play from MIDI, a sidechain or your own input, Keep Lows, Drive and The Forge, Motion and texture, 33 passages and a dice button. VST3, AU and AAX for macOS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@200;300;500;600&family=Rubik:wght@300;400;500&display=swap">
@@ -229,6 +229,8 @@ footer a:hover{color:var(--gold)}
 .well.rb .well-foot{gap:var(--s4)}
 .well.rb .well-foot input[type=range]{flex:1;min-width:120px;accent-color:var(--teal)}
 .seg.rb button[aria-pressed="true"]{background:var(--teal);color:#06110f}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+@media (max-width:900px){.specs-cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -247,33 +249,26 @@ footer a:hover{color:var(--gold)}
 <!-- HERO -->
 <section class="hero" id="top">
   <div>
-    <div class="eyebrow">Ring modulator · Version 0.4.6</div>
+    <div class="eyebrow">Ring modulator · Version 1.0.2</div>
     <h1 class="wordmark">RING BEARER</h1>
     <div class="lede">
       <p>RING BEARER multiplies your sound by a carrier tone. Every note you put in comes out as two: one at its frequency minus the carrier, one at its frequency plus it. Bells, metal, radio voices and broken harmony live in the space between them.</p>
       <p>It runs at sixteen times oversampling, so the sidebands stay clean, and it can keep your low end out of the effect entirely. The centre of the panel shows the split happening, measured from your own audio.</p>
     </div>
     <div class="ctas">
-      <a class="btn primary" href="mailto:info@theta.audio?subject=RING%20BEARER%20launch" data-notify="RING BEARER">Notify me at launch</a>
+      <a class="btn primary" href="#kvr-pending" target="_blank" rel="noopener">Acquire RING BEARER on KVR · $45</a>
+      <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/RING_BEARER.dmg" data-trial="RING BEARER">Try 7 days free</a>
     </div>
-    <div class="chips"><span class="chip">VST3</span><span class="chip soon">AU · AAX TO FOLLOW</span><span class="chip">macOS · Apple Silicon and Intel</span></div>
+    <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon and Intel</span><span class="chip soon">Windows · coming soon</span></div>
   </div>
   <div>
-    <div class="well rb">
-      <div class="well-head"><span>THE FORK · CARRIER <b id="f-c">110</b> HZ</span>
-        <span class="seg rb" role="group" aria-label="Carrier shape for the picture">
-          <button type="button" data-shape="1" aria-pressed="true">SINE</button><button type="button" data-shape="3" aria-pressed="false">TRI</button><button type="button" data-shape="5" aria-pressed="false">SQR</button>
-        </span>
-      </div>
-      <canvas id="fork" width="1200" height="760" aria-label="An illustration of The Fork view: three input partials drawn in teal, each splitting into a lower sideband in ember and an upper sideband in gold, on a logarithmic frequency axis from 50 Hz to 2 kHz."></canvas>
-      <div class="well-foot"><label for="f-car">CARRIER</label><input id="f-car" type="range" min="20" max="900" step="1" value="110"><span>INPUT <b>A3 · E4 · A4</b></span></div>
-    </div>
-    <div class="tagline">TEAL IN · EMBER MINUS · GOLD PLUS</div>
+    <img class="forge-shot" src="assets/ring_bearer/forge_v102.webp?v=261206" width="1440" height="980" loading="eager" alt="The RING BEARER DRIVE panel, The Forge: Curve and Cascade menus above ten knobs for Asymmetry, Headroom, Sag, Transient Preserve, HF Rounding, Attack, Recovery, Drive Blend, Compensation and Drive." style="display:block;width:100%;height:auto;border-radius:10px">
+    <div class="tagline">DRIVE · THE FORGE</div>
   </div>
 </section>
 
 <section class="face-top" style="margin-block:0 var(--s6,56px)">
-  <img src="assets/ring_bearer/hero_v046.png?v=261106" width="1100" height="984" alt="The RING BEARER glass panel with the gold THETA wave mark: the passage menu, the FORK, LIGHT, CURTAIN, FREEZE and ANIMATE view buttons, input and output meters either side of a 135.6 Hz carrier readout, The Fork display with teal input lines splitting into sidebands, the sideband guide and spectrum strip, and the Carrier Shape, Motion / Texture, Tone, Keep Lows and Tune controls above the Carrier, Depth, Drive, Stereo, Mix and Output knobs">
+  <img src="assets/ring_bearer/main_v102.webp?v=261206" width="1760" height="1612" alt="The RING BEARER panel in Light Source view: the passage menu with dice, input and output meters either side of the carrier readout, the coloured spectrum showing what the ring adds and takes away, the sideband guide, and the carrier, tone, drive, mix and engine controls.">
 </section>
 
 <div class="sh" id="how">What a ring modulator does</div>
@@ -340,24 +335,6 @@ footer a:hover{color:var(--gold)}
   </ul>
 </section>
 
-<div class="sh" id="views">Seeing the split</div>
-<section class="stack">
-  <div class="two">
-    <div class="prose">
-      <p>The centre display has three views. <strong>The Fork</strong> finds up to eight of the strongest notes in your input and draws each one splitting at the live carrier: teal for what went in, ember for the note minus the carrier, gold for the note plus it. With a triangle or square carrier the extra forks appear too. The clean lows from Keep Lows run straight through.</p>
-      <p><strong>Light</strong> and <strong>Curtain</strong> turn the output spectrum into coloured light, where colour is pitch and brightness is energy. Curtain lets the last few seconds fall down the screen, with the carrier drawn as a white line.</p>
-    </div>
-    <div class="prose">
-      <p>Every view is measured from the audio, with a spectrum strip underneath on a 20 Hz to 20 kHz scale. The <strong>sideband guide</strong> names the strongest input note and the two frequencies the carrier is turning it into.</p>
-      <p>Input and output meters sit either side, with peak, RMS and clip warnings. <strong>Freeze</strong> holds the picture while the meters stay live.</p>
-    </div>
-  </div>
-  <figure class="faceshot" style="max-width:760px;justify-self:center;width:100%">
-    <img src="assets/ring_bearer/curtain_v046.png?v=261106" width="1100" height="984" alt="The RING BEARER panel in Curtain view: the output spectrum drawn as falling coloured light, violet in the lows through teal to green in the mids, with the carrier as a white vertical line">
-    <figcaption class="cap">CURTAIN VIEW · COLOUR IS PITCH, THE WHITE LINE IS THE CARRIER</figcaption>
-  </figure>
-</section>
-
 <div class="sh" id="passages">Passages</div>
 <section class="two">
   <div class="prose">
@@ -372,25 +349,31 @@ footer a:hover{color:var(--gold)}
   <article><b>SOUND DESIGNERS</b><p>Robot voices, bells, transmissions and metal from any source, with a tuned carrier when it needs to sit in a key.</p></article>
   <article><b>PRODUCERS</b><p>Keep Lows holds the bass and kick while the top end rings. Motion and stutter lock to the bar.</p></article>
   <article><b>GUITAR &amp; SYNTH</b><p>Slow carriers for tremolo and movement, fast ones for clang, and The Forge for grit before or after the ring.</p></article>
-  <article><b>EXPERIMENTERS</b><p>Watch The Fork split your sound in real time and learn exactly which carrier gives which sidebands.</p></article>
+  <article><b>EXPERIMENTERS</b><p>Watch the display split your sound in real time and learn exactly which carrier gives which sidebands.</p></article>
 </section>
 
 <!-- SPECS -->
 <div class="sh" id="specs">Technical specifications</div>
-<section class="two">
-  <table class="specs">
+<section class="stack">
+  <div class="specs-cols">
+    <table class="specs">
     <tr><th>TYPE</th><td>Ring modulator (insert)</td></tr>
-    <tr><th>CARRIER</th><td>0.5 Hz to 4 kHz free, or note C−1 to B7 (A4 = 440 Hz) · sine, triangle or square · Stereo offset 0 to 180°</td></tr>
-    <tr><th>ENGINE</th><td>16× minimum-phase oversampling · Keep Lows crossover, Off to 1 kHz · Tone low-pass, 200 Hz to open</td></tr>
+    <tr><th>CARRIER</th><td>0.05 Hz to 16 kHz in three ranges, a note from C−1 to B7 (A4 = 440 Hz), or synced to the host · sine, triangle, square, ramp up, ramp down, noise, sample &amp; hold · Stereo offset 0 to 180°</td></tr>
+    <tr><th>SOURCE</th><td>Internal carrier · sidechain · MIDI note · input pitch</td></tr>
+    <tr><th>ENGINE</th><td>4×, 8× or 16× oversampling · Ring Clean or Diode · Feedback ±100 % · Keep Lows, Off to 1 kHz · Tone: smooth or resonant low-pass, band-pass, high-pass</td></tr>
     <tr><th>DRIVE</th><td>0 to 24 dB, pre ring or post · The Forge: curve, cascade, asymmetry, headroom, sag, transient preserve, HF rounding, blend, compensation</td></tr>
-    <tr><th>MOTION</th><td>Carrier movement up to 24 st, free or host-synced · grain, patterned stutter, pitch warp ±12 st</td></tr>
-    <tr><th>DISPLAY</th><td>The Fork, Light and Curtain views · sideband guide · 20 Hz to 20 kHz spectrum · L/R peak and RMS meters · Freeze</td></tr>
-    <tr><th>PRESETS</th><td>Factory and artist passages · user passages with save and save as</td></tr>
-    <tr><th>FORMATS</th><td>VST3 · Audio Unit and AAX to follow</td></tr>
-    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal)</td></tr>
-  </table>
-  <div class="prose">
-    <p>Mono and stereo. Every control automates and recalls with the session.</p>
+    <tr><th>MOTION</th><td>Carrier movement up to 24 st, sine, drift, steps or glide, free or host-synced · grain, patterned stutter, pitch warp ±12 st</td></tr>
+    </table>
+    <table class="specs">
+    <tr><th>DISPLAY</th><td>Light Source · sideband guide · 20 Hz to 20 kHz spectrum · L/R peak and RMS meters · Freeze</td></tr>
+    <tr><th>PASSAGES</th><td>33 factory passages, including artist passages · the dice · your own passages</td></tr>
+    <tr><th>LICENCE</th><td>7-day full trial · one licence, three computers · activate once online, then runs offline</td></tr>
+    <tr><th>FORMATS</th><td>VST3 · Audio Unit · AAX</td></tr>
+    <tr><th>SYSTEM</th><td>macOS 11 or later · Apple Silicon and Intel (universal)<br>Windows: coming soon</td></tr>
+    </table>
+  </div>
+  <div class="prose" style="max-width:none">
+    <p>Mono and stereo, with a sidechain input and a MIDI input. Every control automates and recalls with the session.</p>
     <p class="small">RING BEARER's voicings are original designs. All product names referenced are trademarks of their respective owners, and no affiliation or endorsement is implied.</p>
   </div>
 </section>
@@ -398,12 +381,14 @@ footer a:hover{color:var(--gold)}
 <!-- PRICE -->
 <div class="sh" id="price">Deployment status</div>
 <section class="price">
-  <div class="eyebrow">RING BEARER</div>
-  <p>RING BEARER is in development. The ring, The Forge, Motion / Texture and all three views are working; we are finishing it before release.</p>
+  <div class="eyebrow">RING BEARER · 1.0</div>
+  <div class="amt"><s>$99</s><strong>$45</strong></div>
+  <p>Launch sale on KVR until 31 March 2027. The trial is the same installer, unlicensed for seven days; a licence unlocks it in place, no reinstall.</p>
   <div class="ctas" style="justify-content:center">
-    <a class="btn primary" href="mailto:info@theta.audio?subject=RING%20BEARER%20launch" data-notify="RING BEARER">Notify me at launch</a>
+    <a class="btn primary" href="#kvr-pending" target="_blank" rel="noopener">Acquire RING BEARER on KVR · $45</a>
+    <a class="btn ghost" href="https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/RING_BEARER.dmg" data-trial="RING BEARER">Try 7 days free</a>
   </div>
-  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3</div>
+  <div class="cap">MACOS APPLE SILICON AND INTEL · VST3 / AU / AAX INCLUDED · WINDOWS COMING SOON</div>
 </section>
 
 <footer><a href="store.html">ALL THETA PLUG-INS</a><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a></footer>
@@ -452,7 +437,6 @@ if(reduce)draw(0);else requestAnimationFrame(loop);
 })();
 </script>
 
-<script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 <script src="./download-gate.js"></script>
 </body>
 </html>
