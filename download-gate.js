@@ -203,6 +203,17 @@
   // typed only there). Once the account exists, Kit gets the email + trial
   // tag, the download starts and an "Account ready" panel shows.
   var MB_URL = 'https://theta-audio-research.moonbase.sh';
+  var MB_OPTS = {
+    toolbar: { enabled: false },
+    theme: {
+      dark: true,
+      colors: { primary: '#C8A86B' },
+      fonts: { heading: 'Montserrat', body: 'inherit' },
+      corners: 'sharp',
+      buttons: 'outlined',
+      cards: 'outlined'
+    }
+  };
   var mbReady = null;
   function mb() {
     if (mbReady) return mbReady;
@@ -210,34 +221,44 @@
       if (window.Moonbase && window.Moonbase.__thReady) return res(window.Moonbase);
       var s = document.createElement('script');
       s.src = 'https://assets.moonbase.sh/storefront/moonbase.js';
-      s.onload = function () { window.Moonbase.setup(MB_URL); window.Moonbase.__thReady = true; res(window.Moonbase); };
+      s.onload = function () { window.Moonbase.setup(MB_URL, MB_OPTS); window.Moonbase.__thReady = true; res(window.Moonbase); };
       s.onerror = rej;
       document.head.appendChild(s);
     });
     return mbReady;
   }
   window.thetaAccount = mb;
+  // Moonbase email links (confirm account, reset password, my products...)
+  // arrive as ?mb_intent=... on any page: load the widget so it handles them.
 
-  var pendingTrial = null, mbHooked = false;
+  // Trial flow with email confirmation ON (Steve 2026-12-06):
+  // Try -> our panel: 1) create account (Moonbase sign-up) 2) download.
+  // The trial is remembered; when they confirm their email and land back
+  // signed in (any page, ?mb_intent=...), Kit gets email + name + trial tag.
+  var PEND = 'theta_pending_trials';
+  function pendList() { try { return JSON.parse(localStorage.getItem(PEND) || '[]'); } catch (e) { return []; } }
+  function pendAdd(p) { var l = pendList(); if (l.indexOf(p) < 0) l.push(p); try { localStorage.setItem(PEND, JSON.stringify(l)); } catch (e) {} }
+  function pendTake() { var l = pendList(); try { localStorage.removeItem(PEND); } catch (e) {} return l; }
+  var mbHooked = false;
+  function hookMb(M) {
+    if (mbHooked) return; mbHooked = true;
+    var go = function (ev) {
+      var u = (ev && ev.user) || {};
+      if (!u.email) return;
+      pendTake().forEach(function (p) {
+        var rec = { date: new Date().toISOString(), email: u.email, first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: p + ' (trial)' };
+        saveLead(rec); send(rec);
+      });
+      var ok = document.querySelector('[data-th-acct-step]');
+      if (ok) ok.textContent = '✓ Signed in as ' + (u.name || u.email);
+    };
+    M.on('signed-up', go);
+    M.on('signed-in', go);
+  }
   function accountTrial(plugin, href) {
-    pendingTrial = { plugin: plugin, href: href };
-    mb().then(function (M) {
-      if (!mbHooked) {
-        mbHooked = true;
-        var go = function (ev) {
-          if (!pendingTrial) return;
-          var t = pendingTrial; pendingTrial = null;
-          var u = (ev && ev.user) || {};
-          var rec = { date: new Date().toISOString(), email: u.email || '', first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: t.plugin + ' (trial)' };
-          if (rec.email) { saveLead(rec); send(rec); }
-          deliver(t.href);
-          accountDone(t.plugin, t.href, rec);
-        };
-        M.on('signed-up', go);
-        M.on('signed-in', go);
-      }
-      M.sign_up();
-    }).catch(function () { pendingTrial = null; deliver(href); });
+    pendAdd(plugin);
+    mb().then(hookMb).catch(function () {});
+    accountDone(plugin, href, {});
   }
 
   function accountDone(plugin, href, rec) {
@@ -251,12 +272,21 @@
     close.addEventListener('click', shut);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) shut(); });
     panel.appendChild(close);
-    panel.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + T.accentDim + ';margin-bottom:14px', 'Account ready'));
+    panel.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + T.accentDim + ';margin-bottom:14px', 'Trial Download'));
     panel.appendChild(el('h2', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;letter-spacing:8px;text-transform:uppercase;color:' + T.accentLt + ';margin:0 0 14px 0', plugin));
-    panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', 'Your download has started. Install it, open ' + plugin + ' in your DAW and press Start trial. Sign in with your THETA account and your 7 days begin.'));
-    var again = el('a', 'display:block;border:1px solid ' + C.green + ';color:' + C.greenLt + ';font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;padding:16px;text-decoration:none;margin-bottom:28px', 'Download didn’t start? Click here');
-    again.href = href; again.setAttribute('download', '');
-    panel.appendChild(again);
+    panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', 'Two steps. Create your free THETA account and confirm it from the email we send. Then download, open ' + plugin + ' in your DAW and sign in to start your 7 days.'));
+    var B = 'display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;padding:16px;text-decoration:none;cursor:pointer;margin-bottom:12px;';
+    var one = el('a', B + 'border:1px solid ' + T.accent + ';color:' + T.accentLt, '1 · Create your THETA account');
+    one.href = '#'; one.setAttribute('data-th-acct-step', '');
+    one.addEventListener('click', function (e) { e.preventDefault(); mb().then(function (M) { hookMb(M); M.sign_up(); }); });
+    panel.appendChild(one);
+    var have = el('a', 'display:block;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:2px;color:' + C.dim + ';margin:0 0 18px 0;cursor:pointer;text-decoration:underline', 'I already have an account');
+    have.href = '#';
+    have.addEventListener('click', function (e) { e.preventDefault(); mb().then(function (M) { hookMb(M); M.sign_in(); }); });
+    panel.appendChild(have);
+    var two = el('a', B + 'border:1px solid ' + C.green + ';color:' + C.greenLt + ';margin-bottom:28px', '2 · Download ' + plugin);
+    two.href = href; two.setAttribute('download', '');
+    panel.appendChild(two);
     if (rec.email) {
       var form = el('form', 'display:block;text-align:left');
       var role = select('th-role', ROLES, 'Optional');
@@ -278,6 +308,8 @@
     document.body.appendChild(overlay);
     document.body.style.overflow = 'hidden';
   }
+
+  if (/[?&]mb_/.test(location.search) || pendList().length) mb().then(hookMb);
 
   // ---- store handoff -------------------------------------------
   // A data-gate whose href is a Lemon Squeezy checkout collects the address
