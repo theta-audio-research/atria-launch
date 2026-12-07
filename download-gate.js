@@ -198,6 +198,87 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
 
+  // ---- THETA account (Moonbase embedded storefront) -------------
+  // Account trials: the Try button opens Moonbase's sign-up panel (email is
+  // typed only there). Once the account exists, Kit gets the email + trial
+  // tag, the download starts and an "Account ready" panel shows.
+  var MB_URL = 'https://theta-audio-research.moonbase.sh';
+  var mbReady = null;
+  function mb() {
+    if (mbReady) return mbReady;
+    mbReady = new Promise(function (res, rej) {
+      if (window.Moonbase && window.Moonbase.__thReady) return res(window.Moonbase);
+      var s = document.createElement('script');
+      s.src = 'https://assets.moonbase.sh/storefront/moonbase.js';
+      s.onload = function () { window.Moonbase.setup(MB_URL); window.Moonbase.__thReady = true; res(window.Moonbase); };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return mbReady;
+  }
+  window.thetaAccount = mb;
+
+  var pendingTrial = null, mbHooked = false;
+  function accountTrial(plugin, href) {
+    pendingTrial = { plugin: plugin, href: href };
+    mb().then(function (M) {
+      if (!mbHooked) {
+        mbHooked = true;
+        var go = function (ev) {
+          if (!pendingTrial) return;
+          var t = pendingTrial; pendingTrial = null;
+          var u = (ev && ev.user) || {};
+          var rec = { date: new Date().toISOString(), email: u.email || '', first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: t.plugin + ' (trial)' };
+          if (rec.email) { saveLead(rec); send(rec); }
+          deliver(t.href);
+          accountDone(t.plugin, t.href, rec);
+        };
+        M.on('signed-up', go);
+        M.on('signed-in', go);
+      }
+      M.sign_up();
+    }).catch(function () { pendingTrial = null; deliver(href); });
+  }
+
+  function accountDone(plugin, href, rec) {
+    var T = GOLD;
+    var overlay = el('div', 'position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;overflow-y:auto;animation:thGateIn 0.25s ease');
+    overlay.setAttribute('data-th-gate-overlay', '');
+    var panel = el('div', 'background:' + C.panel + ';border:1px solid ' + T.line + ';max-width:460px;width:100%;padding:38px 36px;box-sizing:border-box;text-align:center;position:relative;margin:auto');
+    var close = el('button', 'position:absolute;top:12px;right:14px;background:none;border:none;color:' + C.dim + ';font-size:20px;line-height:1;cursor:pointer;padding:6px;font-family:Montserrat,sans-serif', '×');
+    close.setAttribute('aria-label', 'Close');
+    function shut() { overlay.remove(); document.body.style.overflow = ''; }
+    close.addEventListener('click', shut);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) shut(); });
+    panel.appendChild(close);
+    panel.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + T.accentDim + ';margin-bottom:14px', 'Account ready'));
+    panel.appendChild(el('h2', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;letter-spacing:8px;text-transform:uppercase;color:' + T.accentLt + ';margin:0 0 14px 0', plugin));
+    panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', 'Your download has started. Install it, open ' + plugin + ' in your DAW and press Start trial. Sign in with your THETA account and your 7 days begin.'));
+    var again = el('a', 'display:block;border:1px solid ' + C.green + ';color:' + C.greenLt + ';font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;padding:16px;text-decoration:none;margin-bottom:28px', 'Download didn’t start? Click here');
+    again.href = href; again.setAttribute('download', '');
+    panel.appendChild(again);
+    if (rec.email) {
+      var form = el('form', 'display:block;text-align:left');
+      var role = select('th-role', ROLES, 'Optional');
+      var src = select('th-src', SOURCES, 'Optional');
+      form.appendChild(field('What do you do?', role));
+      form.appendChild(field('How did you hear about THETA?', src));
+      var save = el('button', 'width:100%;background:none;border:1px solid ' + T.accent + ';color:' + T.accentLt + ';font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;letter-spacing:5px;text-transform:uppercase;padding:16px;cursor:pointer', 'Save');
+      save.type = 'submit';
+      form.appendChild(save);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        rec.role = role.value; rec.source = src.value;
+        saveLead(rec); send(rec);
+        save.textContent = 'Thank you'; save.disabled = true;
+      });
+      panel.appendChild(form);
+    }
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+  }
+
   // ---- store handoff -------------------------------------------
   // A data-gate whose href is a Lemon Squeezy checkout collects the address
   // for Kit first, then hands the visitor to checkout with it pre-filled.
@@ -230,7 +311,7 @@
     panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 28px 0',
       notify ? 'We\u2019ll email you the moment it ships, and your welcome note carries the THETA instruments that are already free.'
              : pending ? 'The same installer everyone buys, running unlicensed for seven days. Answer all four and the link comes to you.'
-             : trial && ACCOUNT_TRIAL[plugin] ? 'The same installer everyone buys. Open it, sign in with a free THETA account, and you have seven days with everything unlocked. A licence turns it permanent in place.'
+             : trial && ACCOUNT_TRIAL[plugin] ? 'Open it, sign in with a free THETA account, and you have seven days with everything unlocked. A licence turns it permanent in place.'
              : trial ? 'The same installer everyone buys. It runs unlicensed for seven days, every module, no quality reduction, and a licence turns it permanent in place.'
              : store ? 'Leave your address and we hand you straight to the secure checkout with it filled in. The installer arrives by email, no account, no unlock.'
              : 'Tell us where to send it. No account, no unlock, the download starts immediately.'));
@@ -356,6 +437,7 @@
       var p = a.hasAttribute('data-trial-pending');
       var t = p || a.hasAttribute('data-trial');
       var key = n ? 'data-notify' : p ? 'data-trial-pending' : t ? 'data-trial' : 'data-gate';
+      if (t && !p && ACCOUNT_TRIAL[a.getAttribute(key)]) { accountTrial(a.getAttribute(key), a.getAttribute('href')); return; }
       openGate(a.getAttribute(key), a.getAttribute('href'), n, t, p);
     }, true);
 
