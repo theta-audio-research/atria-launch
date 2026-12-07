@@ -79,6 +79,10 @@
   /* confirmed policy: one installer per product; it runs 7 days unlicensed, then a licence unlocks it */
   var TRIAL_TERM = '7 days unlicensed';
   var TRIAL_DAYS = 7;
+  /* 2026-12: trials run through Moonbase. The plugin starts the 7 days
+     when the user signs in or creates a free THETA account inside it. */
+  /* Add a plugin here once its DMG has the Moonbase trial card. */
+  var ACCOUNT_TRIAL = { 'PARADOXICAL UNDRESSING': 1, 'RING BEARER': 1 };
 
   var ROLES = ['Composer', 'Mixer / re-recording', 'Sound designer / editor', 'Producer / artist', 'Post supervisor', 'Hobbyist', 'Other'];
   var SOURCES = ['A friend or colleague', 'Instagram', 'YouTube', 'A forum or Reddit', 'Search', 'At work / on a show', 'Other'];
@@ -226,6 +230,7 @@
     panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 28px 0',
       notify ? 'We\u2019ll email you the moment it ships, and your welcome note carries the THETA instruments that are already free.'
              : pending ? 'The same installer everyone buys, running unlicensed for seven days. Answer all four and the link comes to you.'
+             : trial && ACCOUNT_TRIAL[plugin] ? 'The same installer everyone buys. Open it, sign in with a free THETA account, and you have seven days with everything unlocked. A licence turns it permanent in place.'
              : trial ? 'The same installer everyone buys. It runs unlicensed for seven days, every module, no quality reduction, and a licence turns it permanent in place.'
              : store ? 'Leave your address and we hand you straight to the secure checkout with it filled in. The installer arrives by email, no account, no unlock.'
              : 'Tell us where to send it. No account, no unlock, the download starts immediately.'));
@@ -254,6 +259,7 @@
 
     form.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:400;font-size:10px;line-height:1.75;letter-spacing:1px;color:' + C.dim + ';margin:18px 0 0 0', notify ? 'You\u2019ll join the THETA mailing list for release notes and new instruments. One-click unsubscribe in every email; we never share your address.'
              : pending ? 'The installer runs ' + TRIAL_DAYS + ' days from first launch with no licence. One-click unsubscribe in every email; we never share your address.'
+             : trial && ACCOUNT_TRIAL[plugin] ? 'The 7 days start when you sign in inside the plugin. Buying later unlocks the same install. You\u2019ll join the THETA mailing list for release notes and new instruments, one-click unsubscribe in every email, and we never share your address.'
              : trial ? 'It runs ' + TRIAL_TERM + ', then needs a licence to keep passing audio. Buying later needs no reinstall. You\u2019ll join the THETA mailing list for release notes and new instruments, one-click unsubscribe in every email, and we never share your address.'
              : 'By downloading you\u2019ll join the THETA mailing list for release notes and new instruments. One-click unsubscribe in every email; we never share your address.'));
 
@@ -313,6 +319,7 @@
         panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0',
           notify ? 'You\u2019ll hear from us the moment it ships. Check your inbox and confirm your email so the notice can reach you.'
                  : pending ? 'You are first in line for the trial. Confirm your email and the download link comes straight to you when the batch goes out.'
+                 : trial && ACCOUNT_TRIAL[plugin] ? 'Your download has started. Install it, open ' + plugin + ' in your DAW and press Start trial. Sign in or create your free THETA account, and your 7 days begin.'
                  : trial ? 'Your download has started. It runs ' + TRIAL_DAYS + ' days from first launch, and a licence later unlocks the same install. Confirm your email and we\u2019ll remind you before it lapses.'
                  : 'Your download has started. Check your inbox and confirm your email so we can send you release notes, the plug-in is yours either way.'));
         var again;
