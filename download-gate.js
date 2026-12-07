@@ -245,20 +245,50 @@
     var go = function (ev) {
       var u = (ev && ev.user) || {};
       if (!u.email) return;
-      pendTake().forEach(function (p) {
-        var rec = { date: new Date().toISOString(), email: u.email, first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: p + ' (trial)' };
-        saveLead(rec); send(rec);
-      });
-      var ok = document.querySelector('[data-th-acct-step]');
-      if (ok) ok.textContent = '✓ Signed in as ' + (u.name || u.email);
+      kitPending(u);
+      panelSignedIn(u);
     };
     M.on('signed-up', go);
     M.on('signed-in', go);
   }
+  // Send every remembered trial to Kit with the account's email + name.
+  function kitPending(u) {
+    pendTake().forEach(function (p) {
+      var rec = { date: new Date().toISOString(), email: u.email, first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: p + ' (trial)' };
+      saveLead(rec); send(rec);
+    });
+  }
+  // Already signed in (or just signed in): the open trial panel drops the
+  // create-account step and shows only the download.
+  function panelSignedIn(u) {
+    var who = u.name || u.email;
+    [].forEach.call(document.querySelectorAll('[data-th-acct-out]'), function (n) { n.style.display = 'none'; });
+    var intro = document.querySelector('[data-th-acct-intro]');
+    if (intro) intro.textContent = 'Signed in as ' + who + '. Download, open ' + intro.getAttribute('data-plugin') + ' in your DAW and sign in with the same account to start your 7 days.';
+    var dl = document.querySelector('[data-th-acct-dl]');
+    if (dl) dl.textContent = 'Download ' + dl.getAttribute('data-plugin');
+  }
+  // The signed-in user, once the widget has checked the saved session
+  // (null when signed out or if the widget can't load).
+  function mbUser() {
+    return mb().then(function (M) {
+      hookMb(M);
+      return new Promise(function (res) {
+        var s = M.storefront, n = 0;
+        (function poll() {
+          var done = s && s.loadedUser && s.loadedUser.value;
+          if (done || n++ > 30) return res((s && s.currentUser && s.currentUser.value) || null);
+          setTimeout(poll, 150);
+        })();
+      });
+    }).catch(function () { return null; });
+  }
   function accountTrial(plugin, href) {
     pendAdd(plugin);
-    mb().then(hookMb).catch(function () {});
     accountDone(plugin, href, {});
+    mbUser().then(function (u) {
+      if (u && u.email) { kitPending(u); panelSignedIn(u); }
+    });
   }
 
   function accountDone(plugin, href, rec) {
@@ -274,18 +304,20 @@
     panel.appendChild(close);
     panel.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + T.accentDim + ';margin-bottom:14px', 'Trial Download'));
     panel.appendChild(el('h2', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;letter-spacing:8px;text-transform:uppercase;color:' + T.accentLt + ';margin:0 0 14px 0', plugin));
-    panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', 'Two steps. Create your free THETA account and confirm it from the email we send. Then download, open ' + plugin + ' in your DAW and sign in to start your 7 days.'));
+    var intro = panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', 'Two steps. Create your free THETA account and confirm it from the email we send. Then download, open ' + plugin + ' in your DAW and sign in to start your 7 days.'));
+    intro.setAttribute('data-th-acct-intro', ''); intro.setAttribute('data-plugin', plugin);
     var B = 'display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;padding:16px;text-decoration:none;cursor:pointer;margin-bottom:12px;';
     var one = el('a', B + 'border:1px solid ' + T.accent + ';color:' + T.accentLt, '1 · Create your THETA account');
-    one.href = '#'; one.setAttribute('data-th-acct-step', '');
+    one.href = '#'; one.setAttribute('data-th-acct-out', '');
     one.addEventListener('click', function (e) { e.preventDefault(); mb().then(function (M) { hookMb(M); M.sign_up(); }); });
     panel.appendChild(one);
     var have = el('a', 'display:block;font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:2px;color:' + C.dim + ';margin:0 0 18px 0;cursor:pointer;text-decoration:underline', 'I already have an account');
-    have.href = '#';
+    have.href = '#'; have.setAttribute('data-th-acct-out', '');
     have.addEventListener('click', function (e) { e.preventDefault(); mb().then(function (M) { hookMb(M); M.sign_in(); }); });
     panel.appendChild(have);
     var two = el('a', B + 'border:1px solid ' + C.green + ';color:' + C.greenLt + ';margin-bottom:28px', '2 · Download ' + plugin);
     two.href = href; two.setAttribute('download', '');
+    two.setAttribute('data-th-acct-dl', ''); two.setAttribute('data-plugin', plugin);
     panel.appendChild(two);
     if (rec.email) {
       var form = el('form', 'display:block;text-align:left');
