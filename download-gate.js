@@ -51,6 +51,7 @@
     'ENTROPY': 26883097,
     'OLFACTORY': 26883098,
     'PENROSE': 26883099,
+    'WINDOWS BETA': 0, // TODO Kit tag id for "windows beta"
     'ARECIBO (waitlist)': 26883100,
     'ATRIA (waitlist)': 26883101,
     'CATHARSIS (waitlist)': 26883102,
@@ -82,7 +83,22 @@
   /* 2026-12: trials run through Moonbase. The plugin starts the 7 days
      when the user signs in or creates a free THETA account inside it. */
   /* Add a plugin here once its DMG has the Moonbase trial card. */
-  var ACCOUNT_TRIAL = { 'PARADOXICAL UNDRESSING': 1, 'RING BEARER': 1 };
+  var ACCOUNT_TRIAL = { 'PARADOXICAL UNDRESSING': 1, 'RING BEARER': 1,
+    'CATHODE': 1, 'CINDER': 1, 'CONCORD': 1, 'CREOSOTE': 1, 'EUCLID': 1, 'HORME': 1, 'MOIRE': 1, 'RGB COLLECTION': 1 };
+  /* Free plug-ins whose DMG activates with a free THETA account (Moonbase,
+     $0 licence claimed at sign-in, no trial). Steve 2026-12-08. */
+  var ACCOUNT_FREE = { 'EFFEK': 1, 'ENTROPY': 1, 'OLFACTORY': 1, 'PENROSE': 1 };
+
+  /* Windows BETA (Steve 2026-12-07): a plugin listed here gets a
+     "Download for Windows (BETA)" button in its trial panel. Add a line
+     once NAME_Windows.zip is on the installers261125 release. */
+  var REL = 'https://github.com/theta-audio-research/atria-launch/releases/download/installers261125/';
+  var WINDOWS = {
+
+  };
+  var MARK = false;
+  var WANT_WIN = false; // set when the page's Windows BETA button was clicked
+  var IS_WIN = /Windows/i.test(navigator.userAgent || '');
 
   var ROLES = ['Composer', 'Mixer / re-recording', 'Sound designer / editor', 'Producer / artist', 'Post supervisor', 'Hobbyist', 'Other'];
   var SOURCES = ['A friend or colleague', 'Instagram', 'YouTube', 'A forum or Reddit', 'Search', 'At work / on a show', 'Other'];
@@ -184,7 +200,7 @@
       if (rec.role) body.append('fields[role]', rec.role);
       if (rec.source) body.append('fields[source]', rec.source);
       body.append('fields[plugin]', rec.plugin);
-      var tag = KIT_TAGS[String(rec.plugin).toUpperCase()];
+      var tag = KIT_TAGS[String(rec.plugin).toUpperCase()] || (/\(windows beta\)$/i.test(rec.plugin) ? KIT_TAGS['WINDOWS BETA'] : 0);
       if (tag) body.append('tags[]', tag);
     }
     return fetch(CONFIG.ENDPOINT, { method: 'POST', body: body, mode: 'cors' })
@@ -274,7 +290,9 @@
   // Send every remembered trial to Kit with the account's email + name.
   function kitPending(u) {
     pendTake().forEach(function (p) {
-      var rec = { date: new Date().toISOString(), email: u.email, first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: p + ' (trial)' };
+      var win = / \(windows beta\)$/.test(p);
+      var free = / \(free\)$/.test(p);
+      var rec = { date: new Date().toISOString(), email: u.email, first_name: String(u.name || '').split(' ')[0], role: '', source: '', plugin: win ? p : free ? p.replace(/ \(free\)$/, '') : p + ' (trial)' };
       saveLead(rec); send(rec);
     });
   }
@@ -284,9 +302,11 @@
     var who = u.name || u.email;
     [].forEach.call(document.querySelectorAll('[data-th-acct-out]'), function (n) { n.style.display = 'none'; });
     var intro = document.querySelector('[data-th-acct-intro]');
-    if (intro) intro.textContent = 'Signed in as ' + who + '. Download, open ' + intro.getAttribute('data-plugin') + ' in your DAW and sign in with the same account to start your 7 days.';
+    if (intro) intro.textContent = 'Signed in as ' + who + '. Download, open ' + intro.getAttribute('data-plugin') + ' in your DAW and sign in with the same account. ' + (intro.hasAttribute('data-free') ? 'It is yours to keep.' : 'Your 7 days start there.');
     var dl = document.querySelector('[data-th-acct-dl]');
-    if (dl) dl.textContent = 'Download ' + dl.getAttribute('data-plugin');
+    if (dl) dl.textContent = WINDOWS[dl.getAttribute('data-plugin')] ? 'Download for macOS' : 'Download ' + dl.getAttribute('data-plugin');
+    var wd = document.querySelector('[data-th-acct-win]');
+    if (wd) wd.textContent = 'Download for Windows \u00b7 BETA';
   }
   // The signed-in user, once the widget has checked the saved session
   // (null when signed out or if the widget can't load).
@@ -353,9 +373,9 @@
       }
     });
   }
-  function accountTrial(plugin, href) {
-    pendAdd(plugin);
-    accountDone(plugin, href, {});
+  function accountTrial(plugin, href, free) {
+    pendAdd(free ? plugin + ' (free)' : plugin);
+    accountDone(plugin, href, {}, free);
     var lu = localUser();
     if (lu) { kitPending(lu); panelSignedIn(lu); navMark(lu); mb().then(hookMb).catch(function () {}); return; }
     mbUser().then(function (u) {
@@ -363,8 +383,8 @@
     });
   }
 
-  function accountDone(plugin, href, rec) {
-    var T = GOLD;
+  function accountDone(plugin, href, rec, free) {
+    var T = free ? GREEN : GOLD;
     var overlay = el('div', 'position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;overflow-y:auto;animation:thGateIn 0.25s ease');
     overlay.setAttribute('data-th-gate-overlay', '');
     var panel = el('div', 'background:' + C.panel + ';border:1px solid ' + T.line + ';max-width:460px;width:100%;padding:38px 36px;box-sizing:border-box;text-align:center;position:relative;margin:auto');
@@ -374,10 +394,13 @@
     close.addEventListener('click', shut);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) shut(); });
     panel.appendChild(close);
-    panel.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + T.accentDim + ';margin-bottom:14px', 'Trial Download'));
+    panel.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:' + T.accentDim + ';margin-bottom:14px', free ? 'Free Download' : 'Trial Download'));
     panel.appendChild(el('h2', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;letter-spacing:8px;text-transform:uppercase;color:' + T.accentLt + ';margin:0 0 14px 0', plugin));
-    var intro = panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', 'Two steps. Create your free THETA account and confirm it from the email we send. Then download, open ' + plugin + ' in your DAW and sign in to start your 7 days.'));
+    var intro = panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;line-height:1.8;color:' + C.dim + ';margin:0 0 26px 0', free
+      ? 'Free with a THETA account. Create yours and confirm it from the email we send, then download, open ' + plugin + ' in your DAW and sign in once.'
+      : 'Two steps. Create your free THETA account and confirm it from the email we send. Then download, open ' + plugin + ' in your DAW and sign in to start your 7 days.'));
     intro.setAttribute('data-th-acct-intro', ''); intro.setAttribute('data-plugin', plugin);
+    if (free) intro.setAttribute('data-free', '');
     var B = 'display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:4px;text-transform:uppercase;padding:16px;text-decoration:none;cursor:pointer;margin-bottom:12px;';
     var one = el('a', B + 'border:1px solid ' + T.accent + ';color:' + T.accentLt, '1 · Create your THETA account');
     one.href = '#'; one.setAttribute('data-th-acct-out', '');
@@ -391,6 +414,20 @@
     two.href = href; two.setAttribute('download', '');
     two.setAttribute('data-th-acct-dl', ''); two.setAttribute('data-plugin', plugin);
     panel.appendChild(two);
+    if (WINDOWS[plugin]) {
+      two.textContent = '2 \u00b7 Download for macOS';
+      var win = el('a', B + 'border:1px solid ' + C.green + ';color:' + C.greenLt + ';margin-bottom:8px', '2 \u00b7 Download for Windows \u00b7 BETA');
+      win.href = WINDOWS[plugin]; win.setAttribute('download', ''); win.setAttribute('data-th-acct-win', '');
+      win.addEventListener('click', function () {
+        pendAdd(plugin + ' (windows beta)');
+        var lu = localUser(); if (lu) kitPending(lu);
+      });
+      var wnote = el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;line-height:1.7;color:' + C.dim + ';margin:0 0 28px 0', 'Windows 10 or later \u00b7 VST3 / AAX. An early build: tell us how it runs at support@theta.audio.');
+      two.style.marginBottom = '12px';
+      if (IS_WIN || WANT_WIN) { panel.insertBefore(wnote, two); panel.insertBefore(win, wnote); }
+      else { panel.appendChild(win); panel.appendChild(wnote); }
+      if (MARK) { win.style.outline = '3px solid #ffd400'; wnote.style.outline = '3px solid #ffd400'; two.style.outline = '3px solid #ffd400'; }
+    }
     if (rec.email) {
       var form = el('form', 'display:block;text-align:left');
       var role = select('th-role', ROLES, 'Optional');
@@ -573,7 +610,9 @@
       var p = a.hasAttribute('data-trial-pending');
       var t = p || a.hasAttribute('data-trial');
       var key = n ? 'data-notify' : p ? 'data-trial-pending' : t ? 'data-trial' : 'data-gate';
+      WANT_WIN = a.getAttribute('data-os') === 'win';
       if (t && !p && ACCOUNT_TRIAL[a.getAttribute(key)]) { accountTrial(a.getAttribute(key), a.getAttribute('href')); return; }
+      if (!n && !t && ACCOUNT_FREE[a.getAttribute(key)] && !isStore(a.getAttribute('href'))) { accountTrial(a.getAttribute(key), a.getAttribute('href'), true); return; }
       openGate(a.getAttribute(key), a.getAttribute('href'), n, t, p);
     }, true);
 
