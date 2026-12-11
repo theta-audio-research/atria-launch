@@ -45,12 +45,16 @@
     host.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:' + C.silver + ';margin-bottom:16px', title));
     host.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:13.5px;line-height:1.85;color:' + C.dim + ';margin:0 0 30px 0;text-wrap:pretty', blurb));
 
-    var form = el('form', 'display:flex;flex-wrap:wrap;gap:14px;justify-content:' + (align === 'left' ? 'flex-start' : 'center'));
-    form.setAttribute('novalidate', '');
+    // a plain box, not a <form>: password managers read an email field in a
+    // form as a login and fill it (Keeper then scrolls the page down to it)
+    var form = el('div', 'display:flex;flex-wrap:wrap;gap:14px;justify-content:' + (align === 'left' ? 'flex-start' : 'center'));
 
     var input = el('input', 'flex:1 1 260px;min-width:0;box-sizing:border-box;background:rgba(255,255,255,0.03);border:1px solid ' + C.line + ';color:' + C.silver + ';font-family:Montserrat,sans-serif;font-size:13px;font-weight:300;letter-spacing:1px;padding:18px 16px;outline:none;border-radius:0;appearance:none');
-    input.type = 'email';
-    input.name = 'email_address';
+    input.type = 'text';
+    input.inputMode = 'email';
+    input.name = 'nl_addr';
+    input.setAttribute('autocapitalize', 'off');
+    input.spellcheck = false;
     // password managers (Keeper, 1Password, LastPass, Bitwarden, Dashlane)
     // skip this box, so signing in elsewhere doesn't fill it and scroll here
     input.autocomplete = 'off';
@@ -58,12 +62,12 @@
     input.setAttribute('data-lpignore', 'true');
     input.setAttribute('data-form-type', 'other');
     input.placeholder = 'you@studio.com';
-    input.setAttribute('aria-label', 'Email address');
+    input.setAttribute('aria-label', 'Newsletter address');
     input.addEventListener('focus', function () { input.style.borderColor = C.gold; });
     input.addEventListener('blur', function () { input.style.borderColor = C.line; });
 
     var submit = el('button', 'flex:0 0 auto;background:none;border:1px solid ' + C.gold + ';color:' + C.cream + ';font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:5px;text-transform:uppercase;padding:18px 34px;cursor:pointer;transition:0.3s', 'Subscribe');
-    submit.type = 'submit';
+    submit.type = 'button';
     submit.addEventListener('mouseenter', function () { if (!submit.disabled) { submit.style.background = C.gold; submit.style.color = '#0C1519'; } });
     submit.addEventListener('mouseleave', function () { submit.style.background = 'none'; submit.style.color = C.cream; });
 
@@ -74,8 +78,11 @@
     var note = el('p', 'font-family:Montserrat,sans-serif;font-weight:400;font-size:9px;line-height:1.8;letter-spacing:2px;text-transform:uppercase;color:' + C.faint + ';margin:18px 0 0 0', 'One-click unsubscribe in every email. We never share your address.');
     host.appendChild(note);
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(e); } });
+    submit.addEventListener('click', go);
+    function go(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (submit.disabled) return;
       var v = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
         note.textContent = 'That email doesn\u2019t look right';
@@ -99,7 +106,7 @@
           host.appendChild(el('div', 'font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:' + C.gold + ';margin-bottom:14px', 'Check your inbox'));
           host.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:300;font-size:13px;line-height:1.85;color:' + C.dim + ';margin:0', 'Confirm your address and you are on the list. Nothing reaches you until you do.'));
         });
-    });
+    }
   }
 
   function sweep() {
