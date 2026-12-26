@@ -86,7 +86,8 @@
   /* Add a plugin here once its DMG has the Moonbase trial card. */
   var ACCOUNT_TRIAL = { 'PARADOXICAL UNDRESSING': 1, 'RING BEARER': 1,
     'CATHODE': 1, 'CINDER': 1, 'CONCORD': 1, 'CREOSOTE': 1, 'EUCLID': 1, 'HORME': 1, 'MOIRE': 1, 'RGB COLLECTION': 1,
-    'THE CREATOR': 1 };
+    'THE CREATOR': 1,
+    'BARYON': 1, 'EIDOS': 1, 'GIRE': 1, 'PNEUMA': 1 };
   /* Free plug-ins whose DMG activates with a free THETA account (Moonbase,
      $0 license claimed at sign-in, no trial). Steve 2026-12-08. */
   var ACCOUNT_FREE = { 'EFFEK': 1, 'ENTROPY': 1, 'OLFACTORY': 1, 'PENROSE': 1 };
@@ -110,6 +111,12 @@
     if (style) n.setAttribute('style', style);
     if (text != null) n.textContent = text;
     return n;
+  }
+
+  function privacyLink(color) {
+    var a = el('a', 'color:' + color + ';text-decoration:underline;text-underline-offset:2px', 'Privacy');
+    a.href = 'privacy.html';
+    return a;
   }
 
   var LABEL = 'display:block;font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:' + C.cream + ';opacity:0.75;margin:0 0 8px 0';
@@ -430,6 +437,10 @@
       else { panel.appendChild(win); panel.appendChild(wnote); }
       if (MARK) { win.style.outline = '3px solid #ffd400'; wnote.style.outline = '3px solid #ffd400'; two.style.outline = '3px solid #ffd400'; }
     }
+    var pv = panel.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:400;font-size:10px;line-height:1.75;letter-spacing:1px;color:' + C.dim + ';margin:0 0 18px 0', free
+      ? 'By downloading you\u2019ll join the THETA mailing list for release notes and new instruments. One-click unsubscribe in every email; we never share your address. '
+      : 'You\u2019ll join the THETA mailing list for release notes and new instruments, one-click unsubscribe in every email, and we never share your address. '));
+    pv.appendChild(privacyLink(C.dim));
     if (rec.email) {
       var form = el('form', 'display:block;text-align:left');
       var role = select('th-role', ROLES, 'Optional');
@@ -513,11 +524,12 @@
     submit.addEventListener('mouseleave', function () { submit.style.background = 'none'; submit.style.color = T.accentLt; });
     form.appendChild(submit);
 
-    form.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:400;font-size:10px;line-height:1.75;letter-spacing:1px;color:' + C.dim + ';margin:18px 0 0 0', notify ? 'You\u2019ll join the THETA mailing list for release notes and new instruments. One-click unsubscribe in every email; we never share your address.'
+    var fine = form.appendChild(el('p', 'font-family:Montserrat,sans-serif;font-weight:400;font-size:10px;line-height:1.75;letter-spacing:1px;color:' + C.dim + ';margin:18px 0 0 0', notify ? 'You\u2019ll join the THETA mailing list for release notes and new instruments. One-click unsubscribe in every email; we never share your address.'
              : pending ? 'The installer runs ' + TRIAL_DAYS + ' days from first launch with no license. One-click unsubscribe in every email; we never share your address.'
              : trial && ACCOUNT_TRIAL[plugin] ? 'The 7 days start when you sign in inside the plugin. Buying later unlocks the same install. You\u2019ll join the THETA mailing list for release notes and new instruments, one-click unsubscribe in every email, and we never share your address.'
              : trial ? 'It runs ' + TRIAL_TERM + ', then needs a license to keep passing audio. Buying later needs no reinstall. You\u2019ll join the THETA mailing list for release notes and new instruments, one-click unsubscribe in every email, and we never share your address.'
              : 'By downloading you\u2019ll join the THETA mailing list for release notes and new instruments. One-click unsubscribe in every email; we never share your address.'));
+    fine.appendChild(document.createTextNode(' ')); fine.appendChild(privacyLink(T.accent));
 
     panel.appendChild(form);
     overlay.appendChild(panel);
