@@ -647,6 +647,20 @@
     if (window.MutationObserver) new MutationObserver(function () {
       if (navUser && document.querySelector('nav a[href$="account.html"]:not([data-th-on])')) paintNav();
     }).observe(document.documentElement, { childList: true, subtree: true });
+    // Buy buttons (Steve 2026-12-28: sell direct through Moonbase):
+    // a[data-buy="<moonbase product id>"] opens Moonbase checkout in place.
+    // Without the widget, the href (?mb_intent=purchase...) does the same on reload.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-buy]');
+      if (!a || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      var id = a.getAttribute('data-buy');
+      // Right after setup the catalogue is still loading and purchase() rejects
+      // with 'not found': retry for a few seconds. (A successful purchase()
+      // only settles when the checkout closes.)
+      function go(M, n) { M.purchase({ product_id: id }).catch(function () { if (n < 12) setTimeout(function () { go(M, n + 1); }, 500); else location.href = a.href; }); }
+      mb().then(function (M) { hookMb(M); go(M, 0); }).catch(function () { location.href = a.href; });
+    }, true);
     // Signed in: ACCOUNT opens the account panel (plugins, account, KVR
     // serial) right on the page. Signed out: it goes to account.html.
     document.addEventListener('click', function (e) {

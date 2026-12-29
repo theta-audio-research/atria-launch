@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALICE // Theta Audio Research</title>
+<meta name="description" content="ALICE is a free digital synthesizer modeled on a 300-pound lab machine from 1977: 72 levers, four joysticks, two keyboards, 36 factory sounds and an amber screen you can type on.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="_ds/theta-audio-research-29821d4a-a9f2-48bd-9772-a4177af0dc9e/fonts/fonts.css">
+<style>
+/* Same frame and tokens as baryon.html / cinder.html. ALICE's own colours (amber screen, console blue,
+   the four section colours) are taken from the plug-in's panel. */
+:root{
+  color-scheme:dark;
+  --bg:#06080c; --panel:#0c0c10; --border:#242230; --divider:#161a26;
+  --text:#f0ede6; --text-2:#c4c0b7; --text-3:#9b9587;
+  --gold:#c8a86b; --gold-hot:#ffc867;
+  --amb:#ffb040; --amb-mut:#c98a35; --tube:#140c02;
+  --s1c:#d39a2a; --s2c:#2fa877; --s3c:#d9552f; --s4c:#7f7fd6;
+  --note:#9fd3c2; --note-bg:#0b1a17; --note-line:#1d9e75;
+  --f-display:'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  --f-body:'Rubik',ui-sans-serif,system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:var(--f-body);font-size:18px;line-height:1.6;font-weight:300}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:0 var(--s7)}
+h1,h2,h3,p{margin:0} h1,h2,h3{font-family:var(--f-display);text-wrap:balance}
+a{color:var(--gold)} img,video{display:block;max-width:100%}
+[id]{scroll-margin-top:110px}
+:focus-visible{outline:2px solid var(--gold-hot);outline-offset:3px}
+
+
+.site-nav{font-family:var(--f-display);padding:10px clamp(16px,4vw,60px);display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:var(--bg);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(200,168,107,.12)}
+.site-nav .home{min-height:64px;display:flex;align-items:center}
+.site-nav .links{display:flex;gap:12px;flex-wrap:wrap}
+.site-nav .links a{color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:600;border:1px solid #3A3534;padding:8px 14px}
+.site-nav .links a:hover{background:#DCCDBF;color:#0C1519}
+.site-nav .links a.free{color:#A6DCA6;border-color:#6E9B6E}
+
+.sh{display:flex;align-items:center;gap:var(--s4);margin-block:var(--s8) var(--s6);font-family:var(--f-display);font-weight:500;font-size:14px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;text-align:center}
+.sh::before,.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.45))}
+.sh::after{background:linear-gradient(90deg,rgba(200,168,107,.45),transparent)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s5) var(--s7);align-items:end;padding-block:var(--s7) var(--s6)}
+.eyebrow{font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;color:var(--text-3)}
+.wordmark{font-weight:200;font-size:clamp(54px,9vw,112px);letter-spacing:.2em;line-height:1;margin-top:var(--s4);margin-left:-.04em}
+.lede{color:var(--text-2);display:grid;gap:var(--s4);font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);border-radius:4px;font-family:var(--f-mono);font-size:15px;font-weight:500;letter-spacing:.06em;text-decoration:none;border:1px solid var(--gold);transition:background .2s;text-align:center}
+.btn.primary{background:var(--gold);color:var(--bg)} .btn.primary:hover{background:var(--gold-hot)}
+.btn.ghost{color:var(--gold)} .btn.ghost:hover{background:rgba(200,168,107,.1)}
+.console img{width:100%;height:auto;border-radius:6px}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;overflow:auto;cursor:zoom-out}
+dialog img{max-width:none;width:max(2000px,100vw);height:auto}
+dialog button{position:fixed;top:16px;right:16px;cursor:pointer}
+.cap{font-size:14px;color:var(--text-3);margin-top:var(--s3)}
+
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s5);margin-block:var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3)}
+.hits h3{font-weight:600;font-size:17px;color:var(--gold-hot);margin-bottom:6px}
+.hits p{color:var(--text-2);font-size:17px}
+
+.price{border:1px solid var(--border);border-radius:8px;background:radial-gradient(110% 150% at 50% 0%,rgba(255,176,64,.10),transparent 60%),var(--panel);padding:var(--s6) var(--s5);text-align:center;display:grid;gap:var(--s4);justify-items:center}
+.price strong{font-family:var(--f-display);font-weight:200;font-size:60px;letter-spacing:.12em;line-height:1;margin-right:-.12em}
+.price p{color:var(--text-2);max-width:52ch}
+.price .ctas{justify-content:center}
+.price .fine{font-size:15px;color:var(--text-3)}
+
+.demo video{width:100%;height:auto;aspect-ratio:1600/1060;border-radius:8px;background:#000}
+.reel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.reel button{min-height:56px;padding:8px;border:1px solid #6b4726;border-radius:4px;background:linear-gradient(#6f4a2b,#543519);color:#fbe9d6;font-family:var(--f-body);font-size:16px;font-weight:400;line-height:1.2;cursor:pointer}
+.reel button:hover{background:linear-gradient(#7d5533,#5f3d1f)}
+.reel button[aria-pressed=true]{background:#f7b07c;border-color:#f7b07c;color:#241203}
+
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6) var(--s7);align-items:center;margin-block:var(--s8)}
+.tour.flip>figure{order:2}
+.tour figure,.band{margin:0} .tour img{width:100%;height:auto;border-radius:6px}
+.tour h2,.wide h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin-bottom:var(--s4)}
+.tour p,.wide p{color:var(--text-2)} .tour p+p,.tour p+.defs,.tour .seg+*{margin-top:var(--s4)}
+.defs{margin:0;display:grid;gap:var(--s3)}
+.defs div{display:grid;grid-template-columns:124px minmax(0,1fr);gap:var(--s4)}
+.defs dt{font-family:var(--f-mono);font-size:15px;color:var(--gold-hot);font-weight:500;padding-top:2px}
+.defs dd{margin:0;color:var(--text-2);font-size:17px}
+.dots{display:inline-flex;gap:6px;vertical-align:middle;margin-right:10px}
+.dots i{width:12px;height:12px;border-radius:2px}
+.seg{display:flex;gap:4px;border:1px solid #5b3a12;border-radius:5px;background:var(--tube);padding:4px;margin-bottom:var(--s4)}
+.seg button{flex:1;min-height:44px;border:0;border-radius:3px;background:none;color:var(--amb-mut);font-family:var(--f-mono);font-size:16px;font-weight:500;cursor:pointer}
+.seg button:hover{color:var(--amb)}
+.seg button[aria-pressed=true]{background:var(--amb);color:var(--tube)}
+.pages{display:grid} .pages>div{grid-area:1/1;visibility:hidden} .pages>div.on{visibility:visible}
+code{font-family:var(--f-mono);font-size:.92em;color:var(--amb);white-space:nowrap}
+.wide{margin-block:var(--s8)} .wide img{width:100%;height:auto;border-radius:6px}
+.wide .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5) var(--s7);margin-top:var(--s5)}
+
+.tabs{margin-top:var(--s8)}
+.tablist{display:flex;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:16px;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:16px 20px 14px;min-height:52px;cursor:pointer;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist button[aria-selected=true]{color:var(--gold-hot);border-bottom-color:var(--gold)}
+.tabpanel{padding-top:var(--s6)} .tabpanel[hidden]{display:none}
+.tabpanel>h2{font-weight:300;font-size:clamp(26px,3vw,34px);margin-bottom:var(--s5)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs{width:100%;border-collapse:collapse}
+.specs th,.specs td{text-align:left;padding:14px 0;border-bottom:1px solid var(--divider);vertical-align:top}
+.specs th{font-weight:400;font-size:17px;color:var(--gold-hot);width:36%;padding-right:var(--s4)}
+.specs td{color:var(--text-2);font-size:17px}
+.prose{display:grid;gap:var(--s4);color:var(--text-2);align-content:start} .prose strong{color:var(--text);font-weight:500}
+.banks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.banks h3{font-size:16px;font-weight:600;color:var(--gold-hot);border-bottom:1px solid rgba(200,168,107,.35);padding-bottom:10px;margin-bottom:10px}
+.banks ul{list-style:none;margin:0;padding:0;color:var(--text-2);font-size:17px;line-height:1.75}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.2em}
+footer{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid rgba(200,168,107,.18);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;color:var(--text-3)}
+footer a{color:inherit;text-decoration:none} footer a:hover{color:var(--gold)}
+
+@media (max-width:900px){
+  .hero,.tour,.wide .cols,.cols2{grid-template-columns:minmax(0,1fr)}
+  .tour.flip>figure{order:0} .tour,.wide{margin-block:var(--s7)}
+  .hits,.banks{grid-template-columns:repeat(2,minmax(0,1fr))} .reel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .site-nav{position:static} .site-nav .home{min-height:52px} .tablist{top:0} [id]{scroll-margin-top:70px}
+}
+@media (max-width:560px){
+  .hits{grid-template-columns:minmax(0,1fr)} .reel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .defs div{grid-template-columns:minmax(0,1fr);gap:0} .tablist button{padding-inline:12px}
+  .site-nav .links{gap:8px} .site-nav .links a{padding:7px 9px;letter-spacing:2px}
+  .specs th{width:38%} .btn{width:100%} .ctas{width:100%}
+}
+</style>
+<script src="./download-gate.js?v=261229a"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="home" href="index.html" aria-label="Theta Audio Research"><img src="assets/logo/tar/tar-mark-cream.svg" alt="TAR" style="height:34px;width:auto"></a>
+  <div class="links"><a href="store.html">STORE</a><a href="free.html" class="free">FREE</a><a href="support.html">SUPPORT</a><a href="account.html">ACCOUNT</a></div>
+</nav>
+
+<div class="wrap">
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">Digital synthesizer · Free · Beta</div>
+    <h1 class="wordmark">ALICE</h1>
+  </div>
+  <div class="lede">
+    <p>A digital synthesizer you play like a console: 72 levers, four joysticks, two keyboards and an amber screen you can type on. Modeled on a 300-pound lab machine from 1977.</p>
+    <div class="ctas"><a class="btn primary" href="#get">Get ALICE free</a><a class="btn ghost" href="#hear">Hear it</a></div>
+  </div>
+</section>
+<figure class="console" style="margin:0"><button type="button" class="zoom" id="zoom" aria-label="Open the ALICE panel full size"><img src="assets/alice/hero.webp" width="2560" height="1696" fetchpriority="high" alt="The ALICE panel playing the Glass Organ sound: four sections of colored levers on brushed steel, an amber screen in the middle, eight knobs, a blue console with four joysticks and a typing keyboard, and two piano keyboards with four keys held down"></button>
+<figcaption class="cap">Click the panel to see it full size.</figcaption></figure>
+
+<section class="hits" aria-label="Start playing">
+  <article><h3>Start with a sound</h3><p>Press one of the 12 program buttons, or open the menu for all 36 factory sounds.</p></article>
+  <article><h3>Pull a lever</h3><p>S.LEV brings in a pure tone. H.LEV and N stack harmonics on top. CUT darkens the result.</p></article>
+  <article><h3>Grab a stick</h3><p>Push it up for FM. Push it sideways for harmonics. Twist it to move the filter.</p></article>
+  <article><h3>Loop your hands</h3><p>Press STICK REC, move a stick, press again. Your move loops in time with your song. Loops can be 30 seconds long.</p></article>
+  <article><h3>Play two keyboards</h3><p>Set MANUALS to DUAL and each keyboard plays its own sound.</p></article>
+  <article><h3>Let it answer</h3><p>Turn on CONCERTO. It remembers your last notes and plays them back as an accompaniment, in time with your song.</p></article>
+</section>
+
+<div class="sh" id="get">Get ALICE</div>
+<section class="price">
+  <strong>FREE</strong>
+  <p>Free with a THETA account. Sign in once, then play on up to three computers.</p>
+  <div class="ctas"><!-- LAUNCH: swap for <a data-gate="ALICE" href=".../installers261125/ALICE.dmg">Download free for macOS</a> once the DMG is on the release --><a class="btn primary" href="#get" data-notify="ALICE">Notify me</a><a class="btn ghost" href="account.html">Create a THETA account</a></div>
+  <div class="fine">Beta · VST3, Audio Unit, AAX and Standalone · Mac and Windows coming soon</div>
+</section>
+
+<div class="sh" id="hear">Hear it</div>
+<section class="demo">
+  <video id="vid" src="assets/alice/demo_glass_organ.mp4" poster="assets/alice/demo_poster.jpg" controls playsinline preload="metadata" width="1600" height="1060" aria-label="ALICE playing a factory sound, with the panel moving as it plays"></video>
+  <div class="reel" role="group" aria-label="Choose a sound">
+    <button type="button" data-c="glass_organ" aria-pressed="false">Glass Organ</button><button type="button" data-c="fm_pair_bell" aria-pressed="false">FM Pair Bell</button><button type="button" data-c="murray_hill_brass" aria-pressed="false">Murray Hill Brass</button><button type="button" data-c="lsi_bass" aria-pressed="false">LSI Bass</button><button type="button" data-c="harmonic_sweep_pad" aria-pressed="false">Harmonic Sweep Pad</button><button type="button" data-c="concerto_generator" aria-pressed="false">Concerto Generator</button>
+  </div>
+  <p class="cap">Six factory sounds, played by ALICE itself. Pick one, or let them run.</p>
+</section>
+
+<div class="sh" id="console">Around the console</div>
+<section class="tour" style="margin-top:0">
+  <figure><img src="assets/alice/sections.webp" width="850" height="796" loading="lazy" alt="Sections 1 and 2: eighteen amber levers and eighteen green levers, each with an ON button and three menus"></figure>
+  <div>
+    <h2>Four sections, 72 levers</h2>
+    <p><span class="dots" aria-hidden="true"><i style="background:var(--s1c)"></i><i style="background:var(--s2c)"></i><i style="background:var(--s3c)"></i><i style="background:var(--s4c)"></i></span>Each color is one complete voice: a sine, a stack of up to 127 harmonics, a filter and envelopes. Use one section for a bass, or layer all four.</p>
+    <dl class="defs">
+      <div><dt>First menu</dt><dd>How the two oscillators meet: add them, multiply them, or let either one FM the other.</dd></div>
+      <div><dt>Filter</dt><dd>Lowpass, bandpass, highpass or notch, with CUT, RES and its own envelope amount.</dd></div>
+      <div><dt>Envelopes</dt><dd>ATK, DEC, SUS and REL shape the loudness. T.DEC shapes how fast the tone fades.</dd></div>
+      <div><dt>LINK</dt><dd>LINK 1&gt;2 lets section 1 drive section 2. LINK 3&gt;4 does the same on the right.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="tour flip">
+  <figure><img id="scr" src="assets/alice/screen_scope.webp" width="724" height="460" alt="The amber screen on its SCOPE page"></figure>
+  <div>
+    <h2>A screen you can play and type on</h2>
+    <div class="seg" role="group" aria-label="Screen pages"><button type="button" data-p="scope" aria-pressed="true">SCOPE</button><button type="button" data-p="patch" aria-pressed="false">PATCH</button><button type="button" data-p="eg" aria-pressed="false">EG</button></div>
+    <div class="pages">
+      <div class="on" data-pg="scope"><p>See the wave and the harmonics as you play. Click the screen and type to work the panel: <code>S1 CUT 2.2K</code> sets a lever, <code>REVERB 0.3</code> turns a knob, <code>LOAD BRASS</code> brings up a sound. Type a comma for a space, so the spacebar stays with your DAW.</p></div>
+      <div data-pg="patch"><p>Send any section into any other, or back into itself. Drag a cell to set how much, double-click to clear it. Turn OUT off and a section becomes a hidden modulator. FILTER &lt; SIG lets a sound drive a filter.</p></div>
+      <div data-pg="eg"><p>Switch on OWN EGS and a section gets three more envelopes: one for its harmonics, one for FM and one for the filter. Drag each cell to set attack, decay, sustain and release.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wide">
+  <picture><source media="(max-width:700px)" srcset="assets/alice/sticks_pair.webp" width="588" height="376"><img src="assets/alice/sticks.webp" width="2456" height="384" loading="lazy" alt="The blue console: four joysticks with twist sliders under them, twelve program buttons and the typing keyboard. Sticks 1 and 2 are pushed off centre."></picture>
+  <div class="cols">
+    <div><h2>Four joysticks, three moves each</h2><p>One stick for each section. Up and down is FM, side to side is harmonics, twist is the filter. Double-click a stick to center it.</p></div>
+    <dl class="defs">
+      <div><dt>STICK REC</dt><dd>Record a move and it loops. With your song playing, loops snap to whole beats.</dd></div>
+      <div><dt>Take it back</dt><dd>Grab a looping stick and it is yours again.</dd></div>
+      <div><dt>Saved</dt><dd>Loops are saved with your session.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="tour">
+  <figure><img src="assets/alice/master.webp" width="724" height="294" loading="lazy" alt="Eight knobs, VELO, SPLIT, REVERB, DECAY, DAMP, MEMORY, GRIT and MASTER, above six buttons, 128 PAIRS, 1977 30K, LINK 1 to 2, LINK 3 to 4, CONCERTO and STICK REC"></figure>
+  <div>
+    <h2>The 1977 switch</h2>
+    <dl class="defs">
+      <div><dt>1977 30K</dt><dd>Lit, ALICE runs with the limits of the original: 30,000 samples a second and 16-bit outputs. Unlit, it runs clean at your session's rate.</dd></div>
+      <div><dt>GRIT</dt><dd>Makes the converters coarser, for a rougher, more broken digital edge.</dd></div>
+      <div><dt>REVERB</dt><dd>With DECAY and DAMP, from a small room to a 12-second wash.</dd></div>
+      <div><dt>128 PAIRS</dt><dd>The original had 32 oscillator pairs. Press for 128, and hold bigger chords.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wide" style="margin-bottom:0">
+  <picture><source media="(max-width:700px)" srcset="assets/alice/manuals_near.webp" width="1300" height="366"><img src="assets/alice/manuals.webp" width="2456" height="366" loading="lazy" alt="Two 61-key keyboards, upper and lower, with four keys lit on the lower one"></picture>
+  <div class="cols">
+    <div><h2>Two keyboards, three ways to play</h2><p>The lower keyboard is MIDI channel 1 and the upper is channel 2. KEYS in the header hides them both.</p></div>
+    <dl class="defs">
+      <div><dt>LAYER</dt><dd>Every key plays all the sections that are on.</dd></div>
+      <div><dt>SPLIT</dt><dd>Low keys play sections 1 and 2, high keys play 3 and 4. The SPLIT knob picks the note.</dd></div>
+      <div><dt>DUAL</dt><dd>The lower keyboard plays sections 1 and 2, the upper plays 3 and 4.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="ALICE details"><button type="button" role="tab" id="t-use" aria-controls="p-use" aria-selected="true">How to use</button><button type="button" role="tab" id="t-snd" aria-controls="p-snd" aria-selected="false" tabindex="-1">Sounds</button><button type="button" role="tab" id="t-his" aria-controls="p-his" aria-selected="false" tabindex="-1">1977</button><button type="button" role="tab" id="t-get" aria-controls="p-get" aria-selected="false" tabindex="-1">What you get</button><button type="button" role="tab" id="t-lic" aria-controls="p-lic" aria-selected="false" tabindex="-1">License</button></div>
+
+  <div class="tabpanel" role="tabpanel" id="p-use" aria-labelledby="t-use">
+    <h2>How to use ALICE</h2>
+    <div class="cols2">
+      <table class="specs">
+        <tr><th>Make a bass</th><td>Start from LSI Bass. Lower CUT for weight, raise F.EG for a harder pluck, and shorten DEC to tighten it.</td></tr>
+        <tr><th>Make a bell</th><td>Start from FM Pair Bell. Move S.RAT to change the metal, and raise FM for a brighter strike.</td></tr>
+        <tr><th>Make a moving pad</th><td>Start from Harmonic Sweep Pad. Turn on STICK REC and draw slow circles with stick 1.</td></tr>
+        <tr><th>Widen it</th><td>Turn on a second section, move FINE a few cents, and pan the two apart with PAN.</td></tr>
+        <tr><th>Rough it up</th><td>Keep 1977 30K lit and raise GRIT. High harmonics start to fold back into the sound.</td></tr>
+      </table>
+      <table class="specs">
+        <tr><th>Get a line going</th><td>Turn on CONCERTO and play four notes. MEMORY sets how many it keeps, from 2 to 16. CONC. RATE sets its speed.</td></tr>
+        <tr><th>Mix the sections apart</th><td>Each section also has its own mono output, so you can give all four their own track.</td></tr>
+        <tr><th>Play it live</th><td>Mod wheel adds vibrato, pitch bend moves two semitones, and the sustain pedal works. VELO sets how much your touch counts.</td></tr>
+        <tr><th>Save your sound</th><td>Press SAVE in the header. Your sounds join the factory ones in the menu.</td></tr>
+        <tr><th>Stop everything</th><td>Press the red PANIC key.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-snd" aria-labelledby="t-snd">
+    <h2>36 factory sounds</h2>
+    <div class="banks">
+      <div><h3>Program buttons</h3><ul><li>Init Pair</li><li>Glass Organ</li><li>Murray Hill Brass</li><li>FM Pair Bell</li><li>Additive Modulator</li><li>Harmonic Sweep Pad</li><li>Tap Field</li><li>LSI Bass</li><li>Four Quadrant</li><li>Line Tone</li><li>Concerto Generator</li><li>Two Manuals</li></ul></div>
+      <div><h3>1977</h3><ul><li>Acoustics Lab</li><li>Holmdel Horn</li><li>Tape Hall Organ</li><li>Phoneme</li><li>Ring Modulator Study</li><li>Toll Switch</li><li>Loop Carol</li><li>Folded Harmonics</li></ul></div>
+      <div><h3>Film</h3><ul><li>Dry Lake Drone</li><li>Sodium Streetlight</li><li>Night Freight</li><li>Radio Tower</li><li>Interrogation</li><li>Glass Canyon</li><li>Last Exit Strings</li><li>Undertow</li></ul></div>
+      <div><h3>Keys and bass</h3><ul><li>Pair Piano</li><li>Reed Desk</li><li>Bit Clav</li><li>Rubber Bass</li><li>FM Pick Bass</li><li>Reedy Lead</li><li>Vibe Bars</li><li>Soft Poly</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-his" aria-labelledby="t-his">
+    <h2>The machine from 1977</h2>
+    <div class="cols2">
+      <div class="prose">
+        <p>In the 1970s a research lab built a digital synthesizer. It had 72 slide levers, four 3-axis joysticks, two 61-key keyboards and a computer to run it all. It weighed around 300 pounds, and its designer called it portable.</p>
+        <p>ALICE rebuilds its sound engine from a paper published in 1977.</p>
+        <p>What each lever and stick does, the way the reverb is wired, CONCERTO, GRIT and the patch page are THETA's own design.</p>
+        
+      </div>
+      <table class="specs">
+        <tr><th>Oscillators</th><td>32 FM sines, paired with 32 FM oscillators that each make up to 127 harmonics</td></tr>
+        <tr><th>Filters</th><td>32, second order</td></tr>
+        <tr><th>Multipliers</th><td>32, four quadrant</td></tr>
+        <tr><th>Sample rate</th><td>30,000 samples a second</td></tr>
+        <tr><th>Outputs</th><td>Four, 16-bit</td></tr>
+        <tr><th>Controls</th><td>Read 250 times a second, in 7 bits</td></tr>
+        <tr><th>Reverb memory</th><td>48,000 words</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-get" aria-labelledby="t-get">
+    <h2>What you get</h2>
+    <div class="cols2">
+      <table class="specs">
+        <tr><th>Type</th><td>Software synthesizer, played by MIDI</td></tr>
+        <tr><th>Sounds</th><td>36 factory sounds, plus your own</td></tr>
+        <tr><th>Notes at once</th><td>Up to 32 oscillator pairs, or 128. A note uses one pair for each section that is on.</td></tr>
+        <tr><th>Outputs</th><td>Main stereo, plus four mono outputs, one for each section</td></tr>
+        <tr><th>Window</th><td>Drag the corner to resize. Hide the keyboards with KEYS.</td></tr>
+      </table>
+      <table class="specs">
+        <tr><th>Formats</th><td>VST3 · Audio Unit · AAX (Pro Tools) · Standalone app</td></tr>
+        <tr><th>Mac</th><td>macOS 11 or later, Apple Silicon and Intel</td></tr>
+        <tr><th>Windows</th><td>VST3, coming soon</td></tr>
+        <tr><th>License</th><td>Free, full license with a THETA account. Three computers.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-lic" aria-labelledby="t-lic">
+    <h2>The license</h2>
+    <div class="cols2">
+      <div class="prose">
+        <p><strong>Sign in once.</strong> Open ALICE and press SIGN IN / CREATE ACCOUNT. Your browser opens. Sign in, or make a free account, and play. ALICE makes sound once you have signed in.</p>
+        <p><strong>Then it works offline.</strong> After the first sign-in, ALICE plays offline for good.</p>
+        
+      </div>
+      <div class="prose">
+        <p><strong>Three computers.</strong> One account covers three. On a Mac, one activation covers every user on that Mac.</p>
+        <p><strong>Moving to a new computer?</strong> Press LICENSED, then DEACTIVATE THIS COMPUTER twice. That place is free again.</p>
+        <p><strong>Studio computer with no internet?</strong> Press OFFLINE ACTIVATION and follow the steps with your phone or another computer.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<section class="buybar"><span><b>ALICE</b> &nbsp;Free with a THETA account</span><a class="btn primary" href="#get">Get ALICE free</a></section>
+<footer><span>THETA AUDIO RESEARCH // 2026</span><a href="https://www.youtube.com/@ThetaAudioResearch" target="_blank" rel="noopener">YOUTUBE</a><a href="privacy.html">PRIVACY</a></footer>
+</div>
+
+<dialog id="big" aria-label="ALICE panel, full size"><button type="button" class="btn primary">Close</button><img src="assets/alice/hero.webp" width="2560" height="1696" loading="lazy" alt="The ALICE panel, full size"></dialog>
+
+<script>
+(function(){
+  var $=function(q){return [].slice.call(document.querySelectorAll(q))};
+  /* full-size panel */
+  var big=document.getElementById('big');
+  document.getElementById('zoom').addEventListener('click',function(){big.showModal();big.scrollTo((big.scrollWidth-big.clientWidth)/2,0)});
+  big.addEventListener('click',function(){big.close()});
+  /* demo: one clip per sound; the next one follows on */
+  var v=document.getElementById('vid'),b=$('.reel button'),cur=0;
+  function light(){b.forEach(function(x,i){x.setAttribute('aria-pressed',String(i===cur))})}
+  function play(i){cur=i;v.src='assets/alice/demo_'+b[i].dataset.c+'.mp4';light();var p=v.play();if(p)p.catch(function(){})}
+  b.forEach(function(x,i){x.addEventListener('click',function(){play(i)})});
+  v.addEventListener('play',light);
+  v.addEventListener('ended',function(){if(cur<b.length-1)play(cur+1)});
+  /* amber screen pages */
+  var s=document.getElementById('scr');
+  ['patch','eg'].forEach(function(n){new Image().src='assets/alice/screen_'+n+'.webp'});
+  $('.seg button').forEach(function(x){x.addEventListener('click',function(){var p=x.dataset.p;s.src='assets/alice/screen_'+p+'.webp';s.alt='The amber screen on its '+p.toUpperCase()+' page';$('.seg button').forEach(function(y){y.setAttribute('aria-pressed',String(y===x))});$('.pages>div').forEach(function(d){d.classList.toggle('on',d.dataset.pg===p)})})});
+  /* detail tabs: all panels stay in the HTML, one shows */
+  var t=$('[role=tab]'),pn=$('.tabpanel');
+  function pick(i,f){t.forEach(function(x,k){x.setAttribute('aria-selected',String(k===i));x.tabIndex=k===i?0:-1;pn[k].hidden=k!==i});if(f)t[i].focus()}
+  t.forEach(function(x,i){x.addEventListener('click',function(){pick(i)});x.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick((i+d+t.length)%t.length,true)}})});
+  pick(0);
+})();
+</script>
+</body>
+</html>
