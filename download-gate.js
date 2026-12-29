@@ -87,7 +87,8 @@
   var ACCOUNT_TRIAL = { 'PARADOXICAL UNDRESSING': 1, 'RING BEARER': 1,
     'CATHODE': 1, 'CINDER': 1, 'CONCORD': 1, 'CREOSOTE': 1, 'EUCLID': 1, 'HORME': 1, 'MOIRE': 1, 'RGB COLLECTION': 1,
     'THE CREATOR': 1,
-    'BARYON': 1, 'EIDOS': 1, 'GIRE': 1, 'PNEUMA': 1 };
+    'BARYON': 1, 'EIDOS': 1, 'GIRE': 1, 'PNEUMA': 1,
+    'ANANKE': 1, 'VESTIGE': 1 };
   /* Free plug-ins whose DMG activates with a free THETA account (Moonbase,
      $0 license claimed at sign-in, no trial). Steve 2026-12-08. */
   var ACCOUNT_FREE = { 'EFFEK': 1, 'ENTROPY': 1, 'OLFACTORY': 1, 'PENROSE': 1 };
@@ -420,7 +421,17 @@
     have.addEventListener('click', function (e) { e.preventDefault(); mb().then(function (M) { hookMb(M); M.sign_in(); }); });
     panel.appendChild(have);
     var two = el('a', B + 'border:1px solid ' + C.green + ';color:' + C.greenLt + ';margin-bottom:28px', '2 · Download ' + plugin);
-    two.href = href; two.setAttribute('download', '');
+    // Steve 2026-12-29: installers come from Moonbase Releases (signed-in
+    // THETA account), not GitHub. The widget's download view asks the visitor
+    // to sign in if they haven't yet. Product id = plugin name, lowercase, hyphens.
+    var pid = plugin.toLowerCase().replace(/\s+/g, '-');
+    two.href = '?mb_intent=download_product&mb_product_id=' + pid;
+    two.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      function go(M, n) { Promise.resolve(M.download_product({ product_id: pid })).catch(function () { if (n < 12) setTimeout(function () { go(M, n + 1); }, 500); else location.href = two.href; }); }
+      mb().then(function (M) { hookMb(M); go(M, 0); }).catch(function () { location.href = href; });
+    });
     two.setAttribute('data-th-acct-dl', ''); two.setAttribute('data-plugin', plugin);
     panel.appendChild(two);
     if (WINDOWS[plugin]) {
