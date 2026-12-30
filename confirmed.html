@@ -8,61 +8,99 @@
 <body>
 <x-dc>
 <helmet>
+<title>Subscription confirmed · THETA Audio Research</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="_ds/theta-audio-research-29821d4a-a9f2-48bd-9772-a4177af0dc9e/fonts/fonts.css">
-<link rel="stylesheet" href="mobile.css">
 <style>
-a{color:#DCCDBF}
-a:hover{color:#FFB162}
+body{margin:0;background:#06080c}
+a{color:#f3ece0} a:hover{color:#ffffff}
 @keyframes fillBar{0%{width:0}100%{width:100%}}
+@media (max-width:700px){
+  [data-tar-nav]{padding:14px 18px !important}
+  [data-tar-nav] [data-links] a{padding:8px 9px !important;letter-spacing:2px !important}
+  [data-tar-nav] [data-links] [data-hide-sm]{display:none !important}
+  [data-free-row]{grid-template-columns:minmax(0,1fr) auto !important;gap:4px 14px !important}
+  [data-free-row] span:nth-child(2){grid-column:1;grid-row:2}
+  [data-free-row] span:nth-child(3){grid-column:2;grid-row:1}
+  [data-tar-foot]{padding:36px 18px !important}
+}
 </style>
 </helmet>
+<div style="background:#06080c;color:#b9b6ae;font-family:'Montserrat',sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden">
 
-<div style="background:#0C1519;color:#B0B2B7;font-family:'Montserrat',sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 20px;box-sizing:border-box">
-  <div style="width:100%;max-width:620px;border:1px solid #3A3534;background:#0C1519">
-
-    <div style="background:#162127;padding:34px 30px 26px 30px;border-bottom:1px solid #3A3534;text-align:center">
-      <img src="assets/email/theta-mark.png" width="54" height="54" alt="" style="display:block;width:54px;height:54px;margin:0 auto 16px auto">
-      <div style="font-size:11px;letter-spacing:7px;color:#DCCDBF;text-transform:uppercase;font-weight:700">THETA</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:4px;color:#81848A;text-transform:uppercase;padding-top:8px">Audio&nbsp;Research</div>
-    </div>
-    <div style="height:2px;background:#FFB162"></div>
-
-    <div style="padding:44px 40px 40px 40px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:#FFB162;text-transform:uppercase;font-weight:700">Subscription&nbsp;Confirmed</div>
-      <h1 style="font-size:32px;letter-spacing:10px;font-weight:400;text-transform:uppercase;margin:16px 0 24px 0;color:#DCCDBF">You're in</h1>
-      <div style="width:100%;height:2px;background:#162127;margin-bottom:32px">
-        <div style="height:100%;background:#283B28;width:0;animation:fillBar 1.6s forwards ease-in-out"></div>
-      </div>
-      <p style="font-weight:300;font-size:15px;line-height:1.85;margin:0 0 18px 0;text-wrap:pretty">Your address is verified. From here you'll get release notes when new instruments ship, and the occasional lab note about how something was built. Nothing else.</p>
-      <p style="font-weight:300;font-size:15px;line-height:1.85;margin:0 0 36px 0;text-wrap:pretty">Your plug-in is yours to keep, no account, no unlock, no expiry.</p>
-
-      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:4px;color:#81848A;text-transform:uppercase;font-weight:700;margin-bottom:18px">All three are free</div>
-      <div style="display:grid;gap:10px;margin-bottom:36px">
-        <a href="entropy.html" style="display:grid;grid-template-columns:minmax(0,120px) 1fr;gap:18px;align-items:baseline;text-decoration:none;border:1px solid #283B28;background:rgba(22,38,22,0.15);padding:16px 18px;transition:0.3s" style-hover="background:rgba(33,59,33,0.3);border-color:#6E9B6E">
-          <span style="font-size:15px;letter-spacing:5px;color:#A6DCA6;text-transform:uppercase;font-weight:700">Entropy</span>
-          <span style="font-weight:300;font-size:12.5px;color:#87B387;line-height:1.6">Analog drift &amp; imperfection</span>
-        </a>
-        <a href="effek.html" style="display:grid;grid-template-columns:minmax(0,120px) 1fr;gap:18px;align-items:baseline;text-decoration:none;border:1px solid #283B28;background:rgba(22,38,22,0.15);padding:16px 18px;transition:0.3s" style-hover="background:rgba(33,59,33,0.3);border-color:#6E9B6E">
-          <span style="font-size:15px;letter-spacing:5px;color:#A6DCA6;text-transform:uppercase;font-weight:700">Effek</span>
-          <span style="font-weight:300;font-size:12.5px;color:#87B387;line-height:1.6">1-bit delta modulation delay</span>
-        </a>
-        <a href="olfactory.html" style="display:grid;grid-template-columns:minmax(0,120px) 1fr;gap:18px;align-items:baseline;text-decoration:none;border:1px solid #283B28;background:rgba(22,38,22,0.15);padding:16px 18px;transition:0.3s" style-hover="background:rgba(33,59,33,0.3);border-color:#6E9B6E">
-          <span style="font-size:15px;letter-spacing:5px;color:#A6DCA6;text-transform:uppercase;font-weight:700">Olfactory</span>
-          <span style="font-weight:300;font-size:12.5px;color:#87B387;line-height:1.6">Mono-safe lush chorus</span>
-        </a>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:14px">
-        <a href="index.html" style="display:inline-block;background:#DCCDBF;color:#0C1519;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:5px;text-transform:uppercase;font-weight:700;text-decoration:none;padding:17px 30px;transition:0.3s" style-hover="background:#EDE2D4;color:#0C1519">The&nbsp;Catalogue</a>
-        <a href="store.html" style="display:inline-block;border:1px solid #6E6764;color:#B0B2B7;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:5px;text-transform:uppercase;font-weight:700;text-decoration:none;padding:16px 30px;transition:0.3s" style-hover="border-color:#DCCDBF;color:#DCCDBF">Store</a>
-      </div>
-    </div>
-
-    <div style="background:#162127;padding:22px 40px;border-top:1px solid #3A3534;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:#4A5055;text-transform:uppercase">System_Stable&nbsp;//&nbsp;2026</div>
-
+<nav data-tar-nav style="padding:20px clamp(18px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:100;background:rgba(6,8,12,0.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(243,236,224,0.08)">
+  <a href="index.html" aria-label="Theta Audio Research" style="display:flex;align-items:center;text-decoration:none;flex-shrink:0">
+    <img src="assets/logo/tar/tar-mark-cream.svg?v=261027" alt="TAR" style="height:34px;width:auto;display:block">
+  </a>
+  <div data-links style="display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-end">
+    <a href="store.html" style="color:#f3ece0;text-decoration:none;font-size:10px;letter-spacing:3px;font-weight:700;border:1px solid rgba(243,236,224,0.22);padding:9px 14px;transition:0.3s;text-transform:uppercase;white-space:nowrap" style-hover="background:#f3ece0;color:#06080c;border-color:#f3ece0">STORE</a>
+    <a href="free.html" data-hide-sm style="color:#f3ece0;text-decoration:none;font-size:10px;letter-spacing:3px;font-weight:700;border:1px solid rgba(243,236,224,0.22);padding:9px 14px;transition:0.3s;text-transform:uppercase;white-space:nowrap" style-hover="background:#f3ece0;color:#06080c;border-color:#f3ece0">FREE</a>
+    <a href="support.html" style="color:#f3ece0;text-decoration:none;font-size:10px;letter-spacing:3px;font-weight:700;border:1px solid rgba(243,236,224,0.22);padding:9px 14px;transition:0.3s;text-transform:uppercase;white-space:nowrap" style-hover="background:#f3ece0;color:#06080c;border-color:#f3ece0">SUPPORT</a>
+    <a href="account.html" style="color:#f3ece0;text-decoration:none;font-size:10px;letter-spacing:3px;font-weight:700;border:1px solid rgba(243,236,224,0.22);padding:9px 14px;transition:0.3s;text-transform:uppercase;white-space:nowrap" style-hover="background:#f3ece0;color:#06080c;border-color:#f3ece0">ACCOUNT</a>
   </div>
-</div>
+</nav>
 
+<main style="position:relative;flex:1;width:100%;box-sizing:border-box;padding:clamp(48px,9vh,104px) clamp(18px,4vw,56px) clamp(64px,10vh,112px);display:flex;flex-direction:column;align-items:center;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:420px;background:repeating-linear-gradient(180deg,rgba(30,92,255,0.14) 0 3px,transparent 3px 11px);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 40%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 40%,transparent 100%);pointer-events:none"></div>
+
+  <img src="assets/logo/tar/tar-lockup-cream.svg?v=261027" alt="TAR · Theta Audio Research" style="position:relative;width:min(340px,70vw);height:auto;aspect-ratio:447.83/305.47;display:block">
+
+  <section style="position:relative;width:100%;max-width:640px;margin-top:clamp(48px,7vh,72px);text-align:center">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.32em;color:#1e5cff;text-transform:uppercase;margin-right:-0.32em">Subscription confirmed</div>
+    <h1 style="font-weight:700;font-size:clamp(30px,6vw,52px);letter-spacing:0.3em;color:#f3ece0;text-transform:uppercase;margin:18px -0.3em 28px 0;line-height:1.1">You're in</h1>
+    <div style="width:min(420px,80%);height:1px;background:rgba(243,236,224,0.12);margin:0 auto 34px auto">
+      <div style="height:100%;background:#1e5cff;width:0;animation:fillBar 1.6s forwards ease-in-out"></div>
+    </div>
+    <p style="font-weight:300;font-size:16px;line-height:1.8;margin:0 auto;max-width:540px;text-wrap:pretty">Your address is verified. From here you'll get release notes when new instruments ship, and the occasional lab note about how something was built.</p>
+  </section>
+
+  <section style="position:relative;width:100%;max-width:640px;margin-top:56px">
+    <div data-free-head style="padding-bottom:14px;border-bottom:1px solid rgba(243,236,224,0.12);font-weight:700;font-size:11px;line-height:1.6;letter-spacing:0.32em;color:#f3ece0;text-transform:uppercase">Free with a THETA account</div>
+    <div style="display:grid;gap:0">
+      <a href="entropy.html" data-free-row style="display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:18px;align-items:baseline;text-decoration:none;border-bottom:1px solid rgba(243,236,224,0.08);padding:18px 4px;transition:0.3s" style-hover="background:rgba(30,92,255,0.08)">
+        <span style="font-size:14px;letter-spacing:0.3em;color:#f3ece0;text-transform:uppercase;font-weight:700">Entropy</span>
+        <span style="font-weight:300;font-size:14px;color:#b9b6ae;line-height:1.6">Analog drift &amp; imperfection</span>
+        <span aria-hidden="true" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#1e5cff">&rarr;</span>
+      </a>
+      <a href="effek.html" data-free-row style="display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:18px;align-items:baseline;text-decoration:none;border-bottom:1px solid rgba(243,236,224,0.08);padding:18px 4px;transition:0.3s" style-hover="background:rgba(30,92,255,0.08)">
+        <span style="font-size:14px;letter-spacing:0.3em;color:#f3ece0;text-transform:uppercase;font-weight:700">Effek</span>
+        <span style="font-weight:300;font-size:14px;color:#b9b6ae;line-height:1.6">1-bit delta modulation delay</span>
+        <span aria-hidden="true" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#1e5cff">&rarr;</span>
+      </a>
+      <a href="olfactory.html" data-free-row style="display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:18px;align-items:baseline;text-decoration:none;border-bottom:1px solid rgba(243,236,224,0.08);padding:18px 4px;transition:0.3s" style-hover="background:rgba(30,92,255,0.08)">
+        <span style="font-size:14px;letter-spacing:0.3em;color:#f3ece0;text-transform:uppercase;font-weight:700">Olfactory</span>
+        <span style="font-weight:300;font-size:14px;color:#b9b6ae;line-height:1.6">Mono-safe lush chorus</span>
+        <span aria-hidden="true" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#1e5cff">&rarr;</span>
+      </a>
+      <a href="penrose.html" data-free-row style="display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:18px;align-items:baseline;text-decoration:none;border-bottom:1px solid rgba(243,236,224,0.08);padding:18px 4px;transition:0.3s" style-hover="background:rgba(30,92,255,0.08)">
+        <span style="font-size:14px;letter-spacing:0.3em;color:#f3ece0;text-transform:uppercase;font-weight:700">Penrose</span>
+        <span style="font-weight:300;font-size:14px;color:#b9b6ae;line-height:1.6">Low-end restoration &amp; harmonic recovery</span>
+        <span aria-hidden="true" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#1e5cff">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <div style="position:relative;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:52px">
+    <a href="store.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 30px;background:#f3ece0;color:#06080c;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:5px;text-transform:uppercase;transition:0.3s" style-hover="background:#ffffff;color:#06080c">ENTER THE STORE</a>
+    <a href="free.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 30px;border:1px solid rgba(243,236,224,0.4);color:#f3ece0;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:5px;text-transform:uppercase;transition:0.3s" style-hover="border-color:#1e5cff;color:#ffffff;background:rgba(30,92,255,0.12)">FREE PLUGINS</a>
+  </div>
+</main>
+
+<footer data-tar-foot style="padding:48px clamp(18px,4vw,56px);border-top:1px solid rgba(243,236,224,0.08);display:flex;flex-direction:column;align-items:center;gap:22px">
+  <div aria-hidden="true" style="width:min(420px,80vw);height:34px;background:repeating-linear-gradient(90deg,#f3ece0 0 6px,transparent 6px 10px,#f3ece0 10px 12px,transparent 12px 17px)"></div>
+  <span style="font-weight:700;font-size:11px;letter-spacing:0.42em;color:#f3ece0;text-transform:uppercase;margin-right:-0.42em">THETA AUDIO RESEARCH</span>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase">
+    <a href="faq.html" style="color:#8d8779;text-decoration:none" style-hover="color:#f3ece0">FAQ</a>
+    <a href="support.html" style="color:#8d8779;text-decoration:none" style-hover="color:#f3ece0">SUPPORT</a>
+    <a href="https://www.youtube.com/@ThetaAudioResearch" target="_blank" rel="noopener" style="color:#8d8779;text-decoration:none" style-hover="color:#f3ece0">YOUTUBE</a>
+    <a href="privacy.html" style="color:#8d8779;text-decoration:none" style-hover="color:#f3ece0">PRIVACY</a>
+    <span style="color:#4a4740">© 2026</span>
+  </div>
+</footer>
+
+</div>
 </x-dc>
 </body>
 </html>
