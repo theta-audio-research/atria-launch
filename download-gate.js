@@ -47,6 +47,7 @@
     'VESTIGE (trial)': 26883095,
     'PARADOXICAL UNDRESSING (trial)': 26959542,
     'RING BEARER (trial)': 26959541,
+    'CATHARSIS (trial)': 28139504,
     'THE CREATOR (trial)': 0, // TODO Kit tag id for "THE CREATOR (trial)"
     'EFFEK': 26883096,
     'ENTROPY': 26883097,
@@ -88,7 +89,8 @@
     'CATHODE': 1, 'CINDER': 1, 'CONCORD': 1, 'CREOSOTE': 1, 'EUCLID': 1, 'HORME': 1, 'MOIRE': 1, 'RGB COLLECTION': 1,
     'THE CREATOR': 1,
     'BARYON': 1, 'EIDOS': 1, 'GIRE': 1, 'PNEUMA': 1,
-    'ANANKE': 1, 'VESTIGE': 1 };
+    'ANANKE': 1, 'VESTIGE': 1,
+    'CATHARSIS': 1 };
   /* Free plug-ins whose DMG activates with a free THETA account (Moonbase,
      $0 license claimed at sign-in, no trial). Steve 2026-12-08. */
   var ACCOUNT_FREE = { 'EFFEK': 1, 'ENTROPY': 1, 'OLFACTORY': 1, 'PENROSE': 1 };

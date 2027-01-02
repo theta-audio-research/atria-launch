@@ -1,109 +1,457 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROGERIAN DIA · THETA Audio Research</title>
+<meta name="description" content="ROGERIAN DIA is a dialogue channel strip: resonance control, EQ, compression, noise reduction and de-click in one rack. Part of the ROGERIAN bundle with ROGERIAN SFX. VST3, AU and AAX for macOS.">
 <link rel="stylesheet" href="_ds/theta-audio-research-29821d4a-a9f2-48bd-9772-a4177af0dc9e/fonts/fonts.css">
-<link rel="stylesheet" href="mobile.css">
-<script src="./image-slot.js"></script>
-<script src="./download-gate.js?v=261226a"></script>
-<style>@keyframes zoomFade{from{opacity:0}to{opacity:1}}image-slot::part(frame){background:transparent}#rogerian-hero::part(ring),#rogerian-nr::part(ring),#rogerian-res::part(ring),#rogerian-eq::part(ring),#rogerian-comp::part(ring),#rogerian-declick::part(ring){display:none}</style>
-</helmet>
-<div style="background:#06080c;color:#b9b6ae;font-family:'Rubik',sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;line-height:1.6">
+<style>
+/* Layout: one long column on the THETA void field, sections split by centred gold hairline labels,
+   the same frame as pneuma.html, cinder.html and gire.html. Single dark look by choice: THETA marketing
+   pages live on the void theme. CATHARSIS's own colour enters only where the plug-in draws it in its DARK
+   skin: the muted-gold input spectrum, the amber band handles, the silver noise floor, and the purple
+   "removed" heat (palette in Source/Common/Theme/ThetaColors.h, applyDark). */
+:root{
+  color-scheme: dark;
+  --bg:#06080c; --panel:#0c0c10; --well:#06080c; --border:#242230; --divider:#161a26;
+  --text:#f0ede6; --text-2:#b9b6ae; --text-3:#8d8779;
+  --gold:#c8a86b; --gold-hot:#ffc867; --gold-dim:#7a6840; --gold-muted:#9e8b65;
+  --amber:#e09a34; --silver:#b0b0b0;
+  --heat-lo:#3e2178; --heat-mid:#5a2bb0; --heat-hi:#7e3ae0; --heat-peak:#9e44ff; --heat-text:#b98cff;
+  --cut:#d0553f; --grid:#111420; --label:#707070;
+  --note:#9fd3c2; --note-bg:rgba(29,158,117,.08); --note-line:rgba(29,158,117,.45);
+  --f-display:'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  --f-body:'Rubik',ui-sans-serif,system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-wide:'Archivo','Montserrat',ui-sans-serif,sans-serif;
+  --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;font-weight:300}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:0 var(--s8)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--gold)}
+.sh[id],section[id]{scroll-margin-top:110px}
+:focus-visible{outline:2px solid var(--gold-hot);outline-offset:3px}
 
-<nav style="padding:10px 60px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:#06080c;position:sticky;top:0;z-index:100">
-  <a href="index.html" aria-label="Theta Audio Research" style="min-height:64px;display:flex;align-items:center;text-decoration:none;flex-shrink:0;transition:opacity 0.4s" style-hover="opacity:0.82"><img src="assets/logo/tar/tar-mark-cream.svg?v=261027" alt="TAR" style="height:34px;width:auto;display:block"></a>
-  
-  <div style="display:flex;gap:20px">
-    <a href="store.html" style="color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #3A3534;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">STORE</a>
-    <a href="free.html" style="color:#A6DCA6;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #6E9B6E;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">FREE</a>
-    <a href="support.html" style="color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #3A3534;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">SUPPORT</a>
-    <a href="account.html" style="color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #3A3534;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">ACCOUNT</a>
+/* site nav (as live site) */
+.site-nav{font-family:var(--f-display);padding:10px clamp(16px,4vw,60px);display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:var(--bg);position:sticky;top:env(safe-area-inset-top,0px);z-index:100;border-bottom:1px solid rgba(200,168,107,.12)}
+.site-nav .home{min-height:64px;display:flex;align-items:center;gap:18px;text-decoration:none}
+.site-nav .links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.site-nav .links a{color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:600;border:1px solid #3A3534;padding:8px 14px;transition:.3s;text-transform:uppercase}
+.site-nav .links a:hover{background:#DCCDBF;color:#0C1519}
+.site-nav .links a.free{color:#A6DCA6;border-color:#6E9B6E}
+.notes-toggle{display:flex;align-items:center;gap:var(--s2);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--note);cursor:pointer;user-select:none}
+.notes-toggle input{accent-color:var(--note);width:15px;height:15px;margin:0}
+
+/* production notes (proposal only; strip before publishing) */
+.note{border:1px dashed var(--note-line);background:var(--note-bg);border-radius:6px;padding:var(--s3) var(--s4);font-family:var(--f-mono);font-size:12.5px;line-height:1.55;color:var(--note);font-weight:400}
+.note b{font-weight:500;letter-spacing:.12em;margin-right:6px}
+body.hide-notes .note{display:none}
+
+/* section heading: label between gold hairlines */
+.sh{display:flex;align-items:center;gap:var(--s4);margin-block:var(--s8) var(--s6);font-family:var(--f-display);font-weight:500;font-size:12px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;text-align:center}
+.sh::before,.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.45))}
+.sh::after{background:linear-gradient(90deg,rgba(200,168,107,.45),transparent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:var(--s7);align-items:center;padding-block:var(--s7) var(--s5)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--text-3);text-transform:uppercase}
+.wordmark{font-family:var(--f-display);font-weight:200;font-size:clamp(30px,3.7vw,48px);letter-spacing:.26em;line-height:1.05;margin-block:var(--s4) var(--s4);color:var(--text)}
+.lede{color:var(--text-2);max-width:56ch;display:grid;gap:var(--s3)}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s5);border-radius:4px;font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--gold);transition:background .2s,color .2s;white-space:nowrap}
+.btn.primary{background:var(--gold);color:var(--bg);font-weight:500}
+.btn.primary:hover{background:var(--gold-hot)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:rgba(200,168,107,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.chip{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:var(--text-2);border:1px solid var(--border);border-radius:4px;padding:4px 9px;white-space:nowrap}
+.chip.soon{border-style:dashed;color:var(--text-3)}
+
+/* the display well: CATHARSIS's DARK card face, gold top edge */
+/* the display wells: GLASS skin frame, as the PNEUMA page */
+.well{border:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(227,194,122,.85);border-radius:4px;background:var(--panel);overflow:hidden;position:relative}
+.well canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.well-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s3) var(--s4) 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;color:rgba(240,237,230,.55)}
+.well-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s3) var(--s4);border-top:1px solid var(--grid);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:rgba(240,237,230,.6)}
+.well-foot b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--gold-hot)}
+.well-foot b.heat,.readouts b.heat{color:var(--heat-text)}
+.tagline{text-align:center;font-family:var(--f-display);font-weight:500;font-size:11px;letter-spacing:.42em;color:var(--text-3);margin-top:var(--s3)}
+
+/* segmented buttons, as the plug-in's DARK pills: gold fill on the active cell */
+.seg{display:inline-flex;border:1px solid #1e2028;border-radius:5px;background:#0a0c10;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;padding:7px 12px;border:0;border-radius:3px;background:transparent;color:rgba(240,237,230,.55);cursor:pointer;min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#0c0c10;font-weight:500}
+.pill{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;padding:7px 14px;min-height:38px;border:1px solid rgba(240,237,230,.55);border-radius:5px;background:transparent;color:var(--text);cursor:pointer}
+.pill:hover{border-color:var(--gold);color:var(--gold)}
+.pill[aria-busy="true"]{border-color:var(--amber);color:var(--amber)}
+.tools{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+
+/* prose */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:start}
+.prose{display:grid;gap:var(--s4);max-width:62ch;min-width:0}
+.prose p{color:var(--text-2)}
+.prose p strong{color:var(--text);font-weight:400}
+.stack{display:grid;gap:var(--s5)}
+.cap{font-family:var(--f-mono);font-size:11.5px;color:var(--text-3);letter-spacing:.06em}
+.k{font-family:var(--f-mono);font-size:.9em;color:var(--text);letter-spacing:.04em}
+
+/* signal path */
+.path{border:1px solid var(--border);border-radius:8px;background:#030506;overflow-x:auto}
+.path svg{display:block;width:100%;min-width:720px;height:auto}
+.path text{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;fill:var(--text-2)}
+.path .lbl{font-family:var(--f-display);font-weight:600;font-size:11px;letter-spacing:.2em;fill:var(--gold)}
+.path .lane{font-family:var(--f-display);font-weight:500;font-size:10.5px;letter-spacing:.3em;fill:var(--text-3)}
+.path .box{fill:#0c0c10;stroke:#2e2c3a;stroke-width:1.2}
+.path .hot{fill:#150f22;stroke:#5a2bb0;stroke-width:1.2}
+.path .band{fill:#0b0d12;stroke:#2a2838;stroke-width:1.2}
+.path .wire{fill:none;stroke:#3a3846;stroke-width:1.4}
+.path .flow{fill:none;stroke:var(--gold-hot);stroke-width:1.6;stroke-dasharray:3 14;animation:flow 1.6s linear infinite}
+.path .flow.heat{stroke:var(--heat-peak);animation-duration:.9s}
+.path .flow.ctl{stroke:var(--silver);opacity:.6;animation-duration:2.6s}
+@keyframes flow{to{stroke-dashoffset:-34}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4)}
+.steps li{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.steps .num{font-family:var(--f-display);font-weight:200;font-size:34px;line-height:1;color:var(--gold)}
+.steps b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em}
+.steps p{color:var(--text-2);font-size:15px}
+
+/* lab */
+.lab{border:1px solid var(--border);border-radius:10px;background:#030506;display:grid;overflow:hidden}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s3) var(--s4);border-bottom:1px solid var(--divider);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--text-3)}
+.lab-views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.lab-views canvas{display:block;width:100%;height:auto}
+.lab-views canvas+canvas{border-left:1px solid var(--divider)}
+.lab-views.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+canvas.drag{cursor:grab;touch-action:none}
+.readouts{display:flex;gap:var(--s5);flex-wrap:wrap;padding:var(--s3) var(--s4);border-top:1px solid var(--divider);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--text-3)}
+.readouts b{color:var(--gold-hot);font-weight:500;font-variant-numeric:tabular-nums;margin-left:8px}
+.ctrls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4) var(--s5);padding:var(--s5) var(--s4);border-top:1px solid var(--divider)}
+.ctrls.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctrl{display:grid;gap:4px;align-content:start;min-width:0}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-display);font-weight:600;font-size:11.5px;letter-spacing:.18em;color:var(--gold)}
+.ctrl label output{font-family:var(--f-mono);font-weight:400;color:var(--text);letter-spacing:0;font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;accent-color:var(--gold)}
+.ctrl.heat label{color:var(--heat-text)} .ctrl.heat input[type=range]{accent-color:var(--heat-hi)}
+.ctrl.room label{color:var(--silver)} .ctrl.room input[type=range]{accent-color:var(--silver)}
+.legend{display:flex;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--text-3)}
+.legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px}
+.legend i.blk{height:10px;width:10px;border-radius:2px}
+.legend i.dash{background:repeating-linear-gradient(90deg,rgba(240,237,230,.55) 0 5px,transparent 5px 9px)!important}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.card{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s5);display:grid;gap:var(--s3);align-content:start;min-width:0}
+.card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
+.card .nm b{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.24em}
+.card .nm span{font-family:var(--f-mono);font-size:11.5px;color:var(--text-3);letter-spacing:.08em;text-align:right}
+.card p{color:var(--text-2);font-size:15.5px}
+.card .fine{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--text-3);border-top:1px solid var(--divider);padding-top:var(--s3)}
+
+/* lists */
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.rows li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:var(--s4);border-top:1px solid var(--divider);padding-top:var(--s3)}
+.rows b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold);padding-top:3px}
+.rows span{color:var(--text-2);font-size:16px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.who article{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s5);display:grid;gap:var(--s2);align-content:start;min-width:0}
+.who b{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.22em;color:var(--gold-hot)}
+.who p{font-size:15.5px;color:var(--text-2)}
+.face-top{margin-block:0 var(--s6)}
+.face-top img{display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:8px}
+
+/* specs */
+.specs{width:100%;border-collapse:collapse;font-size:15.5px}
+.specs th,.specs td{text-align:left;padding:var(--s3) 0;border-bottom:1px solid var(--divider);vertical-align:top}
+.specs th{font-family:var(--f-display);font-weight:500;font-size:11.5px;letter-spacing:.2em;color:var(--text-3);width:30%;padding-right:var(--s4)}
+.specs td{color:var(--text-2)}
+
+/* price */
+.price{border:1px solid var(--border);border-radius:8px;background:radial-gradient(120% 140% at 100% 0%,rgba(200,168,107,.08),transparent 55%),radial-gradient(120% 140% at 0% 100%,rgba(126,58,224,.14),transparent 55%),var(--panel);padding:var(--s6) var(--s5);text-align:center;display:grid;gap:var(--s3);justify-items:center}
+.price .amt{display:flex;align-items:baseline;gap:var(--s4)}
+.price s{font-family:var(--f-display);font-weight:200;font-size:22px;letter-spacing:.08em;color:var(--text-3)}
+.price strong{font-family:var(--f-display);font-weight:200;font-size:48px;letter-spacing:.08em;color:var(--text)}
+.price p{color:var(--text-2);max-width:56ch}
+.code{font-family:var(--f-mono);color:var(--gold-hot);letter-spacing:.12em}
+footer{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid rgba(200,168,107,.18);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:var(--text-3)}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--gold)}
+.small{font-size:14px;color:var(--text-3)}
+
+@media (max-width:900px){
+  .hero,.two,.lab-views,.lab-views.wide{grid-template-columns:minmax(0,1fr)}
+  .lab-views canvas+canvas{border-left:0;border-top:1px solid var(--divider)}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctrls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ctrls.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .site-nav{position:static}
+  .site-nav .home{min-height:52px}
+}
+@media (max-width:520px){
+  .ctrls,.ctrls.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who,.steps{grid-template-columns:minmax(0,1fr)}
+  .rows li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .specs th{width:40%}
+  .site-nav .links a{padding:6px 10px;letter-spacing:2px}
+}
+
+[data-launch][hidden]{display:none !important}
+
+/* ---- tabbed layout (2026-12) ---- */
+.hero{align-items:start}
+.hero .hero-face{margin:0;min-width:0;padding-top:4px}
+.hero-face img{border:0}
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s6) var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3);display:grid;gap:6px;align-content:start;min-width:0}
+.hits b{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold-hot,var(--gold))}
+.hits p{color:var(--text-2);font-size:15.5px}
+.price{margin-bottom:var(--s7)}
+.tabs{margin-top:var(--s7)}
+.tablist{display:flex;gap:0;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:18px 22px 14px;cursor:pointer;min-height:48px;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist .sm{display:none}
+.tablist button[aria-selected="true"]{color:var(--gold-hot,var(--gold));border-bottom-color:var(--gold)}
+.tp-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tabs.js .tabpanel[hidden]{display:none}
+.tabpanel>.sh:first-of-type,.tabpanel>section:first-of-type{margin-top:var(--s6)}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--text-2)}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--text)}
+@media (max-width:900px){
+  .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tablist{top:0}
+  .tablist button{padding:16px 16px 12px;letter-spacing:.24em;font-size:11px}
+}
+@media (max-width:520px){
+  .hits{grid-template-columns:minmax(0,1fr)}
+  .tablist button{flex:1 1 auto;padding:16px 6px 12px;letter-spacing:.14em}
+  .tablist .lg{display:none} .tablist .sm{display:inline}
+  .buybar{justify-content:center;text-align:center}
+}
+.specs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs-split .prose{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s7)}
+@media (max-width:900px){.specs-cols,.specs-split .prose{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- ROGERIAN bundle (2027-01) ---- */
+.bundle{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s6);padding:var(--s3) var(--s4);border:1px solid var(--border);border-radius:8px;background:radial-gradient(120% 160% at 0% 50%,rgba(200,168,107,.07),transparent 60%),var(--panel)}
+.bundle .bn{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;color:var(--text-3);text-transform:uppercase}
+.bundle .bn b{font-family:var(--f-display);font-weight:600;letter-spacing:.32em;color:var(--text);margin-right:10px}
+.bundle nav{display:inline-flex;border:1px solid #1e2028;border-radius:5px;background:#0a0c10;padding:3px;gap:3px}
+.bundle nav a{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;padding:8px 18px;border-radius:3px;color:rgba(240,237,230,.6);text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
+.bundle nav a:hover{color:var(--text)}
+.bundle nav a[aria-current="page"]{background:var(--gold);color:#0c0c10;font-weight:500}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s6);align-items:center;margin-bottom:var(--s7)}
+.stages>.stage:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.stages>.stage:nth-child(even) figure{order:2}
+.stage figure{margin:0;min-width:0}
+.stage img{display:block;width:100%;height:auto;border:0;border-radius:6px;cursor:zoom-in}
+.stage .txt{display:grid;gap:var(--s3);align-content:start;min-width:0}
+.stage .num{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.2em;color:var(--text-3)}
+.stage h3{font-family:var(--f-display);font-weight:300;font-size:22px;letter-spacing:.3em;color:var(--text)}
+.stage p{color:var(--text-2);font-size:16px}
+.stage .k2{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:var(--gold-muted);line-height:1.8}
+.chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-bottom:var(--s7);font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;color:var(--text-2)}
+.chain span{border:1px solid var(--border);border-radius:4px;padding:7px 12px;background:var(--panel)}
+.chain i{font-style:normal;color:var(--gold-dim)}
+.howto{list-style:none;margin:0;padding:0;counter-reset:h;display:grid;gap:var(--s4)}
+.howto li{counter-increment:h;display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s4);border-top:1px solid var(--divider);padding-top:var(--s3)}
+.howto li::before{content:counter(h,decimal-leading-zero);font-family:var(--f-display);font-weight:200;font-size:30px;line-height:1;color:var(--gold)}
+.howto b{display:block;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--text);margin-bottom:4px}
+.howto span{color:var(--text-2);font-size:16px}
+.get{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3) var(--s7)}
+.get li{border-top:1px solid var(--divider);padding-top:var(--s3);color:var(--text-2);font-size:16px}
+.get li b{color:var(--text);font-weight:400}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;padding:24px}
+.zoom.on{display:flex}
+.zoom img{max-width:94vw;max-height:90vh;object-fit:contain}
+@media (max-width:900px){
+  .stage,.stages>.stage:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .stages>.stage:nth-child(even) figure{order:0}
+  .get{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="home" href="index.html" aria-label="Theta Audio Research"><img src="assets/logo/tar/tar-mark-cream.svg?v=261027" alt="TAR" style="height:34px;width:auto;display:block"></a>
+  <div class="links">
+    <a href="store.html">STORE</a>
+    <a href="free.html" class="free">FREE</a>
+    <a href="support.html">SUPPORT</a>
+    <a href="account.html">ACCOUNT</a>
   </div>
 </nav>
 
-<main style="flex:1;width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 72px clamp(16px,4vw,40px);box-sizing:border-box;font-size:17px;line-height:1.6;font-weight:300;color:#f0ede6">
-  <header data-screen-label="Title" style="padding:48px 0 32px 0">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;color:#8d8779;text-transform:uppercase">THETA Audio Research</div>
-    <h1 style="font-family:'Montserrat',sans-serif;font-weight:200;font-size:clamp(34px,5.6vw,62px);letter-spacing:0.28em;line-height:1.1;margin:16px 0 0 0;color:#f0ede6">ROGERIAN DIA</h1>
-  </header>
+<div class="wrap">
 
-  <section style="max-width:640px;margin:110px auto 120px auto;text-align:center">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:5px;color:#8d8779;text-transform:uppercase;font-weight:700;display:block;margin-bottom:26px">// IN_DEVELOPMENT</span>
-    <h1 style="font-family:'Montserrat',sans-serif;font-weight:300;font-size:34px;letter-spacing:11px;color:#f0ede6;text-transform:uppercase;margin:0 0 24px 0">ROGERIAN</h1>
-    <p style="font-weight:300;font-size:16px;line-height:1.7;color:#b9b6ae;margin:0 auto 44px auto;max-width:460px;text-wrap:pretty">On the bench. Leave your address and we will send one notice the day it ships. Nothing else.</p>
-    <a href="mailto:info@theta.audio?subject=ROGERIAN%20updates" data-notify="ROGERIAN" style="display:inline-block;border:1px solid #DCCDBF;color:#DCCDBF;padding:22px 46px;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:6px;transition:0.4s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">NOTIFY_ME_AT_LAUNCH</a>
-  </section>
-</main>
+<!-- BUNDLE SWITCH: ROGERIAN is one bundle, two plug-ins -->
+<div class="bundle">
+  <span class="bn"><b>ROGERIAN</b>One bundle · two channel strips · MIXING COLLECTION</span>
+  <nav aria-label="ROGERIAN plug-ins"><a href="rogerian.html" aria-current="page">DIA</a><a href="rogerian_sfx.html">SFX</a></nav>
+</div>
 
-<footer style="max-width:1120px;width:100%;box-sizing:border-box;margin:0 auto;padding:24px clamp(16px,4vw,40px) 40px clamp(16px,4vw,40px);border-top:1px solid rgba(200,168,107,.18);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;color:#8d8779">
-  <span>THETA AUDIO RESEARCH // 2026</span>
-  <a href="https://www.youtube.com/@ThetaAudioResearch" target="_blank" rel="noopener" style="color:#8d8779;text-decoration:none" style-hover="color:#c8a86b">YOUTUBE</a>
-  <a href="privacy.html" style="color:#8d8779;text-decoration:none" style-hover="color:#c8a86b">PRIVACY</a>
-  <span>LAB NOTE #009 // ROGERIAN DIA v2.0 RELEASE SPEC</span>
-</footer>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">Dialogue channel strip · ROGERIAN bundle</div>
+    <h1 class="wordmark">ROGERIAN DIA</h1>
+    <div class="lede">
+      <p>A channel strip for dialogue. Five stages in one rack: resonance, EQ, compression, noise and de-click. The stage you are working on opens large, and the others keep running as live cards beside it, so you can clean, shape and level a voice in one window.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href="#price">Get ROGERIAN</a>
+      <a class="btn ghost" href="rogerian_sfx.html">See ROGERIAN SFX</a>
+    </div>
+    <div class="chips"><span class="chip">VST3</span><span class="chip">AU</span><span class="chip">AAX</span><span class="chip">macOS · Apple Silicon + Intel</span></div>
+  </div>
+  <div class="hero-face face-top">
+  <img fetchpriority="high" src="assets/rogerian/dia_res.webp?v=270102" alt="ROGERIAN DIA in its DARK look, with the resonance stage open and the EQ, COMP, NR and DECLICK cards in the rack beside it" width="1800" height="1032" data-zoom style="cursor:zoom-in">
+  </div>
+</section>
 
-<div onClick="{{ closeZoom }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1000;display:{{ overlayDisplay }};align-items:center;justify-content:center;cursor:zoom-out;padding:40px;box-sizing:border-box;opacity:{{ overlayOpacity }};pointer-events:{{ overlayPointer }};transition:opacity 0.2s ease">
-  <img ref="{{ setZoomImg }}" onClick="{{ stopClick }}" style="max-width:90vw;max-height:85vh;width:{{ zoomedWidth }}px;aspect-ratio:{{ zoomedRatio }};object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,0.6);border-radius:2px;cursor:zoom-out">
+<!-- AT A GLANCE -->
+<section class="hits" aria-label="ROGERIAN DIA at a glance">
+  <article><b>RESONANCE</b><p>Settles the ringing, boxy build-ups in a voice as they happen. Five bands steer where it listens.</p></article>
+  <article><b>NOISE</b><p>Play a moment of room, press LEARN NOISE, and bring the room down under the words.</p></article>
+  <article><b>DE-CLICK</b><p>Mouth clicks and lip smacks repaired, each one marked on the waveform as it goes.</p></article>
+  <article><b>EQ</b><p>Seven bands and four characters: NEUTRAL, COOL, SHARP and MUSICAL.</p></article>
+  <article><b>COMPRESSOR</b><p>Rides the level of speech. DRIVE adds warmth in TUBE, DIODE or BRIGHT.</p></article>
+  <article><b>ONE RACK</b><p>Click a card to bring its stage forward. Every stage has its own ON.</p></article>
+</section>
+
+<!-- PRICE -->
+<div class="sh" id="price">Deployment status</div>
+<section class="price">
+  <div class="eyebrow">ROGERIAN · DIA + SFX</div>
+  <p>In development. One bundle, one installer, both channel strips: ROGERIAN DIA for dialogue and ROGERIAN SFX for sound effects.</p>
+  <div class="ctas" style="justify-content:center">
+    <a class="btn primary" href="mailto:info@theta.audio?subject=ROGERIAN%20launch" data-notify="ROGERIAN" data-prelaunch>Notify me at launch</a>
+  </div>
+  <div class="cap">MACOS · UNIVERSAL · VST3 / AU / AAX</div>
+</section>
+
+<!-- THE STAGES -->
+<div class="sh" id="stages">The five stages</div>
+<div class="chain" aria-label="Signal order"><span>DECLICK</span> <i>→</i> <span>NR</span> <i>→</i> <span>RES</span> <i>→</i> <span>EQ</span> <i>→</i> <span>COMP</span></div>
+<div class="stages">
+<section class="stage" id="res">
+  <figure><img src="assets/rogerian/dia_res.webp?v=270102" alt="The RESONANCE stage: five band handles over the live spectrum, with REDUCTION and REFINE controls below" width="1800" height="1032" decoding="async" data-zoom></figure>
+  <div class="txt"><span class="num">01 / 05</span><h3>RESONANCE</h3><p>For the honk, ring and boxiness that rooms and microphones put on a voice. Turn it on and raise DEPTH until the voice opens up. Drag the five bands to aim it, and press DELTA to hear only what it takes away.</p><div class="k2">LINEAR · MIN · LL<br>DEPTH · DETAIL · FOCUS · MIX<br>SOFT / HARD · LINKED / M-S</div></div>
+</section>
+<section class="stage" id="eq">
+  <figure><img src="assets/rogerian/dia_eq.webp?v=270102" alt="The EQUALIZER stage: the seven-band curve drawn over the spectrum" width="1800" height="1032" decoding="async" data-zoom></figure>
+  <div class="txt"><span class="num">02 / 05</span><h3>EQUALIZER</h3><p>Seven bands you drag straight on the curve, with the voice drawn behind it. CHARACTER sets how every bell is shaped, from a clean NEUTRAL to a smooth COOL, a focused SHARP or a MUSICAL one that follows the gain. DYN lets a band move with the level.</p><div class="k2">NEUTRAL · COOL · SHARP · MUSICAL<br>FREQ · GAIN · Q · DYN</div></div>
+</section>
+<section class="stage" id="comp">
+  <figure><img src="assets/rogerian/dia_comp.webp?v=270102" alt="The COMPRESSOR stage: transfer curve, scrolling gain reduction, and the DYNAMICS, CHARACTER and OUTPUT sections" width="1800" height="1032" decoding="async" data-zoom></figure>
+  <div class="txt"><span class="num">03 / 05</span><h3>COMPRESSOR</h3><p>Made to follow speech. Choose a VOICE, set THRESH and RATIO, and let RANGE cap how far it ever pulls down. The gain reduction scrolls across the top so you can watch every phrase. DRIVE adds colour before or after.</p><div class="k2">CLEAN · WARM · PUNCH<br>THRESH · RATIO · KNEE · ATTACK · RELEASE<br>RANGE · LOOKAHEAD · DRIVE · MIX</div></div>
+</section>
+<section class="stage" id="nr">
+  <figure><img src="assets/rogerian/dia_nr.webp?v=270102" alt="The NOISE stage: live spectrum and noise floor, with LEARN NOISE and the estimated floor readout" width="1800" height="1032" decoding="async" data-zoom></figure>
+  <div class="txt"><span class="num">04 / 05</span><h3>NOISE</h3><p>For air conditioning, hiss and room tone. Play a passage with nobody speaking, press LEARN NOISE, then raise AMOUNT until the room sits where you want it. AUTO follows a room that changes.</p><div class="k2">LEARN NOISE · AUTO / LEARN · PRE / POST<br>AMOUNT · FILL · TONE · SMOOTH · DRAIN</div></div>
+</section>
+<section class="stage" id="declick">
+  <figure><img src="assets/rogerian/dia_declick.webp?v=270102" alt="The DE-CLICK stage: scrolling waveform with each repaired click marked" width="1800" height="1032" decoding="async" data-zoom></figure>
+  <div class="txt"><span class="num">05 / 05</span><h3>DE-CLICK</h3><p>Mouth clicks, lip smacks and small pops. Raise STRENGTH and watch each repair land on the waveform in gold, with a running count of clicks removed. LISTEN plays only what it is taking out.</p><div class="k2">LOW-LATENCY · SINGLE-BAND · HQ<br>STRENGTH · CLICK SIZE · DET HPF · SKEW · WIDEN</div></div>
+</section>
+</div>
+
+<!-- DETAIL TABS -->
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="ROGERIAN DIA details"><button type="button" role="tab" id="t-howto" aria-controls="p-howto" aria-selected="true"><span class="lg">How to use</span><span class="sm">How to</span></button><button type="button" role="tab" id="t-whatyouget" aria-controls="p-whatyouget" aria-selected="false" tabindex="-1"><span class="lg">What you get</span><span class="sm">You get</span></button></div>
+
+<div class="tabpanel" role="tabpanel" id="p-howto" aria-labelledby="t-howto">
+<h2 class="tp-title">How to use</h2>
+<div class="sh" id="how">How to use</div>
+<ol class="howto">
+  <li><div><b>INSERT IT</b><span>Put ROGERIAN DIA on the dialogue track. It opens with every stage at rest and the audio passing straight through.</span></div></li>
+  <li><div><b>CLEAR THE ROOM</b><span>Open NR, play a few seconds of room with nobody speaking and press LEARN NOISE. Raise AMOUNT to taste.</span></div></li>
+  <li><div><b>CALM THE VOICE</b><span>Open RES, turn it on and raise DEPTH until the ring settles. Drag a band onto the trouble spot to focus it.</span></div></li>
+  <li><div><b>CATCH THE CLICKS</b><span>Open DECLICK, turn it on and raise STRENGTH. The count on its card shows how many it has repaired.</span></div></li>
+  <li><div><b>SHAPE IT</b><span>Open EQ and drag the nodes. Try each CHARACTER and keep the one that suits the voice.</span></div></li>
+  <li><div><b>LEVEL IT</b><span>Open COMP, pick a VOICE and lower THRESH until the speech rides evenly. Add DRIVE for warmth.</span></div></li>
+  <li><div><b>KEEP IT</b><span>Save the chain as a preset from the strip at the top left, and call it up on the next scene.</span></div></li>
+</ol>
+</div>
+
+<div class="tabpanel" role="tabpanel" id="p-whatyouget" aria-labelledby="t-whatyouget">
+<h2 class="tp-title">What you get</h2>
+<div class="sh" id="get">What you get</div>
+<ul class="get">
+  <li><b>Five stages</b>: RESONANCE, EQUALIZER, COMPRESSOR, NOISE and DE-CLICK</li>
+  <li><b>ROGERIAN DIA and ROGERIAN SFX</b>, both in one installer</li>
+  <li>Presets: step through them, or save your own from the strip at the top left</li>
+  <li>Three looks: LIGHT, DARK and NUCLEAR, kept as your own preference</li>
+  <li>Click-free BYPASS for the whole strip</li>
+  <li>Mono and stereo tracks</li>
+  <li>VST3, Audio Unit and AAX</li>
+  <li>macOS 11 or later, Apple Silicon and Intel</li>
+</ul>
 </div>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { zoomed: null };
 
-  componentDidMount() {
-    this._esc = (e) => { if (e.key === 'Escape') this.setState({ zoomed: null }); };
-    document.addEventListener('keydown', this._esc);
-  }
-  componentWillUnmount() {
-    document.removeEventListener('keydown', this._esc);
-  }
+<!-- BUY AGAIN after the details -->
+<section class="buybar">
+  <span><b>ROGERIAN</b> · DIA + SFX · in development · get word at launch</span>
+  <span class="ctas" style="margin:0">
+    <a class="btn primary" href="mailto:info@theta.audio?subject=ROGERIAN%20launch" data-notify="ROGERIAN" data-prelaunch>Notify me at launch</a>
+  </span>
+</section>
 
-  _mk(src, w, r) {
-    return (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ zoomed: { src, w, r } }); };
-  }
+<footer><a href="store.html">STORE</a><span>THETA AUDIO RESEARCH // 2027</span><a href="https://www.youtube.com/@ThetaAudioResearch">YOUTUBE</a> <a href="privacy.html">PRIVACY</a></footer>
+</div>
 
-  componentDidUpdate() {
-    const el = this._zoomImgEl;
-    if (!el) return;
-    const want = this.state.zoomed ? this.state.zoomed.src : null;
-    if (this._lastZoomSrc === want) return;
-    this._lastZoomSrc = want;
-    if (want) el.src = want; else el.removeAttribute('src');
-  }
-
-  renderVals() {
-    const z = this.state.zoomed;
-    return {
-      hasZoom: !!z,
-      overlayDisplay: z ? 'flex' : 'none',
-      overlayOpacity: z ? 1 : 0,
-      overlayPointer: z ? 'auto' : 'none',
-      zoomedWidth: z ? z.w : 0,
-      zoomedRatio: z ? z.r : 1,
-      setZoomImg: (el) => { this._zoomImgEl = el; if (el && z && z.src) { el.src = z.src; this._lastZoomSrc = z.src; } },
-      closeZoom: () => this.setState({ zoomed: null }),
-      stopClick: (e) => e.stopPropagation(),
-      openHero: this._mk('assets/rogerian/hero.png?v=260801c', 2232, 1116 / 662),
-      openNr: this._mk('assets/rogerian/nr.png?v=260801c', 2232, 1116 / 659),
-      openRes: this._mk('assets/rogerian/res.png?v=260801c', 2232, 1116 / 659),
-      openEq: this._mk('assets/rogerian/eq.png?v=260801c', 2232, 1116 / 659),
-      openComp: this._mk('assets/rogerian/comp.png?v=260801c', 2232, 1116 / 659),
-      openDeclick: this._mk('assets/rogerian/declick.png?v=260801c', 2232, 1116 / 659),
-    };
-  }
-}
+<div class="zoom" id="zoom" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script>
+/* detail tabs: one panel at a time; #hash of any section inside a panel opens that panel */
+(() => {
+  const box = document.getElementById('details'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+  box.classList.add('js');
+  const show = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[n].hidden = !on; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(i); history.replaceState(null, '', '#' + panels[i].id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+  const openHash = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    let el = document.getElementById(id) || document.getElementById('p-' + id);
+    const p = el && el.closest('[role=tabpanel]');
+    if (!p) return;
+    show(panels.indexOf(p));
+    if (scroll) requestAnimationFrame(() => (el === p ? box : el).scrollIntoView({ block: 'start' }));
+  };
+  show(0);
+  openHash(true);
+  window.addEventListener('hashchange', () => openHash(true));
+})();
+/* click a screenshot to see it full size */
+(() => {
+  const z = document.getElementById('zoom'); if (!z) return;
+  const zi = z.querySelector('img');
+  document.querySelectorAll('img[data-zoom]').forEach(im => im.addEventListener('click', () => { zi.src = im.currentSrc || im.src; zi.alt = im.alt; z.classList.add('on'); }));
+  z.addEventListener('click', () => z.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') z.classList.remove('on'); });
+})();
 </script>
+<script src="./download-gate.js?v=261229a"></script>
 </body>
 </html>

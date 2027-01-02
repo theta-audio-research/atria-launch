@@ -288,11 +288,11 @@ footer a:hover{color:var(--gold)}
 <!-- PRICE (moved up) -->
 <div class="sh" id="price">Deployment status</div>
 <section class="price">
-  <div class="eyebrow" id="price-ver">CATHARSIS · 1.0.8</div>
-  <div class="amt"><s>$99</s><strong>$45</strong></div>
-  <p>In development. The trial will be the same installer, unlicensed for seven days; a license unlocks it in place, no reinstall.</p>
+  <div class="eyebrow" id="price-ver">CATHARSIS · 1.0.10 · PUBLIC BETA</div>
+  <!-- PRICE_HIDDEN_DURING_BETA (Steve 2027-01-02) <div class="amt"><s>$99</s><strong>$45</strong></div> -->
+  <p>Try the BETA for 7 days. We generally have a new version every week. If you want to do more testing with us, reach out and a license can be issued.</p>
   <div class="ctas" style="justify-content:center">
-    <a class="btn primary" href="mailto:info@theta.audio?subject=CATHARSIS%20launch" data-notify="CATHARSIS" data-prelaunch>Notify me at launch</a>
+    <a class="btn primary" href="?mb_intent=download_product&amp;mb_product_id=catharsis" data-trial="CATHARSIS">Try the BETA for 7 days</a>
   </div>
   <div class="cap">MACOS · UNIVERSAL · VST3 / AU / AAX INCLUDED</div>
 </section>
@@ -559,9 +559,9 @@ footer a:hover{color:var(--gold)}
 
 <!-- BUY AGAIN after the details -->
 <section class="buybar">
-  <span><b>CATHARSIS</b> · in development · get word at launch</span>
+  <span><b>CATHARSIS</b> · public beta · 7 days</span>
   <span class="ctas" style="margin:0">
-    <a class="btn primary" href="mailto:info@theta.audio?subject=CATHARSIS%20launch" data-notify="CATHARSIS" data-prelaunch>Notify me at launch</a>
+    <a class="btn primary" href="?mb_intent=download_product&amp;mb_product_id=catharsis" data-trial="CATHARSIS">Try the BETA for 7 days</a>
   </span>
 </section>
 
@@ -1148,6 +1148,6 @@ const lsaGain = (xi, gam) => { const v = Math.max(xi / (1 + xi) * gam, 1e-6); re
   }, true);
 })();
 </script>
-<script src="./download-gate.js?v=261229a"></script>
+<script src="./download-gate.js?v=270102a"></script>
 </body>
 </html>

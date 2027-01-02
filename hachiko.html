@@ -1,94 +1,369 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
+<title>HACHIKŌ // Theta Audio Research</title>
+<meta name="description" content="HACHIKŌ is two free pad synthesizers that remember what you play: HOKKAIDO, a warm cream-panelled pad, and SHIBUYA, its night side with 80s pads, glass keys and mono leads. Both have a 14-chord board, STAY and a Memory Garden.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
 <link rel="stylesheet" href="_ds/theta-audio-research-29821d4a-a9f2-48bd-9772-a4177af0dc9e/fonts/fonts.css">
-<link rel="stylesheet" href="mobile.css">
-<script src="./image-slot.js"></script>
-<script src="./download-gate.js?v=261226a"></script>
-<style>image-slot::part(frame){background:transparent}image-slot::part(ring){display:none} a{color:#DCCDBF} a:hover{color:#F0E6D2}</style>
-</helmet>
-<div style="background:#06080c;color:#b9b6ae;font-family:'Rubik',sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;line-height:1.6">
+<style>
+/* Same frame and tokens as alice.html / baryon.html. HACHIKŌ's two colours come from the panels:
+   HOKKAIDO cream + oxblood, SHIBUYA graphite + amber. */
+:root{
+  color-scheme:dark;
+  --bg:#06080c; --panel:#0c0c10; --border:#242230; --divider:#161a26;
+  --text:#f0ede6; --text-2:#c4c0b7; --text-3:#9b9587;
+  --gold:#c8a86b; --gold-hot:#ffc867;
+  --cream:#efe4cf; --ox:#b04a4a; --amber:#f2a64a;
+  --f-display:'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  --f-body:'Rubik',ui-sans-serif,system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:var(--f-body);font-size:18px;line-height:1.6;font-weight:300}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:0 var(--s7)}
+h1,h2,h3,p{margin:0} h1,h2,h3{font-family:var(--f-display);text-wrap:balance}
+a{color:var(--gold)} img{display:block;max-width:100%}
+[id]{scroll-margin-top:110px}
+:focus-visible{outline:2px solid var(--gold-hot);outline-offset:3px}
 
-<nav style="padding:10px 60px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:#06080c;position:sticky;top:0;z-index:100">
-  <a href="index.html" aria-label="Theta Audio Research" style="min-height:64px;display:flex;align-items:center;text-decoration:none;flex-shrink:0;transition:opacity 0.4s" style-hover="opacity:0.82"><img src="assets/logo/tar/tar-mark-cream.svg?v=261027" alt="TAR" style="height:34px;width:auto;display:block"></a>
-  
-  <div style="display:flex;gap:20px">
-    <a href="store.html" style="color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #3A3534;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">STORE</a>
-    <a href="free.html" style="color:#A6DCA6;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #6E9B6E;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">FREE</a>
-    <a href="support.html" style="color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #3A3534;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">SUPPORT</a>
-    <a href="account.html" style="color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:700;border:1px solid #3A3534;padding:8px 16px;transition:0.3s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">ACCOUNT</a>
-  </div>
+.site-nav{font-family:var(--f-display);padding:10px clamp(16px,4vw,60px);display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:var(--bg);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(200,168,107,.12)}
+.site-nav .home{min-height:64px;display:flex;align-items:center}
+.site-nav .links{display:flex;gap:12px;flex-wrap:wrap}
+.site-nav .links a{color:#DCCDBF;text-decoration:none;font-size:9px;letter-spacing:3px;font-weight:600;border:1px solid #3A3534;padding:8px 14px}
+.site-nav .links a:hover{background:#DCCDBF;color:#0C1519}
+.site-nav .links a.free{color:#A6DCA6;border-color:#6E9B6E}
+
+.sh{display:flex;align-items:center;gap:var(--s4);margin-block:var(--s8) var(--s6);font-family:var(--f-display);font-weight:500;font-size:14px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;text-align:center}
+.sh::before,.sh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,107,.45))}
+.sh::after{background:linear-gradient(90deg,rgba(200,168,107,.45),transparent)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--s5) var(--s7);align-items:end;padding-block:var(--s7) var(--s6)}
+.eyebrow{font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;color:var(--text-3)}
+.wordmark{font-weight:200;font-size:clamp(46px,7vw,88px);letter-spacing:.14em;line-height:1;margin-top:var(--s4);margin-left:-.04em}
+.kana{font-family:var(--f-display);font-weight:300;font-size:22px;letter-spacing:.3em;color:var(--text-3);margin-top:var(--s3)}
+.lede{color:var(--text-2);display:grid;gap:var(--s4);font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);border-radius:4px;font-family:var(--f-mono);font-size:15px;font-weight:500;letter-spacing:.06em;text-decoration:none;border:1px solid var(--gold);transition:background .2s;text-align:center}
+.btn.primary{background:var(--gold);color:var(--bg)} .btn.primary:hover{background:var(--gold-hot)}
+.btn.ghost{color:var(--gold)} .btn.ghost:hover{background:rgba(200,168,107,.1)}
+.cap{font-size:14px;color:var(--text-3);margin-top:var(--s3)}
+
+/* the two-panel switch */
+.pick{display:flex;gap:4px;border:1px solid var(--border);border-radius:6px;background:var(--panel);padding:4px;max-width:520px;margin:0 auto var(--s4)}
+.pick button{flex:1;min-height:48px;border:0;border-radius:4px;background:none;color:var(--text-3);font-family:var(--f-display);font-size:14px;font-weight:600;letter-spacing:.22em;cursor:pointer}
+.pick button:hover{color:var(--text)}
+.pick button[aria-pressed=true][data-m=hokkaido]{background:var(--cream);color:#3a2a22}
+.pick button[aria-pressed=true][data-m=shibuya]{background:#1d1f22;color:var(--amber);box-shadow:inset 0 0 0 1px #4a3a24}
+.stage{display:grid}
+.stage>button{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.stage>button.on{opacity:1;visibility:visible}
+.stage img{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.stage>button{transition:none}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6)}
+.card{border:1px solid var(--border);border-radius:8px;padding:var(--s5);display:grid;gap:var(--s4);align-content:start}
+.card.hk{background:radial-gradient(120% 90% at 50% 0%,rgba(239,228,207,.10),transparent 60%),var(--panel)}
+.card.sb{background:radial-gradient(120% 90% at 50% 0%,rgba(242,166,74,.09),transparent 60%),var(--panel)}
+.card h2{font-weight:200;font-size:clamp(30px,3.6vw,42px);letter-spacing:.2em;line-height:1}
+.card.hk h2{color:var(--cream)} .card.sb h2{color:var(--amber)}
+.card .tag{font-family:var(--f-mono);font-size:14px;color:var(--text-3);letter-spacing:.06em}
+.card p{color:var(--text-2)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.card li{color:var(--text-2);font-size:17px;padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%}
+.card.hk li::before{background:var(--ox)} .card.sb li::before{background:var(--amber)}
+.card img{width:100%;height:auto;cursor:zoom-in}
+.card .zoom{display:block;width:100%;padding:0;border:0;background:none}
+
+.hits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s5);margin-block:var(--s7)}
+.hits article{border-top:1px solid rgba(200,168,107,.45);padding-top:var(--s3)}
+.hits h3{font-weight:600;font-size:17px;color:var(--gold-hot);margin-bottom:6px}
+.hits p{color:var(--text-2);font-size:17px}
+
+.price{border:1px solid var(--border);border-radius:8px;background:radial-gradient(110% 150% at 50% 0%,rgba(200,168,107,.10),transparent 60%),var(--panel);padding:var(--s6) var(--s5);text-align:center;display:grid;gap:var(--s4);justify-items:center}
+.price strong{font-family:var(--f-display);font-weight:200;font-size:60px;letter-spacing:.12em;line-height:1;margin-right:-.12em}
+.price p{color:var(--text-2);max-width:52ch}
+.price .ctas{justify-content:center}
+.price .fine{font-size:15px;color:var(--text-3)}
+
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6) var(--s7);align-items:center;margin-block:var(--s8)}
+.tour.flip>figure{order:2}
+.tour figure{margin:0} .tour img{width:100%;height:auto;border-radius:6px}
+.tour h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin-bottom:var(--s4)}
+.tour p{color:var(--text-2)} .tour p+p,.tour p+.defs{margin-top:var(--s4)}
+.wide{margin-block:var(--s8)} .wide figure{margin:0} .wide img{width:100%;height:auto;border-radius:6px}
+.wide h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin-bottom:var(--s4)} .wide p{color:var(--text-2)}
+.wide .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5) var(--s7);margin-top:var(--s5)}
+.defs{margin:0;display:grid;gap:var(--s3)}
+.defs div{display:grid;grid-template-columns:124px minmax(0,1fr);gap:var(--s4)}
+.defs dt{font-family:var(--f-mono);font-size:15px;color:var(--gold-hot);font-weight:500;padding-top:2px}
+.defs dd{margin:0;color:var(--text-2);font-size:17px}
+
+.tabs{margin-top:var(--s8)}
+.tablist{display:flex;border-bottom:1px solid rgba(200,168,107,.25);overflow-x:auto;scrollbar-width:none;position:sticky;top:85px;z-index:50;background:var(--bg)}
+.tablist::-webkit-scrollbar{display:none}
+.tablist button{flex:0 0 auto;font-family:var(--f-display);font-weight:600;font-size:16px;color:var(--text-3);background:none;border:0;border-bottom:2px solid transparent;padding:16px 20px 14px;min-height:52px;cursor:pointer;margin-bottom:-1px}
+.tablist button:hover{color:var(--text)}
+.tablist button[aria-selected=true]{color:var(--gold-hot);border-bottom-color:var(--gold)}
+.tabpanel{padding-top:var(--s6)} .tabpanel[hidden]{display:none}
+.tabpanel>h2{font-weight:300;font-size:clamp(26px,3vw,34px);margin-bottom:var(--s5)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s7);align-items:start}
+.specs{width:100%;border-collapse:collapse}
+.specs th,.specs td{text-align:left;padding:14px 0;border-bottom:1px solid var(--divider);vertical-align:top}
+.specs th{font-weight:400;font-size:17px;color:var(--gold-hot);width:36%;padding-right:var(--s4)}
+.specs td{color:var(--text-2);font-size:17px}
+.prose{display:grid;gap:var(--s4);color:var(--text-2);align-content:start} .prose strong{color:var(--text);font-weight:500}
+.banks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.banks h3{font-size:16px;font-weight:600;color:var(--gold-hot);border-bottom:1px solid rgba(200,168,107,.35);padding-bottom:10px;margin-bottom:10px}
+.banks ul{list-style:none;margin:0;padding:0;color:var(--text-2);font-size:17px;line-height:1.75}
+.banks .note{font-size:15px;color:var(--text-3);margin-top:10px}
+.buybar{margin-top:var(--s8);border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:var(--s4) var(--s5);display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.buybar b{font-family:var(--f-display);font-weight:600;letter-spacing:.2em}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;overflow:auto;cursor:zoom-out}
+dialog img{max-width:none;width:max(1384px,100vw);height:auto;margin:auto}
+dialog button{position:fixed;top:16px;right:16px;cursor:pointer}
+footer{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid rgba(200,168,107,.18);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-family:var(--f-mono);font-size:13px;color:var(--text-3)}
+footer a{color:inherit;text-decoration:none} footer a:hover{color:var(--gold)}
+
+@media (max-width:900px){
+  .hero,.tour,.cols2,.two,.wide .cols{grid-template-columns:minmax(0,1fr)}
+  .tour.flip>figure{order:0} .tour{margin-block:var(--s7)}
+  .hits,.banks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .site-nav{position:static} .site-nav .home{min-height:52px} .tablist{top:0} [id]{scroll-margin-top:70px}
+}
+@media (max-width:560px){
+  .hits,.banks{grid-template-columns:minmax(0,1fr)}
+  .defs div{grid-template-columns:minmax(0,1fr);gap:0} .tablist button{padding-inline:12px}
+  .site-nav .links{gap:8px} .site-nav .links a{padding:7px 9px;letter-spacing:2px}
+  .specs th{width:38%} .btn{width:100%} .ctas{width:100%}
+}
+</style>
+<script src="./download-gate.js?v=261229a"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="home" href="index.html" aria-label="Theta Audio Research"><img src="assets/logo/tar/tar-mark-cream.svg" alt="TAR" style="height:34px;width:auto"></a>
+  <div class="links"><a href="store.html">STORE</a><a href="free.html" class="free">FREE</a><a href="support.html">SUPPORT</a><a href="account.html">ACCOUNT</a></div>
 </nav>
 
-<main style="flex:1;width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 72px clamp(16px,4vw,40px);box-sizing:border-box;font-size:17px;line-height:1.6;font-weight:300;color:#f0ede6">
-  <header data-screen-label="Title" style="padding:48px 0 32px 0">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;color:#8d8779;text-transform:uppercase">THETA Audio Research</div>
-    <h1 style="font-family:'Montserrat',sans-serif;font-weight:200;font-size:clamp(34px,5.6vw,62px);letter-spacing:0.28em;line-height:1.1;margin:16px 0 0 0;color:#f0ede6">HACHIKŌ</h1>
-  </header>
+<div class="wrap">
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">Pad synthesizers · Free · Beta</div>
+    <h1 class="wordmark">HACHIKŌ</h1>
+    <div class="kana" lang="ja">ハチ公</div>
+  </div>
+  <div class="lede">
+    <p>Two pad synthesizers that remember what you play. Hold a chord and it stays with you, then lets go in its own way.</p>
+    <p>HOKKAIDO is the warm one, in cream and oxblood. SHIBUYA is the night, with 80s pads, glass keys and neon leads. Both are free with a THETA account.</p>
+    <div class="ctas"><a class="btn primary" href="#get">Get HACHIKŌ free</a><a class="btn ghost" href="#two">Meet the two</a></div>
+  </div>
+</section>
 
-  <section style="max-width:640px;margin:110px auto 120px auto;text-align:center">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:5px;color:#8d8779;text-transform:uppercase;font-weight:700;display:block;margin-bottom:26px">// IN_DEVELOPMENT</span>
-    <h1 style="font-family:'Montserrat',sans-serif;font-weight:300;font-size:34px;letter-spacing:11px;color:#f0ede6;text-transform:uppercase;margin:0 0 24px 0">HACHIK&#332;</h1>
-    <p style="font-weight:300;font-size:16px;line-height:1.7;color:#b9b6ae;margin:0 auto 44px auto;max-width:460px;text-wrap:pretty">On the bench. Leave your address and we will send one notice the day it ships. Nothing else.</p>
-    <a href="mailto:info@theta.audio?subject=HACHIK%20updates" data-notify="HACHIK" style="display:inline-block;border:1px solid #DCCDBF;color:#DCCDBF;padding:22px 46px;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:6px;transition:0.4s;text-transform:uppercase" style-hover="background:#DCCDBF;color:#0C1519">NOTIFY_ME_AT_LAUNCH</a>
-  </section>
-</main>
+<div class="pick" role="group" aria-label="Show a panel"><button type="button" data-m="hokkaido" aria-pressed="true">HOKKAIDO</button><button type="button" data-m="shibuya" aria-pressed="false">SHIBUYA</button></div>
+<figure style="margin:0">
+  <div class="stage">
+    <button type="button" class="on" data-m="hokkaido" aria-label="Open the HOKKAIDO panel full size"><img src="assets/hachiko/hokkaido_panel.webp" width="1384" height="930" fetchpriority="high" alt="The HACHIKŌ HOKKAIDO panel: a cream hardware panel with the Memory Garden screen, a large oxblood DEVOTION knob among seven cream knobs, KEY, COLOR and SPACE on a dark strip, and a fourteen-button harmony chord board beside FADE and a glowing STAY switch"></button>
+    <button type="button" data-m="shibuya" aria-label="Open the SHIBUYA panel full size"><img src="assets/hachiko/shibuya_panel.webp" width="1384" height="922" loading="lazy" alt="The HACHIKŌ SHIBUYA panel: a graphite hardware panel with amber-lit knobs, the Memory Garden screen full of fine trees above the sound name LAST TRAIN, CHAR and DELAY selectors, and a fourteen-button chord board"></button>
+  </div>
+  <figcaption class="cap">Switch panels above. Click a panel to see it full size.</figcaption>
+</figure>
 
-<footer style="max-width:1120px;width:100%;box-sizing:border-box;margin:0 auto;padding:24px clamp(16px,4vw,40px) 40px clamp(16px,4vw,40px);border-top:1px solid rgba(200,168,107,.18);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;color:#8d8779">
-  <span>THETA AUDIO RESEARCH // 2026</span>
-  <a href="https://www.youtube.com/@ThetaAudioResearch" target="_blank" rel="noopener" style="color:#8d8779;text-decoration:none" style-hover="color:#c8a86b">YOUTUBE</a>
-  <a href="privacy.html" style="color:#8d8779;text-decoration:none" style-hover="color:#c8a86b">PRIVACY</a>
-  <span>LAB NOTE #010 // HACHIKO HK-01</span>
-</footer>
+<section class="hits" aria-label="Start playing">
+  <article><h3>Pick a sound</h3><p>Click the Memory Garden screen in HOKKAIDO, or the arrows under it in SHIBUYA.</p></article>
+  <article><h3>Hold a chord</h3><p>Press any of the 14 chord buttons and hold it. Or play your own chords from your keyboard.</p></article>
+  <article><h3>Keep it</h3><p>Press STAY and the chord keeps playing after you let go. Press it again to let go.</p></article>
+  <article><h3>Choose how it leaves</h3><p>FADE sets how a chord goes away: NATURAL, TAPE, MEMORY, CLOUD or VANISH.</p></article>
+  <article><h3>Turn DEVOTION</h3><p>The big knob. From LET GO to FOREVER, it sets how deep the sound goes and how long it holds.</p></article>
+  <article><h3>Open the space</h3><p>Slide SPACE from CLOSE to INFINITE. MIX sets how much of it you hear.</p></article>
+</section>
 
-<div onClick="{{ closeZoom }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1000;display:{{ overlayDisplay }};align-items:center;justify-content:center;cursor:zoom-out;padding:40px;box-sizing:border-box">
-  <img ref="{{ setZoomImg }}" onClick="{{ stopClick }}" style="max-width:92vw;max-height:88vh;width:{{ zoomedWidth }}px;aspect-ratio:{{ zoomedRatio }};object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,0.6);border-radius:2px;cursor:zoom-out">
+<div class="sh" id="two">The two</div>
+<section class="two">
+  <article class="card hk">
+    <button type="button" class="zoom" data-m="hokkaido" aria-label="Open the HOKKAIDO panel full size"><img src="assets/hachiko/hokkaido_panel.webp" width="1384" height="930" loading="lazy" alt="The HOKKAIDO panel"></button>
+    <h2>HOKKAIDO</h2>
+    <div class="tag">Devotional pad · cream panel</div>
+    <p>A warm, slow pad for writing. Start from one of eight memories and let the chords carry the song.</p>
+    <ul>
+      <li>Eight memories, from STAY WITH ME to MORNING TRAIN</li>
+      <li>The top chord row follows your KEY. The bottom row adds seven richer chords.</li>
+      <li>A garden of lanterns that blooms as you play</li>
+    </ul>
+  </article>
+  <article class="card sb">
+    <button type="button" class="zoom" data-m="shibuya" aria-label="Open the SHIBUYA panel full size"><img src="assets/hachiko/shibuya_panel.webp" width="1384" height="922" loading="lazy" alt="The SHIBUYA panel"></button>
+    <h2>SHIBUYA</h2>
+    <div class="tag">Night synth · graphite panel</div>
+    <p>HACHIKŌ after dark. Hazy 80s pads, glass keys and fat mono leads, with echoes in time with your song.</p>
+    <ul>
+      <li>17 sounds, POLY pads and MONO leads and basses</li>
+      <li>CHAR picks the room and DELAY picks the echo</li>
+      <li>Play chords from two octaves of white keys with MIDI set to CHORDS</li>
+      <li>A forest of fine trees that grows as you play</li>
+    </ul>
+  </article>
+</section>
+
+<div class="sh" id="get">Get HACHIKŌ</div>
+<section class="price">
+  <strong>FREE</strong>
+  <p>HOKKAIDO and SHIBUYA, both free with a THETA account. Sign in once, then play on up to three computers.</p>
+  <div class="ctas"><!-- LAUNCH: swap for the two download buttons (data-gate) once HOKKAIDO.dmg and SHIBUYA.dmg are in the customer downloads --><a class="btn primary" href="#get" data-notify="HACHIKO">Notify me</a><a class="btn ghost" href="account.html">Create a THETA account</a></div>
+  <div class="fine">Beta · VST3, Audio Unit and Standalone · Mac coming soon</div>
+</section>
+
+<div class="sh" id="play">Around the panel</div>
+<section class="wide" style="margin-top:0">
+  <figure><img src="assets/hachiko/chords.webp" width="1280" height="252" loading="lazy" alt="The HOKKAIDO harmony chord board: seven numbered chords on top, seven named chords below, the PLAYING, MEMORY and FADE lamps on the left, FADE and STAY on the right"></figure>
+  <div class="cols"><div>
+    <h2>Fourteen chords under your hand</h2>
+    <p>Each button is a whole chord. Move between them and the notes slide to the closest place, so any order sounds joined up.</p>
+  </div><div>
+    <dl class="defs">
+      <div><dt>KEY</dt><dd>Moves every chord on the board to a new key.</dd></div>
+      <div><dt>COLOR</dt><dd>CLOSE, RICH or WIDE: how far apart the notes of each chord sit.</dd></div>
+      <div><dt>Lamps</dt><dd>PLAYING lights the chord you hold. MEMORY lights the last one. FADE lights the one on its way out.</dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<section class="tour flip">
+  <figure><img src="assets/hachiko/garden.webp" width="662" height="224" loading="lazy" alt="The SHIBUYA Memory Garden screen: rows of fine glowing trees above the sound selector showing SOUND 01, POLY, LAST TRAIN"></figure>
+  <div>
+    <h2>A garden that remembers</h2>
+    <p>The screen grows with your playing. Chords you hold bloom, chords you leave fade away, and STAY keeps them glowing.</p>
+    <p>MEMORY, DEVOTION, BREATH and GLOW change how it grows. It is saved with your session, along with the chord you left on STAY.</p>
+  </div>
+</section>
+
+<section class="wide">
+  <figure><img src="assets/hachiko/knobs.webp" width="1262" height="208" loading="lazy" alt="The SHIBUYA knob row: SOURCE, BLOOM, MEMORY, the large DEVOTION knob, WARMTH, DRIFT, BREATH and GLOW, each with an amber arc"></figure>
+  <div class="cols"><div>
+    <h2>Eight knobs, one voice</h2>
+    <p>The same eight knobs on both panels. Turn them while a chord plays and hear it change.</p>
+  </div><div>
+    <dl class="defs">
+      <div><dt>SOURCE</dt><dd>From a PURE tone to a DREAM.</dd></div>
+      <div><dt>BLOOM</dt><dd>How slowly each note opens.</dd></div>
+      <div><dt>MEMORY</dt><dd>How long notes linger after you let go.</dd></div>
+      <div><dt>DEVOTION</dt><dd>The big one. From LET GO to FOREVER: how deep the sound goes and how long it holds.</dd></div>
+      <div><dt>WARMTH</dt><dd>From CLEAN to RICH.</dd></div>
+      <div><dt>DRIFT</dt><dd>From STABLE to WILD.</dd></div>
+      <div><dt>BREATH</dt><dd>Air and movement in the sound.</dd></div>
+      <div><dt>GLOW</dt><dd>From DARK to ETHEREAL.</dd></div>
+    </dl>
+  </div></div>
+</section>
+
+<div class="tabs" id="details">
+  <div class="tablist" role="tablist" aria-label="HACHIKŌ details"><button type="button" role="tab" id="t-use" aria-controls="p-use" aria-selected="true">How to use</button><button type="button" role="tab" id="t-snd" aria-controls="p-snd" aria-selected="false" tabindex="-1">Sounds</button><button type="button" role="tab" id="t-midi" aria-controls="p-midi" aria-selected="false" tabindex="-1">MIDI</button><button type="button" role="tab" id="t-get" aria-controls="p-get" aria-selected="false" tabindex="-1">What you get</button><button type="button" role="tab" id="t-lic" aria-controls="p-lic" aria-selected="false" tabindex="-1">License</button></div>
+
+  <div class="tabpanel" role="tabpanel" id="p-use" aria-labelledby="t-use">
+    <h2>How to use HACHIKŌ</h2>
+    <div class="cols2">
+      <table class="specs">
+        <tr><th>Write a progression</th><td>Pick a KEY, then press chord buttons in any order. Hold each one as long as the bar lasts.</td></tr>
+        <tr><th>Leave a chord playing</th><td>Press STAY while you hold a chord. Play a melody over it, then press the same chord or STAY to let it go.</td></tr>
+        <tr><th>Make it slower</th><td>Raise BLOOM for a softer start and MEMORY for a longer tail. Pick CLOUD in FADE.</td></tr>
+        <tr><th>Make it brighter</th><td>Turn GLOW toward ETHEREAL and SOURCE toward DREAM.</td></tr>
+        <tr><th>Make it older</th><td>Pick TAPE in FADE and raise DRIFT.</td></tr>
+      </table>
+      <table class="specs">
+        <tr><th>Play a lead in SHIBUYA</th><td>Pick NEON SIGNAL or AFTERIMAGE. Keep MIDI on KEYS and play one note at a time. Notes glide into each other.</td></tr>
+        <tr><th>Add an echo in SHIBUYA</th><td>Step DELAY to 1/8D for wide repeats in time with your song, or DREAM for a long cloud.</td></tr>
+        <tr><th>Change the room in SHIBUYA</th><td>Step CHAR through CHAMBER, NEON, PLATE and CLOUD. SPACE sets how big it gets.</td></tr>
+        <tr><th>Start again</th><td>Press CLEAR TAIL in SHIBUYA to stop every note and echo at once.</td></tr>
+        <tr><th>Resize</th><td>Drag the bottom-right corner of the window.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-snd" aria-labelledby="t-snd">
+    <h2>Sounds</h2>
+    <div class="banks">
+      <div><h3>HOKKAIDO · eight memories</h3><ul><li>Stay With Me</li><li>First Snow</li><li>Red Collar</li><li>Lantern Garden</li><li>Long Walk</li><li>Empty Station</li><li>Home Again</li><li>Morning Train</li></ul></div>
+      <div><h3>SHIBUYA · night sounds</h3><ul><li>Last Train</li><li>Vending Glow</li><li>Cassette Rain</li><li>Crossing Lights</li><li>Blue Hour</li><li>Dream Circuit</li><li>Neon Signal <span style="color:var(--text-3)">· mono</span></li><li>Night Drive <span style="color:var(--text-3)">· mono</span></li><li>Afterimage <span style="color:var(--text-3)">· mono</span></li></ul></div>
+      <div><h3>SHIBUYA · memories</h3><ul><li>The eight HOKKAIDO memories, played through SHIBUYA's night voice</li></ul><p class="note">17 sounds in SHIBUYA. Each one sets its own room and echo.</p></div>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-midi" aria-labelledby="t-midi">
+    <h2>Play it from your keyboard</h2>
+    <div class="cols2">
+      <div class="prose">
+        <p><strong>Both.</strong> Play notes on any MIDI channel and they play the sound. The sustain pedal works.</p>
+        <p><strong>HOKKAIDO.</strong> On MIDI channel 16, notes 36 to 49 press the fourteen chord buttons, and note 50 presses STAY.</p>
+      </div>
+      <div class="prose">
+        <p><strong>SHIBUYA.</strong> Set MIDI to CHORDS. The white keys from C3 (note 48) to B3 play the top row of the chord board, and the white keys from C4 (note 60) to B4 play the bottom row.</p>
+        <p>Velocity shapes the chord. KEY moves the chords without moving the keys you press. Octave names differ between DAWs, so go by the note numbers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-get" aria-labelledby="t-get">
+    <h2>What you get</h2>
+    <div class="cols2">
+      <table class="specs">
+        <tr><th>Type</th><td>Two software pad synthesizers, played by MIDI</td></tr>
+        <tr><th>Voices</th><td>16</td></tr>
+        <tr><th>Chord board</th><td>14 chords, KEY, COLOR, FADE and STAY</td></tr>
+        <tr><th>Sounds</th><td>HOKKAIDO 8 · SHIBUYA 17</td></tr>
+        <tr><th>Saved with your song</th><td>Every control, the chord on STAY and the Memory Garden</td></tr>
+      </table>
+      <table class="specs">
+        <tr><th>Formats</th><td>VST3 · Audio Unit · Standalone app</td></tr>
+        <tr><th>Mac</th><td>macOS 11 or later, Apple Silicon and Intel</td></tr>
+        <tr><th>License</th><td>Free, full license with a THETA account. Three computers.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-lic" aria-labelledby="t-lic">
+    <h2>The license</h2>
+    <div class="cols2">
+      <div class="prose">
+        <p><strong>Sign in once.</strong> Open HOKKAIDO or SHIBUYA and press SIGN IN / CREATE ACCOUNT. Your browser opens. Sign in, or make a free account, and play. Each one makes sound once you have signed in.</p>
+        <p><strong>Then it works offline.</strong> After the first sign-in, it plays offline for good.</p>
+      </div>
+      <div class="prose">
+        <p><strong>Three computers.</strong> One account covers three. On a Mac, one activation covers every user on that Mac.</p>
+        <p><strong>Moving to a new computer?</strong> Press LICENSED, then DEACTIVATE THIS COMPUTER. That place is free again.</p>
+        <p><strong>Studio computer with no internet?</strong> Press OFFLINE ACTIVATION and follow the steps with your phone or another computer.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
+<section class="buybar"><span><b>HACHIKŌ</b> &nbsp;HOKKAIDO and SHIBUYA, free with a THETA account</span><a class="btn primary" href="#get">Get HACHIKŌ free</a></section>
+<footer><span>THETA AUDIO RESEARCH // 2027</span><a href="https://www.youtube.com/@ThetaAudioResearch" target="_blank" rel="noopener">YOUTUBE</a><a href="privacy.html">PRIVACY</a></footer>
 </div>
 
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { zoomed: null };
-  componentDidMount() {
-    this._esc = (e) => { if (e.key === 'Escape') this.setState({ zoomed: null }); };
-    document.addEventListener('keydown', this._esc);
-  }
-  componentWillUnmount() { document.removeEventListener('keydown', this._esc); }
-  componentDidUpdate() {
-    const el = this._zoomImgEl;
-    if (!el) return;
-    const want = this.state.zoomed ? this.state.zoomed.src : null;
-    if (this._lastZoomSrc === want) return;
-    this._lastZoomSrc = want;
-    if (want) el.src = want; else el.removeAttribute('src');
-  }
-  _mk(src, w, r) { return (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ zoomed: { src, w, r } }); }; }
-  renderVals() {
-    const z = this.state.zoomed;
-    return {
-      overlayDisplay: z ? 'flex' : 'none',
-      zoomedWidth: z ? z.w : 0,
-      zoomedRatio: z ? z.r : 1,
-      setZoomImg: (el) => { this._zoomImgEl = el; if (el && z && z.src) { el.src = z.src; this._lastZoomSrc = z.src; } },
-      closeZoom: () => this.setState({ zoomed: null }),
-      stopClick: (e) => e.stopPropagation(),
-      openHero: this._mk('assets/hachiko/hero.png?v=260823', 2240, 2240 / 1606),
-    };
-  }
-}
+<dialog id="big" aria-label="Panel, full size"><button type="button" class="btn primary">Close</button><img id="bigimg" src="assets/hachiko/hokkaido_panel.webp" width="1384" height="930" alt="The panel, full size"></dialog>
+
+<script>
+(function(){
+  var $=function(q){return [].slice.call(document.querySelectorAll(q))};
+  /* panel switch */
+  function show(m){$('.pick button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===m))});$('.stage>button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
+  $('.pick button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.m)})});
+  /* full-size panel */
+  var big=document.getElementById('big'),bi=document.getElementById('bigimg');
+  $('.stage>button,.card .zoom').forEach(function(b){b.addEventListener('click',function(){bi.src='assets/hachiko/'+b.dataset.m+'_panel.webp';bi.alt='The '+b.dataset.m.toUpperCase()+' panel, full size';big.showModal()})});
+  big.addEventListener('click',function(){big.close()});
+  /* detail tabs: all panels stay in the HTML, one shows */
+  var t=$('[role=tab]'),pn=$('.tabpanel');
+  function pick(i,f){t.forEach(function(x,k){x.setAttribute('aria-selected',String(k===i));x.tabIndex=k===i?0:-1;pn[k].hidden=k!==i});if(f)t[i].focus()}
+  t.forEach(function(x,i){x.addEventListener('click',function(){pick(i)});x.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick((i+d+t.length)%t.length,true)}})});
+  pick(0);
+})();
 </script>
 </body>
 </html>
